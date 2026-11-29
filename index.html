@@ -1,0 +1,1907 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadence — Workout Interval Timer</title>
+    <meta
+      name="description"
+      content="Dark-mode interval timer for Pull-ups/Push-ups/Chin-ups and Ab Roller workouts with audio alarms and 3-set pacing."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f7f5;
+        --surface: #ffffff;
+        --surface-alt: #faf9f6;
+        --recessed: #efefe9;
+        --border: #e4e4e0;
+        --border-subtle: #efefe9;
+        --border-hover: #141413;
+        --text: #141413;
+        --text-secondary: #52524e;
+        --text-muted: #6b6b66;
+        --text-dim: #8e8e88;
+        --track: #efefe9;
+        --water: #0284c7;
+        --water-bg: rgba(2, 132, 199, 0.1);
+        --prep: #b45309;
+        --prep-bg: rgba(180, 83, 9, 0.1);
+        --rest: #0f766e;
+        --rest-bg: rgba(15, 118, 110, 0.1);
+        --work: #c83717;
+        --work-hover: #b22f13;
+        --work-bg: rgba(200, 55, 23, 0.1);
+        --btn-work: #c83717;
+        --btn-prep: #b45309;
+        --btn-rest: #0f766e;
+        --btn-water: #0284c7;
+        --tab-active: #ffffff;
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+
+      html.dark {
+        --bg: #0d0e11;
+        --surface: #16181d;
+        --surface-alt: rgba(30, 33, 40, 0.6);
+        --recessed: #1e2128;
+        --border: #2a2e37;
+        --border-subtle: #2a2e37;
+        --border-hover: #525866;
+        --text: #f4f4f0;
+        --text-secondary: #a1a1aa;
+        --text-muted: #a1a1aa;
+        --text-dim: #71717a;
+        --track: #262a33;
+        --water: #38bdf8;
+        --water-bg: rgba(56, 189, 248, 0.12);
+        --prep: #fbbf24;
+        --prep-bg: rgba(251, 191, 36, 0.12);
+        --rest: #2dd4bf;
+        --rest-bg: rgba(20, 184, 166, 0.12);
+        --work: #f05a37;
+        --work-hover: #b22f13;
+        --work-bg: rgba(240, 90, 55, 0.12);
+        --btn-work: #c83717;
+        --btn-prep: #b45309;
+        --btn-rest: #0f766e;
+        --btn-water: #0284c7;
+        --tab-active: #2a2e37;
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+        margin: 0;
+      }
+
+      .font-mono {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+        color: inherit;
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--work);
+        outline-offset: 2px;
+      }
+
+      .topbar {
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      @media (min-width: 640px) {
+        .topbar-inner {
+          padding: 0 1.5rem;
+        }
+      }
+
+      .brand {
+        font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 0.25rem 0;
+      }
+
+      .topnav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .nav-link {
+        padding: 0.375rem 0;
+        border-bottom: 2px solid transparent;
+        color: var(--text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease, border-color 150ms ease;
+      }
+
+      .nav-link:hover {
+        color: var(--text);
+      }
+
+      .nav-link.active {
+        color: var(--text);
+        border-bottom-color: var(--text);
+      }
+
+      .week-day-row {
+        padding: 1rem 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .week-day-row:last-child {
+        border-bottom: none;
+      }
+
+      @media (min-width: 640px) {
+        .week-day-row {
+          padding: 1rem 2rem;
+        }
+      }
+
+      .week-day-row.today-row {
+        background-color: var(--surface-alt);
+      }
+
+      .btn-week-start {
+        min-height: 36px;
+        padding: 0.375rem 0.875rem;
+        border-radius: 0.625rem;
+        background-color: var(--btn-work);
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        white-space: nowrap;
+        transition: background-color 150ms ease;
+      }
+
+      .btn-week-start:hover {
+        background-color: var(--work-hover);
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-shrink: 0;
+      }
+
+      .btn-ghost {
+        min-height: 40px;
+        min-width: 40px;
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border);
+        background-color: transparent;
+        color: var(--text-secondary);
+        font-size: 0.75rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        white-space: nowrap;
+        transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--border-hover);
+        color: var(--text);
+      }
+
+      .btn-primary-sm {
+        min-height: 40px;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        background-color: var(--btn-work);
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+        transition: background-color 150ms ease, transform 100ms ease;
+      }
+
+      .btn-primary-sm:hover {
+        background-color: var(--work-hover);
+      }
+
+      .main {
+        flex: 1;
+        width: 100%;
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .main {
+          padding: 3rem 1.5rem;
+        }
+      }
+
+      .card {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .card {
+          padding: 2rem;
+        }
+      }
+
+      .routine-wrap {
+        max-width: 42rem;
+        margin: 0 auto;
+      }
+
+      .routine-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .segmented {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        background-color: var(--recessed);
+        border-radius: 0.75rem;
+        width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .segmented {
+          flex-wrap: nowrap;
+          gap: 0;
+          width: auto;
+          align-self: flex-start;
+        }
+      }
+
+      .seg-btn {
+        flex: 1;
+        min-height: 40px;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        transition: all 150ms ease;
+      }
+
+      @media (min-width: 640px) {
+        .seg-btn {
+          flex: initial;
+        }
+      }
+
+      .seg-btn:hover {
+        color: var(--text);
+      }
+
+      .seg-btn.active {
+        background-color: var(--tab-active);
+        color: var(--text);
+        box-shadow: var(--shadow-xs);
+      }
+
+      .routine-header {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .routine-header {
+          flex-direction: row;
+          align-items: flex-start;
+          justify-content: space-between;
+        }
+      }
+
+      .routine-title {
+        font-size: 1.875rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+
+      @media (min-width: 640px) {
+        .routine-title {
+          font-size: 2.25rem;
+        }
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .sequence-list {
+        margin: 0 -1.5rem;
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      @media (min-width: 640px) {
+        .sequence-list {
+          margin: 0 -2rem;
+        }
+      }
+
+      .sequence-row {
+        padding: 0.875rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .sequence-row:last-child {
+        border-bottom: none;
+      }
+
+      @media (min-width: 640px) {
+        .sequence-row {
+          padding: 0.875rem 2rem;
+        }
+      }
+
+      .sequence-row.muted-row {
+        background-color: var(--surface-alt);
+      }
+
+      .row-left {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        min-width: 0;
+      }
+
+      .row-num {
+        width: 1.25rem;
+        font-size: 0.75rem;
+        color: var(--text-dim);
+        flex-shrink: 0;
+      }
+
+      .row-title {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .row-title.small {
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .row-note {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .row-note.accent {
+        color: var(--work);
+        font-weight: 500;
+      }
+
+      .row-time {
+        font-size: 0.875rem;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      .btn-start-lg {
+        width: 100%;
+        min-height: 52px;
+        padding: 0.875rem 1.5rem;
+        border-radius: 1rem;
+        background-color: var(--btn-work);
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.625rem;
+        transition: background-color 150ms ease, transform 100ms ease;
+      }
+
+      .btn-start-lg:hover {
+        background-color: var(--work-hover);
+      }
+
+      .btn-start-lg:active {
+        transform: scale(0.99);
+      }
+
+      /* Timer Layout */
+      .timer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .timer-grid {
+          grid-template-columns: 7fr 5fr;
+        }
+      }
+
+      .timer-utility {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .timer-step-info {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .phase-header {
+        text-align: center;
+        padding-top: 0.5rem;
+      }
+
+      .phase-kicker {
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        margin: 0;
+      }
+
+      .phase-title {
+        font-size: 1.875rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin-top: 0.375rem;
+        text-wrap: balance;
+      }
+
+      @media (min-width: 640px) {
+        .phase-title {
+          font-size: 2.25rem;
+        }
+      }
+
+      .ring-wrap {
+        position: relative;
+        width: 264px;
+        height: 264px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ring-svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+
+      .ring-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .countdown {
+        font-size: 3.75rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+
+      .ring-sub {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-top: 0.5rem;
+      }
+
+      .transport-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        padding-top: 0.25rem;
+      }
+
+      .btn-icon-sq {
+        width: 48px;
+        height: 48px;
+        border-radius: 1rem;
+        border: 1px solid var(--border);
+        background-color: var(--recessed);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 150ms ease, opacity 150ms ease;
+      }
+
+      .btn-icon-sq:hover:not(:disabled) {
+        background-color: var(--border);
+      }
+
+      .btn-icon-sq:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      .btn-pause {
+        min-width: 148px;
+        height: 56px;
+        padding: 0 1.5rem;
+        border-radius: 1rem;
+        color: #ffffff;
+        font-size: 0.875rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.625rem;
+        transition: transform 100ms ease;
+      }
+
+      .btn-pause:active {
+        transform: scale(0.98);
+      }
+
+      .adjust-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      .btn-adjust {
+        min-height: 40px;
+        padding: 0.375rem 0.875rem;
+        border-radius: 0.75rem;
+        background-color: var(--recessed);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        font-size: 0.75rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        transition: border-color 150ms ease, color 150ms ease;
+      }
+
+      .btn-adjust:hover {
+        border-color: var(--border-hover);
+        color: var(--text);
+      }
+
+      .up-next {
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.875rem;
+      }
+
+      .queue-card {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1.5rem;
+        overflow: hidden;
+      }
+
+      .queue-header {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .queue-scroll {
+        max-height: 480px;
+        overflow-y: auto;
+      }
+
+      .queue-item {
+        width: 100%;
+        padding: 0.75rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border-subtle);
+        transition: background-color 120ms ease, opacity 120ms ease;
+      }
+
+      .queue-item:last-child {
+        border-bottom: none;
+      }
+
+      .queue-item.past {
+        opacity: 0.45;
+      }
+
+      .queue-item.past:hover {
+        opacity: 0.8;
+      }
+
+      .queue-item:not(.current):hover {
+        background-color: var(--recessed);
+      }
+
+      /* Set Complete & Workout Complete */
+      .center-card {
+        max-width: 36rem;
+        margin: 0 auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .badge-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 1rem;
+        background-color: var(--rest-bg);
+        color: var(--rest);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .set-pills {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        font-size: 0.75rem;
+      }
+
+      .set-pill {
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        color: var(--text-dim);
+      }
+
+      .set-pill.done {
+        border-color: rgba(45, 212, 191, 0.4);
+        background-color: var(--rest-bg);
+        color: var(--rest);
+      }
+
+      .set-pill.next {
+        border-color: var(--btn-work);
+        color: var(--work);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        width: 100%;
+        max-width: 26rem;
+        padding: 1rem 0;
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .stat-val {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0.25rem 0 0;
+      }
+
+      .cta-pair {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 100%;
+        justify-content: center;
+      }
+
+      @media (min-width: 640px) {
+        .cta-pair {
+          flex-direction: row;
+        }
+      }
+
+      .btn-cta-main {
+        min-height: 48px;
+        padding: 0.75rem 1.75rem;
+        border-radius: 0.75rem;
+        background-color: var(--btn-work);
+        color: #ffffff;
+        font-size: 0.875rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .btn-cta-main:hover {
+        background-color: var(--work-hover);
+      }
+
+      .btn-cta-sec {
+        min-height: 48px;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border);
+        background-color: var(--recessed);
+        color: var(--text);
+        font-size: 0.875rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .btn-cta-sec:hover {
+        border-color: var(--border-hover);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .sm-inline {
+        display: none;
+      }
+
+      @media (min-width: 640px) {
+        .sm-inline {
+          display: inline;
+        }
+      }
+
+      .color-water {
+        color: var(--water);
+      }
+      .color-prep {
+        color: var(--prep);
+      }
+      .color-rest {
+        color: var(--rest);
+      }
+      .color-work {
+        color: var(--work);
+      }
+      .color-text {
+        color: var(--text);
+      }
+      .color-muted {
+        color: var(--text-muted);
+      }
+    </style>
+    <script>
+      try {
+        if (localStorage.getItem('cadence_theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" id="brandBtn" class="brand">Cadence</button>
+        <nav class="topnav" aria-label="Primary">
+          <button type="button" id="navRoutineBtn" class="nav-link active">Routine</button>
+          <button type="button" id="navWeekBtn" class="nav-link">Weekly Plan</button>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" id="themeTopBtn" class="btn-ghost" aria-label="Toggle theme"></button>
+          <button type="button" id="startTopBtn" class="btn-primary-sm"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main" id="appRoot"></main>
+
+    <script>
+      (function () {
+        const PRESETS = [
+          {
+            id: 'upper-body',
+            tabLabel: 'Preset 1 · Pull & Push',
+            title: 'Pull-ups, Push-ups & Chin-ups',
+            totalSets: 3,
+            waterSec: 15,
+            prepSec: 10,
+            exerciseLabel: '0:20 pull/chin · 0:25 push',
+            restLabel: '0:55 rest',
+            timeline: [
+              { id: 'p1-0', type: 'water', title: 'Drink Water', durationSec: 15 },
+              { id: 'p1-1', type: 'prep', title: 'Get Ready', durationSec: 10 },
+              { id: 'p1-2', type: 'exercise', title: 'Pull-ups', durationSec: 20, exIdx: 1, totalEx: 3 },
+              { id: 'p1-3', type: 'rest', title: 'Rest', durationSec: 55 },
+              { id: 'p1-4', type: 'prep', title: 'Get Ready', durationSec: 10 },
+              { id: 'p1-5', type: 'exercise', title: 'Push-ups', durationSec: 25, exIdx: 2, totalEx: 3, isInterleaved: true },
+              { id: 'p1-6', type: 'rest', title: 'Rest', durationSec: 55 },
+              { id: 'p1-7', type: 'prep', title: 'Get Ready', durationSec: 10 },
+              { id: 'p1-8', type: 'exercise', title: 'Chin-ups', durationSec: 20, exIdx: 3, totalEx: 3 },
+              { id: 'p1-9', type: 'rest', title: 'Rest', durationSec: 55 },
+            ],
+          },
+          {
+            id: 'ab-day',
+            tabLabel: 'Preset 2 · Ab Day',
+            title: 'Ab Roller Session',
+            totalSets: 3,
+            waterSec: 15,
+            prepSec: 10,
+            exerciseLabel: '0:30 exercise',
+            restLabel: '0:40 rest',
+            timeline: [
+              { id: 'p2-0', type: 'water', title: 'Drink Water', durationSec: 15 },
+              { id: 'p2-1', type: 'prep', title: 'Get Ready', durationSec: 10 },
+              { id: 'p2-2', type: 'exercise', title: 'Ab Roller · Session 1', durationSec: 30, exIdx: 1, totalEx: 3 },
+              { id: 'p2-3', type: 'rest', title: 'Rest', durationSec: 40 },
+              { id: 'p2-4', type: 'prep', title: 'Get Ready', durationSec: 10 },
+              { id: 'p2-5', type: 'exercise', title: 'Ab Roller · Session 2', durationSec: 30, exIdx: 2, totalEx: 3 },
+              { id: 'p2-6', type: 'rest', title: 'Rest', durationSec: 40 },
+              { id: 'p2-7', type: 'prep', title: 'Get Ready', durationSec: 10 },
+              { id: 'p2-8', type: 'exercise', title: 'Ab Roller · Session 3', durationSec: 30, exIdx: 3, totalEx: 3 },
+              { id: 'p2-9', type: 'rest', title: 'Rest', durationSec: 40 },
+            ],
+          },
+          {
+            id: 'leg-day',
+            tabLabel: 'Preset 3 · Leg Day',
+            title: 'Hardcore Explosive Leg Day',
+            totalSets: 3,
+            waterSec: 15,
+            prepSec: 9,
+            exerciseLabel: '0:25 warm-up · 2×(0:30 lunges · 0:45 high jumps)',
+            restLabel: '0:35 / 1:05 / 1:15 · 0:50 end',
+            timeline: [
+              { id: 'p3-0', type: 'water', title: 'Drink Water', durationSec: 15 },
+              { id: 'p3-1', type: 'prep', title: 'Get Ready', durationSec: 9 },
+              { id: 'p3-2', type: 'exercise', title: 'Light Split Jumps', durationSec: 25, exIdx: 1, totalEx: 5, note: 'Warm-up, switch legs' },
+              { id: 'p3-3', type: 'rest', title: 'Rest', durationSec: 35 },
+              { id: 'p3-4', type: 'prep', title: 'Get Ready', durationSec: 9 },
+              { id: 'p3-5', type: 'exercise', title: 'Explosive Jumping Lunges', durationSec: 30, exIdx: 2, totalEx: 5, note: 'Round 1 · Max power' },
+              { id: 'p3-6', type: 'rest', title: 'Rest', durationSec: 65 },
+              { id: 'p3-7', type: 'prep', title: 'Get Ready', durationSec: 9 },
+              { id: 'p3-8', type: 'exercise', title: 'Max High Jumps', durationSec: 45, exIdx: 3, totalEx: 5, note: 'Round 1 · Jump high, reset each rep' },
+              { id: 'p3-9', type: 'rest', title: 'Rest', durationSec: 75 },
+              { id: 'p3-10', type: 'prep', title: 'Get Ready', durationSec: 9 },
+              { id: 'p3-11', type: 'exercise', title: 'Explosive Jumping Lunges', durationSec: 30, exIdx: 4, totalEx: 5, note: 'Round 2 · Burnout push' },
+              { id: 'p3-12', type: 'rest', title: 'Rest', durationSec: 65 },
+              { id: 'p3-13', type: 'prep', title: 'Get Ready', durationSec: 9 },
+              { id: 'p3-14', type: 'exercise', title: 'Max High Jumps', durationSec: 45, exIdx: 5, totalEx: 5, note: 'Round 2 · Final max-height push' },
+              { id: 'p3-15', type: 'rest', title: 'Rest', durationSec: 50 },
+            ],
+          },
+        ];
+
+        const WEEKLY_PLAN = [
+          { dayIndex: 1, day: 'Monday', presetId: 'upper-body', label: 'Pull & Push', detail: 'Clinch pull & punch endurance · 3 sets (0:20 pull/chin, 0:25 push)' },
+          { dayIndex: 2, day: 'Tuesday', presetId: 'ab-day', label: 'Ab Day', detail: 'Sprawl & body-shot core armor · 3 sets (3× 0:30 Ab Roller)' },
+          { dayIndex: 3, day: 'Wednesday', presetId: 'leg-day', label: 'Leg Day · Hardcore', detail: 'Takedown & footwork power · 3 sets (Split Jumps + 2× Lunges/High Jumps)' },
+          { dayIndex: 4, day: 'Thursday', presetId: 'upper-body', label: 'Pull & Push', detail: 'Upper strength & grip stamina · 3 sets (0:20 pull/chin, 0:25 push)' },
+          { dayIndex: 5, day: 'Friday', presetId: 'ab-day', label: 'Ab Day', detail: 'Core stability & active recovery · 3 sets (3× 0:30 Ab Roller)' },
+          { dayIndex: 6, day: 'Saturday', presetId: 'leg-day', label: 'Leg Day · Hardcore', detail: 'Peak jump power before rest · 3 sets (Split Jumps + 2× Lunges/High Jumps)' },
+          { dayIndex: 0, day: 'Sunday', presetId: null, label: 'Rest Day', detail: 'Full CNS & joint recovery — no workout scheduled' },
+        ];
+
+        const ICONS = {
+          play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+          pause: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>',
+          skipBack: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg>',
+          skipForward: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>',
+          rotate: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+          plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+          arrowLeft: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
+          sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+          moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+          volOn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>',
+          volOff: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>',
+          check: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+        };
+
+        // Loud Compressor-Backed Web Audio Engine
+        const sound = {
+          ctx: null,
+          out: null,
+          enabled: true,
+          ensure() {
+            if (!this.ctx) {
+              const Ctx = window.AudioContext || window.webkitAudioContext;
+              if (Ctx) {
+                this.ctx = new Ctx();
+                const comp = this.ctx.createDynamicsCompressor();
+                comp.threshold.setValueAtTime(-16, this.ctx.currentTime);
+                comp.knee.setValueAtTime(10, this.ctx.currentTime);
+                comp.ratio.setValueAtTime(8, this.ctx.currentTime);
+                comp.attack.setValueAtTime(0.002, this.ctx.currentTime);
+                comp.release.setValueAtTime(0.15, this.ctx.currentTime);
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(1.0, this.ctx.currentTime);
+                comp.connect(gain);
+                gain.connect(this.ctx.destination);
+                this.out = comp;
+              }
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+            return this.ctx;
+          },
+          unlock() {
+            const ctx = this.ensure();
+            if (!ctx) return;
+            try {
+              const b = ctx.createBuffer(1, 1, 22050);
+              const s = ctx.createBufferSource();
+              s.buffer = b;
+              s.connect(ctx.destination);
+              s.start(0);
+            } catch (e) {}
+          },
+          tone(freq, dur, type, vol, delay) {
+            if (!this.enabled) return;
+            const ctx = this.ensure();
+            if (!ctx || !this.out) return;
+            const t = ctx.currentTime + (delay || 0);
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = type || 'triangle';
+            osc.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+            g.gain.setValueAtTime(vol, Math.max(t + 0.012, t + dur - 0.025));
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            osc.connect(g);
+            g.connect(this.out);
+            osc.start(t);
+            osc.stop(t + dur + 0.02);
+          },
+          dual(freq, dur, delay, vol) {
+            this.tone(freq, dur, 'sawtooth', vol * 0.75, delay);
+            this.tone(freq * 1.5, dur, 'square', vol * 0.45, delay);
+          },
+          water() {
+            this.tone(587.33, 0.14, 'sine', 0.65, 0);
+            this.tone(783.99, 0.2, 'sine', 0.65, 0.12);
+          },
+          prep(fromRest) {
+            if (fromRest) {
+              this.dual(783.99, 0.16, 0, 0.78);
+              this.dual(1046.5, 0.28, 0.2, 0.85);
+            } else {
+              this.tone(659.25, 0.16, 'triangle', 0.6, 0);
+            }
+          },
+          tick() {
+            this.tone(1174.66, 0.11, 'square', 0.55, 0);
+          },
+          exercise(high) {
+            if (high) {
+              this.dual(987.77, 0.15, 0, 0.8);
+              this.dual(987.77, 0.15, 0.19, 0.8);
+              this.dual(1318.51, 0.42, 0.38, 0.9);
+            } else {
+              this.dual(880, 0.14, 0, 0.7);
+              this.dual(1174.66, 0.32, 0.17, 0.8);
+            }
+          },
+          rest() {
+            this.dual(880, 0.16, 0, 0.78);
+            this.dual(587.33, 0.22, 0.18, 0.78);
+            this.dual(880, 0.16, 0.46, 0.78);
+            this.dual(587.33, 0.3, 0.64, 0.82);
+          },
+          complete() {
+            this.dual(523.25, 0.15, 0, 0.7);
+            this.dual(659.25, 0.15, 0.15, 0.7);
+            this.dual(783.99, 0.18, 0.3, 0.75);
+            this.dual(1046.5, 0.48, 0.48, 0.85);
+          },
+        };
+
+        // App State
+        let theme = 'dark';
+        let soundOn = true;
+        let presetId = 'upper-body';
+        let view = 'routine'; // 'routine' | 'timer' | 'setComplete' | 'finished'
+        let currentSet = 1;
+        let stepIndex = 0;
+        let isRunning = false;
+        let stepTotalSec = 0;
+        let remainingMs = 0;
+        let elapsedSec = 0;
+        let lastTickTime = null;
+        let lastCueSec = null;
+        let tickInterval = null;
+        let secInterval = null;
+
+        try {
+          if (localStorage.getItem('cadence_theme') === 'light') theme = 'light';
+          if (localStorage.getItem('cadence_sound') === 'false') soundOn = false;
+          const savedPreset = localStorage.getItem('cadence_preset_id');
+          if (savedPreset === 'ab-day' || savedPreset === 'leg-day') presetId = savedPreset;
+        } catch (e) {}
+
+        sound.enabled = soundOn;
+
+        function fmtTime(sec) {
+          const s = Math.max(0, Math.round(sec));
+          return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+        }
+
+        function fmtDur(sec) {
+          const s = Math.max(0, Math.round(sec));
+          const m = Math.floor(s / 60);
+          const r = s % 60;
+          if (m === 0) return r + 's';
+          if (r === 0) return m + 'm';
+          return m + 'm ' + r + 's';
+        }
+
+        function getPreset() {
+          return PRESETS.find((p) => p.id === presetId) || PRESETS[0];
+        }
+
+        function applyTheme() {
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          try {
+            localStorage.setItem('cadence_theme', theme);
+          } catch (e) {}
+        }
+
+        function stopIntervals() {
+          if (tickInterval) clearInterval(tickInterval);
+          if (secInterval) clearInterval(secInterval);
+          tickInterval = null;
+          secInterval = null;
+          lastTickTime = null;
+        }
+
+        function startIntervals() {
+          stopIntervals();
+          if (!isRunning || view !== 'timer') return;
+          lastTickTime = Date.now();
+          tickInterval = setInterval(() => {
+            const now = Date.now();
+            const delta = now - (lastTickTime || now);
+            lastTickTime = now;
+            remainingMs = Math.max(0, remainingMs - delta);
+            const ceilSec = Math.ceil(remainingMs / 1000);
+            if (ceilSec >= 1 && ceilSec <= 3 && lastCueSec !== ceilSec) {
+              lastCueSec = ceilSec;
+              sound.tick();
+            }
+            updateTimerDisplayOnly();
+            if (remainingMs <= 0) {
+              goToStep(stepIndex + 1, true);
+            }
+          }, 100);
+
+          secInterval = setInterval(() => {
+            elapsedSec += 1;
+          }, 1000);
+        }
+
+        function playStepSound(step, prevStep) {
+          if (!step) return;
+          if (step.type === 'water') sound.water();
+          else if (step.type === 'prep') sound.prep(prevStep && prevStep.type === 'rest');
+          else if (step.type === 'exercise')
+            sound.exercise(prevStep && (prevStep.type === 'rest' || prevStep.type === 'prep'));
+          else sound.rest();
+        }
+
+        function startRoutine() {
+          sound.enabled = soundOn;
+          sound.unlock();
+          const preset = getPreset();
+          currentSet = 1;
+          elapsedSec = 0;
+          stepIndex = 0;
+          stepTotalSec = preset.timeline[0].durationSec;
+          remainingMs = stepTotalSec * 1000;
+          lastCueSec = null;
+          isRunning = true;
+          view = 'timer';
+          playStepSound(preset.timeline[0], null);
+          render();
+          startIntervals();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToStep(nextIdx, autoPlay) {
+          sound.unlock();
+          const preset = getPreset();
+          const prevStep = preset.timeline[stepIndex];
+          if (nextIdx >= preset.timeline.length) {
+            isRunning = false;
+            stopIntervals();
+            sound.complete();
+            if (currentSet < preset.totalSets) {
+              view = 'setComplete';
+            } else {
+              view = 'finished';
+            }
+            render();
+            return;
+          }
+          const idx = Math.max(0, nextIdx);
+          const target = preset.timeline[idx];
+          stepIndex = idx;
+          stepTotalSec = target.durationSec;
+          remainingMs = target.durationSec * 1000;
+          lastCueSec = null;
+          isRunning = autoPlay;
+          view = 'timer';
+          playStepSound(target, prevStep);
+          render();
+          if (isRunning) startIntervals();
+          else stopIntervals();
+        }
+
+        function startNextSet() {
+          sound.unlock();
+          const preset = getPreset();
+          currentSet += 1;
+          stepIndex = 0;
+          const first = preset.timeline[0];
+          stepTotalSec = first.durationSec;
+          remainingMs = first.durationSec * 1000;
+          lastCueSec = null;
+          isRunning = true;
+          view = 'timer';
+          playStepSound(first, null);
+          render();
+          startIntervals();
+        }
+
+        function stepColorVar(type) {
+          if (type === 'water') return 'var(--water)';
+          if (type === 'prep') return 'var(--prep)';
+          if (type === 'rest') return 'var(--rest)';
+          return 'var(--work)';
+        }
+
+        function stepBtnColorVar(type) {
+          if (type === 'water') return 'var(--btn-water)';
+          if (type === 'prep') return 'var(--btn-prep)';
+          if (type === 'rest') return 'var(--btn-rest)';
+          return 'var(--btn-work)';
+        }
+
+        function stepBgVar(type) {
+          if (type === 'water') return 'var(--water-bg)';
+          if (type === 'prep') return 'var(--prep-bg)';
+          if (type === 'rest') return 'var(--rest-bg)';
+          return 'var(--work-bg)';
+        }
+
+        const RING_R = 116;
+        const RING_C = 2 * Math.PI * RING_R;
+
+        function updateTimerDisplayOnly() {
+          const clockEl = document.getElementById('timerClock');
+          const circleEl = document.getElementById('timerProgressCircle');
+          if (clockEl) {
+            clockEl.textContent = fmtTime(Math.ceil(remainingMs / 1000));
+          }
+          if (circleEl) {
+            const ratio = stepTotalSec > 0 ? Math.max(0, Math.min(1, remainingMs / (stepTotalSec * 1000))) : 0;
+            circleEl.style.strokeDashoffset = String(RING_C * (1 - ratio));
+          }
+        }
+
+        function renderTopBar() {
+          const themeBtn = document.getElementById('themeTopBtn');
+          const startBtn = document.getElementById('startTopBtn');
+          const navRoutine = document.getElementById('navRoutineBtn');
+          const navWeek = document.getElementById('navWeekBtn');
+          navRoutine.classList.toggle('active', view === 'routine');
+          navWeek.classList.toggle('active', view === 'week');
+          themeBtn.innerHTML =
+            (theme === 'dark' ? ICONS.sun : ICONS.moon) +
+            '<span class="sm-inline">' +
+            (theme === 'dark' ? 'Light' : 'Dark') +
+            '</span>';
+          startBtn.innerHTML = ICONS.play + 'Start Exercising';
+          startBtn.classList.toggle('hidden', view !== 'routine');
+        }
+
+        function render() {
+          renderTopBar();
+          const root = document.getElementById('appRoot');
+          const preset = getPreset();
+
+          if (view === 'week') {
+            const todayIdx = new Date().getDay();
+            const todayPlan = WEEKLY_PLAN.find((d) => d.dayIndex === todayIdx) || WEEKLY_PLAN[0];
+            const weekRowsHtml = WEEKLY_PLAN.map((item) => {
+              const isToday = item.dayIndex === todayIdx;
+              const isRestDay = !item.presetId;
+              const isAbDay = item.presetId === 'ab-day';
+              const isLegDay = item.presetId === 'leg-day';
+              const labelClass = isRestDay
+                ? 'color-rest'
+                : isAbDay
+                ? 'color-water'
+                : isLegDay
+                ? 'color-prep'
+                : 'color-work';
+
+              const actionHtml = isRestDay
+                ? '<span class="color-muted font-mono" style="font-size:0.75rem">Recovery</span>'
+                : '<div style="display:flex;align-items:center;gap:0.5rem">' +
+                  '<button type="button" class="btn-ghost" style="min-height:36px;padding:0.25rem 0.75rem" data-view-preset="' +
+                  item.presetId +
+                  '">View</button>' +
+                  '<button type="button" class="btn-week-start" data-start-preset="' +
+                  item.presetId +
+                  '">' +
+                  ICONS.play +
+                  'Start</button>' +
+                  '</div>';
+
+              return (
+                '<div class="week-day-row' +
+                (isToday ? ' today-row' : '') +
+                '">' +
+                '<div style="min-width:0">' +
+                '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">' +
+                '<span style="font-size:0.9375rem;font-weight:600;color:var(--text)">' +
+                item.day +
+                '</span>' +
+                '<span class="color-muted" style="font-size:0.75rem">·</span>' +
+                '<span class="' +
+                labelClass +
+                '" style="font-size:0.8125rem;font-weight:600">' +
+                item.label +
+                '</span>' +
+                (isToday
+                  ? '<span class="font-mono" style="font-size:0.75rem;color:var(--prep);font-weight:600">· Today</span>'
+                  : '') +
+                '</div>' +
+                '<p class="color-muted font-mono" style="font-size:0.75rem;margin:0.25rem 0 0">' +
+                item.detail +
+                '</p>' +
+                '</div>' +
+                actionHtml +
+                '</div>'
+              );
+            }).join('');
+
+            const todayCta = todayPlan.presetId
+              ? '<button type="button" id="startTodayBtn" class="btn-start-lg">' +
+                ICONS.play +
+                'Start Today (' +
+                todayPlan.day +
+                ' · ' +
+                todayPlan.label +
+                ')</button>'
+              : '<div style="padding:0.875rem 1rem;border-radius:1rem;background-color:var(--rest-bg);color:var(--rest);font-size:0.875rem;font-weight:500;text-align:center">Today is your Rest Day. Recover well and come back tomorrow.</div>';
+
+            root.innerHTML =
+              '<div class="routine-wrap"><section class="card routine-stack">' +
+              '<div class="routine-header">' +
+              '<div>' +
+              '<h1 class="routine-title">Weekly Workout Plan</h1>' +
+              '<div class="meta-row font-mono">' +
+              '<span>Combat Sports Split</span><span>·</span>' +
+              '<span>2× Pull &amp; Push</span><span>·</span>' +
+              '<span>2× Ab Day</span><span>·</span>' +
+              '<span>2× Leg Day</span><span>·</span>' +
+              '<span>1 Rest Day</span>' +
+              '</div></div></div>' +
+              '<div class="sequence-list">' +
+              weekRowsHtml +
+              '</div>' +
+              todayCta +
+              '</section></div>';
+
+            root.querySelectorAll('[data-view-preset]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                presetId = btn.getAttribute('data-view-preset');
+                try {
+                  localStorage.setItem('cadence_preset_id', presetId);
+                } catch (e) {}
+                view = 'routine';
+                render();
+              });
+            });
+            root.querySelectorAll('[data-start-preset]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                presetId = btn.getAttribute('data-start-preset');
+                try {
+                  localStorage.setItem('cadence_preset_id', presetId);
+                } catch (e) {}
+                startRoutine();
+              });
+            });
+            const startTodayEl = document.getElementById('startTodayBtn');
+            if (startTodayEl && todayPlan.presetId) {
+              startTodayEl.addEventListener('click', () => {
+                presetId = todayPlan.presetId;
+                try {
+                  localStorage.setItem('cadence_preset_id', presetId);
+                } catch (e) {}
+                startRoutine();
+              });
+            }
+            return;
+          }
+
+          if (view === 'routine') {
+            const setSec = preset.timeline.reduce((a, b) => a + b.durationSec, 0);
+            const tabsHtml = PRESETS.map(
+              (p) =>
+                '<button type="button" class="seg-btn' +
+                (p.id === preset.id ? ' active' : '') +
+                '" data-preset="' +
+                p.id +
+                '">' +
+                p.tabLabel +
+                '</button>',
+            ).join('');
+
+            const rowsHtml = preset.timeline
+              .map((step, i) => {
+                const muted = step.type !== 'exercise';
+                const cls =
+                  step.type === 'water'
+                    ? 'row-title small color-water'
+                    : step.type === 'prep'
+                    ? 'row-title small color-prep'
+                    : step.type === 'rest'
+                    ? 'row-title small color-rest'
+                    : 'row-title';
+                const timeCls =
+                  step.type === 'water'
+                    ? 'row-time font-mono color-water'
+                    : step.type === 'prep'
+                    ? 'row-time font-mono color-prep'
+                    : step.type === 'rest'
+                    ? 'row-time font-mono color-rest'
+                    : 'row-time font-mono';
+                let note = '';
+                if (step.type === 'water') note = '<span class="row-note">· Start only</span>';
+                else if (step.type === 'prep') note = '<span class="row-note">· Get in place</span>';
+                else if (step.isInterleaved)
+                  note = '<span class="row-note accent">· Between Pull-ups &amp; Chin-ups</span>';
+                else if (step.note) note = '<span class="row-note">· ' + step.note + '</span>';
+
+                return (
+                  '<div class="sequence-row' +
+                  (muted ? ' muted-row' : '') +
+                  '">' +
+                  '<div class="row-left">' +
+                  '<span class="row-num font-mono">' +
+                  String(i + 1).padStart(2, '0') +
+                  '</span>' +
+                  '<span class="' +
+                  cls +
+                  '">' +
+                  step.title +
+                  '</span>' +
+                  note +
+                  '</div>' +
+                  '<span class="' +
+                  timeCls +
+                  '">' +
+                  fmtTime(step.durationSec) +
+                  '</span>' +
+                  '</div>'
+                );
+              })
+              .join('');
+
+            root.innerHTML =
+              '<div class="routine-wrap"><section class="card routine-stack">' +
+              '<div class="segmented">' +
+              tabsHtml +
+              '</div>' +
+              '<div class="routine-header">' +
+              '<div>' +
+              '<h1 class="routine-title">' +
+              preset.title +
+              '</h1>' +
+              '<div class="meta-row font-mono">' +
+              '<span>' +
+              preset.totalSets +
+              ' sets</span><span>·</span>' +
+              '<span>' +
+              fmtTime(preset.waterSec) +
+              ' water</span><span>·</span>' +
+              '<span>' +
+              fmtTime(preset.prepSec) +
+              ' get ready</span><span>·</span>' +
+              '<span>' +
+              preset.exerciseLabel +
+              '</span><span>·</span>' +
+              '<span>' +
+              preset.restLabel +
+              '</span><span>·</span>' +
+              '<span>' +
+              fmtDur(setSec) +
+              ' / set</span>' +
+              '</div></div>' +
+              '<button type="button" id="soundRoutineBtn" class="btn-ghost">' +
+              (soundOn ? ICONS.volOn + 'Sound On' : ICONS.volOff + 'Muted') +
+              '</button>' +
+              '</div>' +
+              '<div class="sequence-list">' +
+              rowsHtml +
+              '</div>' +
+              '<button type="button" id="startMainBtn" class="btn-start-lg">' +
+              ICONS.play +
+              'Start Exercising</button>' +
+              '</section></div>';
+
+            root.querySelectorAll('[data-preset]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                presetId = btn.getAttribute('data-preset');
+                try {
+                  localStorage.setItem('cadence_preset_id', presetId);
+                } catch (e) {}
+                render();
+              });
+            });
+            document.getElementById('soundRoutineBtn').addEventListener('click', () => {
+              soundOn = !soundOn;
+              sound.enabled = soundOn;
+              try {
+                localStorage.setItem('cadence_sound', String(soundOn));
+              } catch (e) {}
+              render();
+            });
+            document.getElementById('startMainBtn').addEventListener('click', startRoutine);
+            return;
+          }
+
+          if (view === 'setComplete') {
+            const nextSet = currentSet + 1;
+            const pillsHtml = Array.from({ length: preset.totalSets }, (_, idx) => {
+              const n = idx + 1;
+              const cls = n <= currentSet ? 'set-pill done' : n === nextSet ? 'set-pill next' : 'set-pill';
+              return '<div class="' + cls + '">Set ' + n + (n <= currentSet ? ' ✓' : '') + '</div>';
+            }).join('');
+
+            root.innerHTML =
+              '<div class="card center-card">' +
+              '<div class="badge-icon">' +
+              ICONS.check +
+              '</div>' +
+              '<div>' +
+              '<p class="phase-kicker font-mono color-rest">Set ' +
+              currentSet +
+              ' of ' +
+              preset.totalSets +
+              ' finished</p>' +
+              '<h1 class="phase-title" style="margin-top:0.5rem">Ready for Set ' +
+              nextSet +
+              '?</h1>' +
+              '<p class="color-muted" style="font-size:0.875rem;margin:0.5rem 0 0">Timer is paused. Click below whenever you want to start the next set.</p>' +
+              '</div>' +
+              '<div class="set-pills font-mono">' +
+              pillsHtml +
+              '</div>' +
+              '<div class="cta-pair">' +
+              '<button type="button" id="startNextSetBtn" class="btn-cta-main">' +
+              ICONS.play +
+              'Start New Set (Set ' +
+              nextSet +
+              ' of ' +
+              preset.totalSets +
+              ')</button>' +
+              '<button type="button" id="backRoutineBtn" class="btn-cta-sec">' +
+              ICONS.arrowLeft +
+              'Back to Routine</button>' +
+              '</div>' +
+              '</div>';
+
+            document.getElementById('startNextSetBtn').addEventListener('click', startNextSet);
+            document.getElementById('backRoutineBtn').addEventListener('click', () => {
+              stopIntervals();
+              view = 'routine';
+              render();
+            });
+            return;
+          }
+
+          if (view === 'finished') {
+            const exPerSet = preset.timeline.filter((s) => s.type === 'exercise').length;
+            const totalEx = exPerSet * preset.totalSets;
+            const fallbackDur = preset.timeline.reduce((a, b) => a + b.durationSec, 0) * preset.totalSets;
+
+            root.innerHTML =
+              '<div class="card center-card">' +
+              '<div class="badge-icon">' +
+              ICONS.check +
+              '</div>' +
+              '<div>' +
+              '<h1 class="phase-title">Workout Complete</h1>' +
+              '<p class="color-muted" style="font-size:0.875rem;margin:0.5rem 0 0">All ' +
+              preset.totalSets +
+              ' sets finished. Great work.</p>' +
+              '</div>' +
+              '<div class="stats-grid">' +
+              '<div><p class="color-muted" style="font-size:0.75rem;margin:0">Sets</p><p class="stat-val font-mono">' +
+              preset.totalSets +
+              '</p></div>' +
+              '<div><p class="color-muted" style="font-size:0.75rem;margin:0">Exercises</p><p class="stat-val font-mono">' +
+              totalEx +
+              '</p></div>' +
+              '<div><p class="color-muted" style="font-size:0.75rem;margin:0">Elapsed</p><p class="stat-val font-mono color-rest">' +
+              fmtDur(elapsedSec || fallbackDur) +
+              '</p></div>' +
+              '</div>' +
+              '<div class="cta-pair">' +
+              '<button type="button" id="doAgainBtn" class="btn-cta-main">' +
+              ICONS.rotate +
+              'Do Again</button>' +
+              '<button type="button" id="backRoutineBtn" class="btn-cta-sec">' +
+              ICONS.arrowLeft +
+              'Back to Routine</button>' +
+              '</div>' +
+              '</div>';
+
+            document.getElementById('doAgainBtn').addEventListener('click', startRoutine);
+            document.getElementById('backRoutineBtn').addEventListener('click', () => {
+              stopIntervals();
+              view = 'routine';
+              render();
+            });
+            return;
+          }
+
+          // Active Timer View
+          const step = preset.timeline[stepIndex];
+          const nextStep = preset.timeline[stepIndex + 1];
+          const strokeCol = stepColorVar(step.type);
+          const btnCol = stepBtnColorVar(step.type);
+          const ratio = stepTotalSec > 0 ? Math.max(0, Math.min(1, remainingMs / (stepTotalSec * 1000))) : 0;
+          const dashOffset = RING_C * (1 - ratio);
+
+          let kicker = '';
+          if (step.type === 'water') kicker = 'Set ' + currentSet + ' · Hydration';
+          else if (step.type === 'prep') kicker = 'Set ' + currentSet + ' · Get in Place';
+          else if (step.type === 'rest') kicker = 'Set ' + currentSet + ' · Rest Recovery';
+          else kicker = 'Set ' + currentSet + ' · Exercise ' + step.exIdx + ' of ' + step.totalEx;
+
+          let subText = 'Paused';
+          if (isRunning) {
+            if (step.type === 'water') subText = 'Grab a quick sip';
+            else if (step.type === 'prep') subText = 'Get in position';
+            else if (step.type === 'rest') subText = 'Catch your breath';
+            else subText = 'Keep moving';
+          }
+
+          const upNextHtml = nextStep
+            ? '<div style="display:flex;align-items:center;gap:0.5rem;font-weight:500"><span style="color:' +
+              (nextStep.type === 'exercise' ? 'var(--text)' : stepColorVar(nextStep.type)) +
+              '">' +
+              nextStep.title +
+              '</span><span class="font-mono color-muted" style="font-size:0.75rem">· ' +
+              fmtTime(nextStep.durationSec) +
+              '</span></div>'
+            : '<span class="color-rest" style="font-size:0.75rem;font-weight:500">' +
+              (currentSet < preset.totalSets
+                ? 'End of Set ' + currentSet + ' — pauses for Set ' + (currentSet + 1)
+                : 'Final step — Finish line ahead') +
+              '</span>';
+
+          const queueHtml = preset.timeline
+            .map((q, idx) => {
+              const isCur = idx === stepIndex;
+              const isPast = idx < stepIndex;
+              const qCol = q.type === 'exercise' ? 'var(--text)' : stepColorVar(q.type);
+              const qCls = isCur ? 'queue-item current' : isPast ? 'queue-item past' : 'queue-item';
+              const bgStyle = isCur ? ' style="background-color:' + stepBgVar(q.type) + '"' : '';
+              return (
+                '<button type="button" class="' +
+                qCls +
+                '"' +
+                bgStyle +
+                ' data-jump="' +
+                idx +
+                '">' +
+                '<div class="row-left">' +
+                '<span class="row-num font-mono">' +
+                String(idx + 1).padStart(2, '0') +
+                '</span>' +
+                '<div>' +
+                '<div style="font-size:' +
+                (isCur || q.type === 'exercise' ? '0.875rem' : '0.75rem') +
+                ';font-weight:' +
+                (isCur ? '600' : '500') +
+                ';color:' +
+                (isCur ? 'var(--text)' : qCol) +
+                '">' +
+                q.title +
+                '</div>' +
+                (isCur
+                  ? '<div style="font-size:0.75rem;font-weight:500;color:' +
+                    stepColorVar(q.type) +
+                    '">Active now</div>'
+                  : '') +
+                '</div></div>' +
+                '<span class="font-mono" style="font-size:0.75rem;font-weight:600;color:' +
+                qCol +
+                '">' +
+                fmtTime(q.durationSec) +
+                '</span>' +
+                '</button>'
+              );
+            })
+            .join('');
+
+          root.innerHTML =
+            '<div class="timer-grid">' +
+            '<section class="card" style="display:flex;flex-direction:column;gap:1.5rem">' +
+            '<div class="timer-utility">' +
+            '<button type="button" id="exitTimerBtn" class="btn-ghost">' +
+            ICONS.arrowLeft +
+            'Routine</button>' +
+            '<div class="timer-step-info font-mono">Set ' +
+            currentSet +
+            '/' +
+            preset.totalSets +
+            ' · Step ' +
+            (stepIndex + 1) +
+            '/' +
+            preset.timeline.length +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:0.375rem">' +
+            '<button type="button" id="soundTimerBtn" class="btn-ghost">' +
+            (soundOn ? ICONS.volOn + '<span class="sm-inline">Sound On</span>' : ICONS.volOff + '<span class="sm-inline">Muted</span>') +
+            '</button></div></div>' +
+            '<div class="phase-header">' +
+            '<p class="phase-kicker" style="color:' +
+            strokeCol +
+            '">' +
+            kicker +
+            '</p>' +
+            '<h1 class="phase-title">' +
+            step.title +
+            '</h1>' +
+            (step.isInterleaved
+              ? '<p class="color-muted" style="font-size:0.75rem;margin:0.25rem 0 0">Between-exercise block</p>'
+              : step.note
+              ? '<p class="color-muted" style="font-size:0.75rem;margin:0.25rem 0 0">' + step.note + '</p>'
+              : '') +
+            '</div>' +
+            '<div class="ring-wrap">' +
+            '<svg class="ring-svg" viewBox="0 0 264 264" aria-hidden="true">' +
+            '<circle cx="132" cy="132" r="' +
+            RING_R +
+            '" fill="none" stroke="var(--track)" stroke-width="12"/>' +
+            '<circle id="timerProgressCircle" cx="132" cy="132" r="' +
+            RING_R +
+            '" fill="none" stroke="' +
+            strokeCol +
+            '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' +
+            RING_C +
+            '" stroke-dashoffset="' +
+            dashOffset +
+            '" style="transition:stroke-dashoffset 100ms linear"/>' +
+            '</svg>' +
+            '<div class="ring-center">' +
+            '<span id="timerClock" class="countdown font-mono">' +
+            fmtTime(Math.ceil(remainingMs / 1000)) +
+            '</span>' +
+            '<span class="ring-sub">' +
+            subText +
+            '</span>' +
+            '</div></div>' +
+            '<div class="transport-row">' +
+            '<button type="button" id="prevStepBtn" class="btn-icon-sq" aria-label="Previous step"' +
+            (stepIndex === 0 ? ' disabled' : '') +
+            '>' +
+            ICONS.skipBack +
+            '</button>' +
+            '<button type="button" id="playPauseBtn" class="btn-pause" style="background-color:' +
+            btnCol +
+            '">' +
+            (isRunning ? ICONS.pause + 'Pause' : ICONS.play + 'Resume') +
+            '</button>' +
+            '<button type="button" id="nextStepBtn" class="btn-icon-sq" aria-label="Next step">' +
+            ICONS.skipForward +
+            '</button>' +
+            '</div>' +
+            '<div class="adjust-row">' +
+            '<button type="button" id="restartStepBtn" class="btn-adjust">' +
+            ICONS.rotate +
+            'Restart Step</button>' +
+            '<button type="button" id="add15Btn" class="btn-adjust">' +
+            ICONS.plus +
+            '15s</button>' +
+            '</div>' +
+            '<div class="up-next"><span class="color-muted" style="font-size:0.75rem;font-weight:500">Up Next</span>' +
+            upNextHtml +
+            '</div>' +
+            '</section>' +
+            '<aside class="queue-card">' +
+            '<div class="queue-header">' +
+            '<h2 style="font-size:1rem;font-weight:600">Set ' +
+            currentSet +
+            ' Queue</h2>' +
+            '<span class="font-mono color-muted" style="font-size:0.75rem">Set ' +
+            currentSet +
+            ' of ' +
+            preset.totalSets +
+            '</span>' +
+            '</div>' +
+            '<div class="queue-scroll">' +
+            queueHtml +
+            '</div>' +
+            '</aside>' +
+            '</div>';
+
+          document.getElementById('exitTimerBtn').addEventListener('click', () => {
+            stopIntervals();
+            view = 'routine';
+            render();
+          });
+          document.getElementById('soundTimerBtn').addEventListener('click', () => {
+            soundOn = !soundOn;
+            sound.enabled = soundOn;
+            try {
+              localStorage.setItem('cadence_sound', String(soundOn));
+            } catch (e) {}
+            render();
+          });
+          document.getElementById('prevStepBtn').addEventListener('click', () => {
+            if (stepIndex > 0) goToStep(stepIndex - 1, isRunning);
+          });
+          document.getElementById('playPauseBtn').addEventListener('click', () => {
+            sound.unlock();
+            isRunning = !isRunning;
+            render();
+            if (isRunning) startIntervals();
+            else stopIntervals();
+          });
+          document.getElementById('nextStepBtn').addEventListener('click', () => {
+            goToStep(stepIndex + 1, true);
+          });
+          document.getElementById('restartStepBtn').addEventListener('click', () => {
+            goToStep(stepIndex, isRunning);
+          });
+          document.getElementById('add15Btn').addEventListener('click', () => {
+            stepTotalSec += 15;
+            remainingMs += 15000;
+            lastCueSec = null;
+            updateTimerDisplayOnly();
+          });
+          root.querySelectorAll('[data-jump]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-jump'));
+              goToStep(idx, true);
+            });
+          });
+        }
+
+        document.getElementById('brandBtn').addEventListener('click', () => {
+          stopIntervals();
+          view = 'routine';
+          render();
+        });
+        document.getElementById('navRoutineBtn').addEventListener('click', () => {
+          stopIntervals();
+          view = 'routine';
+          render();
+        });
+        document.getElementById('navWeekBtn').addEventListener('click', () => {
+          stopIntervals();
+          view = 'week';
+          render();
+        });
+        document.getElementById('themeTopBtn').addEventListener('click', () => {
+          theme = theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          render();
+        });
+        document.getElementById('startTopBtn').addEventListener('click', startRoutine);
+
+        applyTheme();
+        render();
+      })();
+    </script>
+  </body>
+</html>
