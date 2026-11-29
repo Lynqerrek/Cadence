@@ -324,9 +324,10 @@
 
       @media (min-width: 640px) {
         .segmented {
-          flex-wrap: nowrap;
-          gap: 0;
+          flex-wrap: wrap;
+          gap: 0.25rem;
           width: auto;
+          max-width: 100%;
           align-self: flex-start;
         }
       }
@@ -334,7 +335,7 @@
       .seg-btn {
         flex: 1;
         min-height: 40px;
-        padding: 0.5rem 1rem;
+        padding: 0.5rem 0.875rem;
         border-radius: 0.5rem;
         font-size: 0.75rem;
         font-weight: 500;
@@ -945,30 +946,49 @@
           },
           {
             id: 'leg-day',
-            tabLabel: 'Preset 3 · Leg Day',
-            title: 'Hardcore Explosive Leg Day',
+            tabLabel: 'Preset 3 · Leg Power',
+            title: 'Leg Power · Pure Explosiveness',
             totalSets: 3,
             waterSec: 15,
             prepSec: 9,
-            exerciseLabel: '0:25 warm-up · 2×(0:30 lunges · 0:45 high jumps)',
-            restLabel: '0:35 / 1:05 / 1:15 · 0:50 end',
+            exerciseLabel: '0:20 warm-up · 0:16 lunges · 0:24 high jumps',
+            restLabel: '0:40 / 1:25 rest · 0:50 end',
             timeline: [
               { id: 'p3-0', type: 'water', title: 'Drink Water', durationSec: 15 },
               { id: 'p3-1', type: 'prep', title: 'Get Ready', durationSec: 9 },
-              { id: 'p3-2', type: 'exercise', title: 'Light Split Jumps', durationSec: 25, exIdx: 1, totalEx: 5, note: 'Warm-up, switch legs' },
-              { id: 'p3-3', type: 'rest', title: 'Rest', durationSec: 35 },
+              { id: 'p3-2', type: 'exercise', title: 'Light Split Jumps', durationSec: 20, exIdx: 1, totalEx: 3, note: 'Warm-up, switch legs' },
+              { id: 'p3-3', type: 'rest', title: 'Rest', durationSec: 40 },
               { id: 'p3-4', type: 'prep', title: 'Get Ready', durationSec: 9 },
-              { id: 'p3-5', type: 'exercise', title: 'Explosive Jumping Lunges', durationSec: 30, exIdx: 2, totalEx: 5, note: 'Round 1 · Max power' },
-              { id: 'p3-6', type: 'rest', title: 'Rest', durationSec: 65 },
+              { id: 'p3-5', type: 'exercise', title: 'Explosive Jumping Lunges', durationSec: 16, exIdx: 2, totalEx: 3, note: 'Pure speed & height · crisp reps' },
+              { id: 'p3-6', type: 'rest', title: 'Rest', durationSec: 85 },
               { id: 'p3-7', type: 'prep', title: 'Get Ready', durationSec: 9 },
-              { id: 'p3-8', type: 'exercise', title: 'Max High Jumps', durationSec: 45, exIdx: 3, totalEx: 5, note: 'Round 1 · Jump high, reset each rep' },
-              { id: 'p3-9', type: 'rest', title: 'Rest', durationSec: 75 },
-              { id: 'p3-10', type: 'prep', title: 'Get Ready', durationSec: 9 },
-              { id: 'p3-11', type: 'exercise', title: 'Explosive Jumping Lunges', durationSec: 30, exIdx: 4, totalEx: 5, note: 'Round 2 · Burnout push' },
-              { id: 'p3-12', type: 'rest', title: 'Rest', durationSec: 65 },
-              { id: 'p3-13', type: 'prep', title: 'Get Ready', durationSec: 9 },
-              { id: 'p3-14', type: 'exercise', title: 'Max High Jumps', durationSec: 45, exIdx: 5, totalEx: 5, note: 'Round 2 · Final max-height push' },
-              { id: 'p3-15', type: 'rest', title: 'Rest', durationSec: 50 },
+              { id: 'p3-8', type: 'exercise', title: 'Max High Jumps', durationSec: 24, exIdx: 3, totalEx: 3, note: 'Peak height · full reset each rep' },
+              { id: 'p3-9', type: 'rest', title: 'Rest', durationSec: 50 },
+            ],
+          },
+          {
+            id: 'leg-burn',
+            tabLabel: 'Preset 4 · Leg Burn',
+            title: 'Leg Burn · Lactic & Strength-Endurance',
+            totalSets: 3,
+            waterSec: 15,
+            prepSec: 9,
+            exerciseLabel: '0:25 warm-up · 0:30 lunges · 0:45 high jumps · 0:40 hold',
+            restLabel: '0:35 / 1:00–1:05 rest · 0:50 end',
+            timeline: [
+              { id: 'p4-0', type: 'water', title: 'Drink Water', durationSec: 15 },
+              { id: 'p4-1', type: 'prep', title: 'Get Ready', durationSec: 9 },
+              { id: 'p4-2', type: 'exercise', title: 'Light Split Jumps', durationSec: 25, exIdx: 1, totalEx: 4, note: 'Warm-up, switch legs' },
+              { id: 'p4-3', type: 'rest', title: 'Rest', durationSec: 35 },
+              { id: 'p4-4', type: 'prep', title: 'Get Ready', durationSec: 9 },
+              { id: 'p4-5', type: 'exercise', title: 'Explosive Jumping Lunges', durationSec: 30, exIdx: 2, totalEx: 4, note: 'Hard pace · build lactic burn' },
+              { id: 'p4-6', type: 'rest', title: 'Rest', durationSec: 60 },
+              { id: 'p4-7', type: 'prep', title: 'Get Ready', durationSec: 9 },
+              { id: 'p4-8', type: 'exercise', title: 'Max High Jumps', durationSec: 45, exIdx: 3, totalEx: 4, note: 'Sustained effort under fatigue' },
+              { id: 'p4-9', type: 'rest', title: 'Rest', durationSec: 65 },
+              { id: 'p4-10', type: 'prep', title: 'Get Ready', durationSec: 9 },
+              { id: 'p4-11', type: 'exercise', title: 'Deep Squat Hold', durationSec: 40, exIdx: 4, totalEx: 4, note: 'Strength-endurance · isometric burn' },
+              { id: 'p4-12', type: 'rest', title: 'Rest', durationSec: 50 },
             ],
           },
         ];
@@ -976,10 +996,10 @@
         const WEEKLY_PLAN = [
           { dayIndex: 1, day: 'Monday', presetId: 'upper-body', label: 'Pull & Push', detail: 'Clinch pull & punch endurance · 3 sets (0:20 pull/chin, 0:25 push)' },
           { dayIndex: 2, day: 'Tuesday', presetId: 'ab-day', label: 'Ab Day', detail: 'Sprawl & body-shot core armor · 3 sets (3× 0:30 Ab Roller)' },
-          { dayIndex: 3, day: 'Wednesday', presetId: 'leg-day', label: 'Leg Day · Hardcore', detail: 'Takedown & footwork power · 3 sets (Split Jumps + 2× Lunges/High Jumps)' },
+          { dayIndex: 3, day: 'Wednesday', presetId: 'leg-day', label: 'Leg Power · Explosiveness', detail: 'Takedown speed & max jump height · 3 sets (0:16 lunges, 0:24 high jumps)' },
           { dayIndex: 4, day: 'Thursday', presetId: 'upper-body', label: 'Pull & Push', detail: 'Upper strength & grip stamina · 3 sets (0:20 pull/chin, 0:25 push)' },
           { dayIndex: 5, day: 'Friday', presetId: 'ab-day', label: 'Ab Day', detail: 'Core stability & active recovery · 3 sets (3× 0:30 Ab Roller)' },
-          { dayIndex: 6, day: 'Saturday', presetId: 'leg-day', label: 'Leg Day · Hardcore', detail: 'Peak jump power before rest · 3 sets (Split Jumps + 2× Lunges/High Jumps)' },
+          { dayIndex: 6, day: 'Saturday', presetId: 'leg-burn', label: 'Leg Burn · Lactic Endurance', detail: 'Late-round grit & strength-endurance · 3 sets (0:30/0:45 + 0:40 hold)' },
           { dayIndex: 0, day: 'Sunday', presetId: null, label: 'Rest Day', detail: 'Full CNS & joint recovery — no workout scheduled' },
         ];
 
@@ -1118,7 +1138,7 @@
           if (localStorage.getItem('cadence_theme') === 'light') theme = 'light';
           if (localStorage.getItem('cadence_sound') === 'false') soundOn = false;
           const savedPreset = localStorage.getItem('cadence_preset_id');
-          if (savedPreset === 'ab-day' || savedPreset === 'leg-day') presetId = savedPreset;
+          if (savedPreset === 'ab-day' || savedPreset === 'leg-day' || savedPreset === 'leg-burn') presetId = savedPreset;
         } catch (e) {}
 
         sound.enabled = soundOn;
@@ -1318,7 +1338,7 @@
               const isToday = item.dayIndex === todayIdx;
               const isRestDay = !item.presetId;
               const isAbDay = item.presetId === 'ab-day';
-              const isLegDay = item.presetId === 'leg-day';
+              const isLegDay = item.presetId === 'leg-day' || item.presetId === 'leg-burn';
               const labelClass = isRestDay
                 ? 'color-rest'
                 : isAbDay
@@ -1387,7 +1407,8 @@
               '<span>Combat Sports Split</span><span>·</span>' +
               '<span>2× Pull &amp; Push</span><span>·</span>' +
               '<span>2× Ab Day</span><span>·</span>' +
-              '<span>2× Leg Day</span><span>·</span>' +
+              '<span>1× Leg Power</span><span>·</span>' +
+              '<span>1× Leg Burn</span><span>·</span>' +
               '<span>1 Rest Day</span>' +
               '</div></div></div>' +
               '<div class="sequence-list">' +
