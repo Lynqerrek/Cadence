@@ -77,6 +77,10 @@
 
       * {
         box-sizing: border-box;
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -webkit-touch-callout: none;
       }
 
       html,
@@ -130,17 +134,21 @@
       .topbar-inner {
         max-width: 64rem;
         margin: 0 auto;
-        padding: 0 1rem;
-        height: 4rem;
+        padding: 0.625rem 1rem;
+        min-height: 4rem;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 2rem;
+        gap: 0.625rem 1rem;
       }
 
-      @media (min-width: 640px) {
+      @media (min-width: 768px) {
         .topbar-inner {
           padding: 0 1.5rem;
+          height: 4rem;
+          flex-wrap: nowrap;
+          gap: 2rem;
         }
       }
 
@@ -156,11 +164,27 @@
       }
 
       .topnav {
+        order: 3;
+        width: 100%;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 1.5rem;
+        gap: 0.375rem 1rem;
         font-size: 0.875rem;
         font-weight: 500;
+        border-top: 1px solid var(--border-subtle);
+        padding-top: 0.375rem;
+      }
+
+      @media (min-width: 768px) {
+        .topnav {
+          order: 0;
+          width: auto;
+          flex-wrap: nowrap;
+          gap: 1.375rem;
+          border-top: none;
+          padding-top: 0;
+        }
       }
 
       .nav-link {
@@ -691,6 +715,7 @@
       }
 
       .queue-scroll {
+        position: relative;
         max-height: 480px;
         overflow-y: auto;
       }
@@ -871,6 +896,233 @@
       .color-muted {
         color: var(--text-muted);
       }
+
+      /* Fighter Build (Outcomes) View */
+      .impact-kicker {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--work);
+        margin: 0 0 0.625rem;
+      }
+
+      .impact-hero-title {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        color: var(--text);
+        text-wrap: balance;
+      }
+
+      @media (min-width: 640px) {
+        .impact-hero-title {
+          font-size: 2.75rem;
+        }
+      }
+
+      .impact-accent {
+        color: var(--work);
+      }
+
+      .impact-lead {
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: var(--text-secondary);
+        margin: 0.875rem 0 0;
+      }
+
+      .impact-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.125rem 1rem;
+        padding: 1.25rem 0;
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      @media (min-width: 640px) {
+        .impact-metrics {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .impact-num {
+        font-size: 1.625rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+        margin: 0;
+      }
+
+      @media (min-width: 640px) {
+        .impact-num {
+          font-size: 1.875rem;
+        }
+      }
+
+      .impact-num-sub {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin: 0.375rem 0 0;
+        line-height: 1.35;
+      }
+
+      .pillar-row {
+        padding: 1.125rem 1.5rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .pillar-row:last-child {
+        border-bottom: none;
+      }
+
+      @media (min-width: 640px) {
+        .pillar-row {
+          padding: 1.25rem 2rem;
+          gap: 1.25rem;
+        }
+      }
+
+      .pillar-idx {
+        font-size: 0.875rem;
+        font-weight: 700;
+        padding-top: 0.125rem;
+        flex-shrink: 0;
+      }
+
+      .pillar-title {
+        font-size: 1.0625rem;
+        font-weight: 700;
+        color: var(--text);
+        margin: 0;
+        line-height: 1.25;
+      }
+
+      .pillar-tag {
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin: 0.25rem 0 0;
+      }
+
+      .pillar-facts {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.375rem;
+        margin-top: 0.625rem;
+        font-size: 0.8125rem;
+        line-height: 1.45;
+        color: var(--text-secondary);
+      }
+
+      .pillar-fact-key {
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .impact-verdict {
+        padding: 1.25rem 1.5rem;
+        border-radius: 1rem;
+        background: linear-gradient(135deg, var(--work-bg) 0%, var(--prep-bg) 55%, var(--rest-bg) 100%);
+        border: 1px solid var(--border);
+      }
+
+      .verdict-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+      }
+
+      @media (min-width: 640px) {
+        .verdict-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1rem;
+        }
+      }
+
+      .refuel-box {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border-radius: 1rem;
+        background-color: var(--prep-bg);
+        border: 1px solid rgba(251, 191, 36, 0.32);
+        text-align: left;
+      }
+
+      /* Plan Guide View */
+      .guide-day-row {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+      }
+
+      .guide-day-row:last-child {
+        border-bottom: none;
+      }
+
+      @media (min-width: 640px) {
+        .guide-day-row {
+          padding: 1.375rem 2rem;
+        }
+      }
+
+      .guide-day-row.today-row {
+        background-color: var(--surface-alt);
+      }
+
+      .guide-day-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .guide-facts {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.375rem;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: var(--text-secondary);
+      }
+
+      .ai-copy-wrap {
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        background-color: var(--recessed);
+        overflow: hidden;
+      }
+
+      .ai-copy-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--border-subtle);
+        background-color: var(--surface-alt);
+      }
+
+      .ai-copy-pre {
+        margin: 0;
+        padding: 1rem 1.125rem;
+        font-size: 0.75rem;
+        line-height: 1.55;
+        color: var(--text-secondary);
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 300px;
+        overflow-y: auto;
+      }
     </style>
     <script>
       try {
@@ -887,6 +1139,8 @@
         <nav class="topnav" aria-label="Primary">
           <button type="button" id="navRoutineBtn" class="nav-link active">Routine</button>
           <button type="button" id="navWeekBtn" class="nav-link">Weekly Plan</button>
+          <button type="button" id="navGuideBtn" class="nav-link">Plan Guide</button>
+          <button type="button" id="navResultsBtn" class="nav-link">Fighter Build</button>
         </nav>
         <div class="topbar-actions">
           <button type="button" id="themeTopBtn" class="btn-ghost" aria-label="Toggle theme"></button>
@@ -969,11 +1223,11 @@
           {
             id: 'leg-burn',
             tabLabel: 'Preset 4 · Leg Burn',
-            title: 'Leg Burn · Lactic & Strength-Endurance',
+            title: 'Leg Burn · Lactic Endurance',
             totalSets: 3,
             waterSec: 15,
             prepSec: 9,
-            exerciseLabel: '0:25 warm-up · 0:30 lunges · 0:45 high jumps · 0:40 hold',
+            exerciseLabel: '0:25 warm-up · 0:30 lunges · 0:45 high jumps · 0:35 split jumps',
             restLabel: '0:35 / 1:00–1:05 rest · 0:50 end',
             timeline: [
               { id: 'p4-0', type: 'water', title: 'Drink Water', durationSec: 15 },
@@ -987,8 +1241,37 @@
               { id: 'p4-8', type: 'exercise', title: 'Max High Jumps', durationSec: 45, exIdx: 3, totalEx: 4, note: 'Sustained effort under fatigue' },
               { id: 'p4-9', type: 'rest', title: 'Rest', durationSec: 65 },
               { id: 'p4-10', type: 'prep', title: 'Get Ready', durationSec: 9 },
-              { id: 'p4-11', type: 'exercise', title: 'Deep Squat Hold', durationSec: 40, exIdx: 4, totalEx: 4, note: 'Strength-endurance · isometric burn' },
+              { id: 'p4-11', type: 'exercise', title: 'Light Split Jumps', durationSec: 35, exIdx: 4, totalEx: 4, note: 'Burnout · rapid leg switches' },
               { id: 'p4-12', type: 'rest', title: 'Rest', durationSec: 50 },
+            ],
+          },
+          {
+            id: 'stamina-day',
+            tabLabel: 'Preset 5 · Lil Stamina Day',
+            title: 'Lil Stamina Day',
+            totalSets: 1,
+            waterSec: 25,
+            prepSec: 9,
+            exerciseLabel: '6× 2:00 shadowboxing',
+            restLabel: '2:00 rest · 0:25 water after',
+            timeline: [
+              { id: 'p5-0', type: 'prep', title: 'Get Ready', durationSec: 9 },
+              { id: 'p5-1', type: 'exercise', title: 'Shadowboxing · Round 1', durationSec: 120, exIdx: 1, totalEx: 6, note: 'Loose rhythm & footwork' },
+              { id: 'p5-2', type: 'rest', title: 'Rest', durationSec: 120 },
+              { id: 'p5-3', type: 'water', title: 'Drink Water', durationSec: 25, note: 'After rest' },
+              { id: 'p5-4', type: 'exercise', title: 'Shadowboxing · Round 2', durationSec: 120, exIdx: 2, totalEx: 6, note: 'Loose rhythm & footwork' },
+              { id: 'p5-5', type: 'rest', title: 'Rest', durationSec: 120 },
+              { id: 'p5-6', type: 'water', title: 'Drink Water', durationSec: 25, note: 'After rest' },
+              { id: 'p5-7', type: 'exercise', title: 'Shadowboxing · Round 3', durationSec: 120, exIdx: 3, totalEx: 6, note: 'Crisp combos & head movement' },
+              { id: 'p5-8', type: 'rest', title: 'Rest', durationSec: 120 },
+              { id: 'p5-9', type: 'water', title: 'Drink Water', durationSec: 25, note: 'After rest' },
+              { id: 'p5-10', type: 'exercise', title: 'Shadowboxing · Round 4', durationSec: 120, exIdx: 4, totalEx: 6, note: 'Crisp combos & head movement' },
+              { id: 'p5-11', type: 'rest', title: 'Rest', durationSec: 120 },
+              { id: 'p5-12', type: 'water', title: 'Drink Water', durationSec: 25, note: 'After rest' },
+              { id: 'p5-13', type: 'exercise', title: 'Shadowboxing · Round 5', durationSec: 120, exIdx: 5, totalEx: 6, note: 'Angles & defensive exits' },
+              { id: 'p5-14', type: 'rest', title: 'Rest', durationSec: 120 },
+              { id: 'p5-15', type: 'water', title: 'Drink Water', durationSec: 25, note: 'After rest' },
+              { id: 'p5-16', type: 'exercise', title: 'Shadowboxing · Round 6', durationSec: 120, exIdx: 6, totalEx: 6, note: 'Final round · sharp pace' },
             ],
           },
         ];
@@ -999,8 +1282,88 @@
           { dayIndex: 3, day: 'Wednesday', presetId: 'leg-day', label: 'Leg Power · Explosiveness', detail: 'Takedown speed & max jump height · 3 sets (0:16 lunges, 0:24 high jumps)' },
           { dayIndex: 4, day: 'Thursday', presetId: 'upper-body', label: 'Pull & Push', detail: 'Upper strength & grip stamina · 3 sets (0:20 pull/chin, 0:25 push)' },
           { dayIndex: 5, day: 'Friday', presetId: 'ab-day', label: 'Ab Day', detail: 'Core stability & active recovery · 3 sets (3× 0:30 Ab Roller)' },
-          { dayIndex: 6, day: 'Saturday', presetId: 'leg-burn', label: 'Leg Burn · Lactic Endurance', detail: 'Late-round grit & strength-endurance · 3 sets (0:30/0:45 + 0:40 hold)' },
-          { dayIndex: 0, day: 'Sunday', presetId: null, label: 'Rest Day', detail: 'Full CNS & joint recovery — no workout scheduled' },
+          { dayIndex: 6, day: 'Saturday', presetId: 'leg-burn', label: 'Leg Burn · Lactic Endurance', detail: 'Late-round grit & leg stamina · 3 sets (0:30 lunges, 0:45 high jumps, 0:35 split jumps)' },
+          { dayIndex: 0, day: 'Sunday', presetId: 'stamina-day', label: 'Lil Stamina Day', detail: 'Fight cardio · 1 set (6× 2:00 Shadowboxing, 2:00 rest, 0:25 water)' },
+        ];
+
+        const PLAN_GUIDE = [
+          {
+            dayIndex: 1,
+            day: 'Monday',
+            presetId: 'upper-body',
+            label: 'Pull & Push · Upper Strength',
+            color: 'color-work',
+            meta: 'Preset 1 · 3 sets · 4m 35s / set',
+            session: '0:15 water → 3×(0:10 prep + 0:20 Pull-ups / 0:25 Push-ups / 0:20 Chin-ups + 0:55 rest).',
+            whyHere: 'Starts the week with your upper body fresh so pull-ups and push-ups hit peak intensity before soreness accumulates.',
+            carryover: 'Builds clinch pulling power, collar-tie snap, grip endurance, and shoulder stamina for keeping your guard tight.',
+          },
+          {
+            dayIndex: 2,
+            day: 'Tuesday',
+            presetId: 'ab-day',
+            label: 'Ab Day · Core Bracing',
+            color: 'color-water',
+            meta: 'Preset 2 · 3 sets · 4m 15s / set',
+            session: '0:15 water → 3×(0:10 prep + 0:30 Ab Roller + 0:40 rest).',
+            whyHere: 'Bridges Monday upper work and Wednesday explosive legs—trains deep anti-extension without taxing shoulders or knees.',
+            carryover: 'Hardens your midsection against body shots, makes your hips heavier on sprawls, and transfers leg drive into punches.',
+          },
+          {
+            dayIndex: 3,
+            day: 'Wednesday',
+            presetId: 'leg-day',
+            label: 'Leg Power · Pure Explosiveness',
+            color: 'color-prep',
+            meta: 'Preset 3 · 3 sets · 4m 37s / set',
+            session: '0:15 water → 0:09 prep → 0:20 Light Split Jumps (0:40 rest) → 0:16 Jumping Lunges (1:25 rest) → 0:24 Max High Jumps (0:50 end rest).',
+            whyHere: 'Short crisp bouts with long 1:25 recovery keep your nervous system fresh mid-week so every jump is maximum speed and height.',
+            carryover: 'Trains fast-twitch first-step speed for takedown shoots, level changes, and light boxing footwork.',
+          },
+          {
+            dayIndex: 4,
+            day: 'Thursday',
+            presetId: 'upper-body',
+            label: 'Pull & Push · Upper Strength',
+            color: 'color-work',
+            meta: 'Preset 1 · 3 sets · 4m 35s / set',
+            session: 'Same Pull-ups (0:20), Push-ups (0:25), Chin-ups (0:20) structure with 0:55 rest after a full 72-hour upper-body gap.',
+            whyHere: 'Lats, arms, and chest have recovered since Monday while Wednesday leg work gets recovery time—zero overlapping fatigue.',
+            carryover: 'Doubles weekly pulling/pressing stimulus for wrestling underhooks and crisp Round-3 punching output.',
+          },
+          {
+            dayIndex: 5,
+            day: 'Friday',
+            presetId: 'ab-day',
+            label: 'Ab Day · Core Bracing',
+            color: 'color-water',
+            meta: 'Preset 2 · 3 sets · 4m 15s / set',
+            session: '0:15 water → 3×(0:10 prep + 0:30 Ab Roller + 0:40 rest).',
+            whyHere: 'Low-impact core conditioning between Thursday upper work and Saturday hardcore legs keeps you sharp going into the weekend.',
+            carryover: 'Reinforces spinal stiffness for scrambles, clinches, and absorbing torso pressure late in the training week.',
+          },
+          {
+            dayIndex: 6,
+            day: 'Saturday',
+            presetId: 'leg-burn',
+            label: 'Leg Burn · Lactic Endurance',
+            color: 'color-prep',
+            meta: 'Preset 4 · 3 sets · 6m 36s / set',
+            session: '0:15 water → 0:09 prep → 0:25 Light Split Jumps (0:35 rest) → 0:30 Jumping Lunges (1:00 rest) → 0:45 Max High Jumps (1:05 rest) → 0:35 Light Split Jumps burnout (0:50 end rest).',
+            whyHere: 'High-fatigue leg day sits on Saturday so legs get Sunday (no heavy plyo) + Monday (upper body) to recover before Wednesday speed work.',
+            carryover: 'Builds lactic tolerance and mental grit to keep exploding and shooting takedowns when your legs feel heavy.',
+          },
+          {
+            dayIndex: 0,
+            day: 'Sunday',
+            presetId: 'stamina-day',
+            label: 'Lil Stamina Day · Shadowboxing',
+            color: 'color-rest',
+            meta: 'Preset 5 · 1 set · 24m 14s',
+            session: '0:09 prep → 6× 2:00 Shadowboxing rounds with 2:00 rest between rounds and 0:25 Drink Water after every rest.',
+            whyHere: 'Zero-impact skill cardio lets your calves and joints recover after Saturday Leg Burn while keeping your fight timing sharp before Monday.',
+            carryover: 'Builds clean boxing rhythm, head movement, footwork flow, and steady heart-rate recovery between rounds.',
+          },
         ];
 
         const ICONS = {
@@ -1013,6 +1376,7 @@
           arrowLeft: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
           sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
           moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+          copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
           volOn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>',
           volOff: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>',
           check: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
@@ -1138,7 +1502,7 @@
           if (localStorage.getItem('cadence_theme') === 'light') theme = 'light';
           if (localStorage.getItem('cadence_sound') === 'false') soundOn = false;
           const savedPreset = localStorage.getItem('cadence_preset_id');
-          if (savedPreset === 'ab-day' || savedPreset === 'leg-day' || savedPreset === 'leg-burn') presetId = savedPreset;
+          if (savedPreset === 'ab-day' || savedPreset === 'leg-day' || savedPreset === 'leg-burn' || savedPreset === 'stamina-day') presetId = savedPreset;
         } catch (e) {}
 
         sound.enabled = soundOn;
@@ -1155,6 +1519,73 @@
           if (m === 0) return r + 's';
           if (r === 0) return m + 'm';
           return m + 'm ' + r + 's';
+        }
+
+        function escHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        }
+
+        function buildAiPlanText() {
+          const lines = [];
+          lines.push('MY 7-DAY WORKOUT PLAN (MMA / WRESTLING / BOXING)');
+          lines.push('Equipment: Pull-up bar, Ab roller, bodyweight + space for jumps & shadowboxing.');
+          lines.push('Format: Presets 1–4 are 3 sets each (timer pauses between sets until I click Start New Set). Preset 5 is 1 set.');
+          lines.push('');
+          lines.push('WEEKLY SCHEDULE & PURPOSE:');
+          PLAN_GUIDE.forEach((g) => {
+            lines.push('- ' + g.day + ' — ' + g.label + ' (' + g.meta + ')');
+            lines.push('  Session: ' + g.session);
+            lines.push('  Why here: ' + g.whyHere);
+            lines.push('  Carryover: ' + g.carryover);
+          });
+          lines.push('');
+          lines.push('EXACT PRESETS:');
+          PRESETS.forEach((p) => {
+            const setSec = p.timeline.reduce((a, b) => a + b.durationSec, 0);
+            const workSec = p.timeline.filter((s) => s.type === 'exercise').reduce((a, b) => a + b.durationSec, 0);
+            const stepStr = p.timeline.map((s) => s.title + ' ' + fmtTime(s.durationSec)).join(' -> ');
+            lines.push('- ' + p.tabLabel + ' (' + (p.totalSets === 1 ? '1 set' : p.totalSets + ' sets') + ', ' + fmtDur(setSec) + '/set, ' + fmtDur(workSec) + ' work/set):');
+            lines.push('  ' + stepStr);
+          });
+          lines.push('');
+          lines.push('WEEKLY TOTALS: 63 work bouts | 37m 15s pure work | 110m 53s total timer time.');
+          lines.push('Please review this 7-day plan for an MMA/wrestling/boxing athlete: evaluate recovery, explosive power vs endurance balance, and anything I should tweak.');
+          return lines.join('\n');
+        }
+
+        function copyTextToClipboard(text, btn) {
+          const markCopied = () => {
+            if (!btn) return;
+            const prev = btn.innerHTML;
+            btn.innerHTML = ICONS.copy + 'Copied!';
+            setTimeout(() => {
+              btn.innerHTML = prev;
+            }, 1800);
+          };
+          const fallbackCopy = () => {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              ta.style.userSelect = 'text';
+              ta.style.webkitUserSelect = 'text';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              markCopied();
+            } catch (e) {}
+          };
+          if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
         }
 
         function getPreset() {
@@ -1206,7 +1637,7 @@
           if (step.type === 'water') sound.water();
           else if (step.type === 'prep') sound.prep(prevStep && prevStep.type === 'rest');
           else if (step.type === 'exercise')
-            sound.exercise(prevStep && (prevStep.type === 'rest' || prevStep.type === 'prep'));
+            sound.exercise(prevStep && (prevStep.type === 'rest' || prevStep.type === 'prep' || prevStep.type === 'water'));
           else sound.rest();
         }
 
@@ -1315,8 +1746,12 @@
           const startBtn = document.getElementById('startTopBtn');
           const navRoutine = document.getElementById('navRoutineBtn');
           const navWeek = document.getElementById('navWeekBtn');
+          const navGuide = document.getElementById('navGuideBtn');
+          const navResults = document.getElementById('navResultsBtn');
           navRoutine.classList.toggle('active', view === 'routine');
           navWeek.classList.toggle('active', view === 'week');
+          navGuide.classList.toggle('active', view === 'guide');
+          navResults.classList.toggle('active', view === 'results');
           themeBtn.innerHTML =
             (theme === 'dark' ? ICONS.sun : ICONS.moon) +
             '<span class="sm-inline">' +
@@ -1329,7 +1764,225 @@
         function render() {
           renderTopBar();
           const root = document.getElementById('appRoot');
+          const prevQueueEl = document.getElementById('queueScroll');
+          const prevQueueTop = prevQueueEl ? prevQueueEl.scrollTop : 0;
           const preset = getPreset();
+
+          if (view === 'guide') {
+            const todayIdx = new Date().getDay();
+            const guideRowsHtml = PLAN_GUIDE.map((item) => {
+              const isToday = item.dayIndex === todayIdx;
+              return (
+                '<div class="guide-day-row' +
+                (isToday ? ' today-row' : '') +
+                '">' +
+                '<div class="guide-day-top">' +
+                '<div>' +
+                '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">' +
+                '<span style="font-size:1rem;font-weight:700;color:var(--text)">' +
+                item.day +
+                '</span>' +
+                '<span class="color-muted" style="font-size:0.75rem">·</span>' +
+                '<span class="' +
+                item.color +
+                '" style="font-size:0.875rem;font-weight:700">' +
+                item.label +
+                '</span>' +
+                (isToday
+                  ? '<span class="font-mono" style="font-size:0.75rem;color:var(--prep);font-weight:600">· Today</span>'
+                  : '') +
+                '</div>' +
+                '<p class="color-muted font-mono" style="font-size:0.75rem;margin:0.2rem 0 0">' +
+                item.meta +
+                '</p>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:0.5rem">' +
+                '<button type="button" class="btn-ghost" style="min-height:36px;padding:0.25rem 0.75rem" data-view-preset="' +
+                item.presetId +
+                '">View</button>' +
+                '<button type="button" class="btn-week-start" data-start-preset="' +
+                item.presetId +
+                '">' +
+                ICONS.play +
+                'Start</button>' +
+                '</div>' +
+                '</div>' +
+                '<div class="guide-facts">' +
+                '<div><span class="pillar-fact-key">Session:</span> ' +
+                item.session +
+                '</div>' +
+                '<div><span class="pillar-fact-key">Why Here:</span> ' +
+                item.whyHere +
+                '</div>' +
+                '<div><span class="pillar-fact-key">Carryover:</span> ' +
+                item.carryover +
+                '</div>' +
+                '</div>' +
+                '</div>'
+              );
+            }).join('');
+
+            const aiText = buildAiPlanText();
+            root.innerHTML =
+              '<div class="routine-wrap"><section class="card routine-stack">' +
+              '<div class="routine-header">' +
+              '<div>' +
+              '<p class="impact-kicker font-mono">Complete 7-Day Breakdown</p>' +
+              '<h1 class="impact-hero-title font-display">Every Day <span class="impact-accent">Explained</span>.</h1>' +
+              '<div class="meta-row font-mono" style="margin-top:0.75rem">' +
+              '<span>Mon/Thu Upper</span><span>·</span>' +
+              '<span>Tue/Fri Core</span><span>·</span>' +
+              '<span>Wed Speed Legs</span><span>·</span>' +
+              '<span>Sat Lactic Legs</span><span>·</span>' +
+              '<span>Sun Shadowbox</span>' +
+              '</div></div>' +
+              '<button type="button" id="copyGuideTopBtn" class="btn-cta-main" style="min-height:44px;padding:0.625rem 1.25rem;flex-shrink:0">' +
+              ICONS.copy +
+              'Copy All for AI</button>' +
+              '</div>' +
+              '<div class="ai-copy-wrap">' +
+              '<div class="ai-copy-bar">' +
+              '<span class="font-mono" style="font-size:0.75rem;font-weight:700;color:var(--text)">AI-Ready Plan Message</span>' +
+              '<button type="button" id="copyGuideBoxBtn" class="btn-ghost" style="min-height:34px;padding:0.25rem 0.75rem">' +
+              ICONS.copy +
+              'Copy Message</button>' +
+              '</div>' +
+              '<pre id="aiGuideText" class="ai-copy-pre font-mono">' +
+              escHtml(aiText) +
+              '</pre>' +
+              '</div>' +
+              '<div class="impact-metrics">' +
+              '<div><p class="impact-num font-mono color-work">72h Gap</p><p class="impact-num-sub">Between repeated upper &amp; leg work</p></div>' +
+              '<div><p class="impact-num font-mono color-water">Tue/Fri</p><p class="impact-num-sub">Core bridge protects joints</p></div>' +
+              '<div><p class="impact-num font-mono color-prep">2 Gears</p><p class="impact-num-sub">Fresh speed Wed · grit Sat</p></div>' +
+              '<div><p class="impact-num font-mono color-rest">Sun 1×6</p><p class="impact-num-sub">6× 2m shadowbox + 2m rest</p></div>' +
+              '</div>' +
+              '<div class="sequence-list">' +
+              guideRowsHtml +
+              '</div>' +
+              '</section></div>';
+
+            const copyTopBtn = document.getElementById('copyGuideTopBtn');
+            const copyBoxBtn = document.getElementById('copyGuideBoxBtn');
+            if (copyTopBtn) copyTopBtn.addEventListener('click', () => copyTextToClipboard(aiText, copyTopBtn));
+            if (copyBoxBtn) copyBoxBtn.addEventListener('click', () => copyTextToClipboard(aiText, copyBoxBtn));
+
+            root.querySelectorAll('[data-view-preset]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                presetId = btn.getAttribute('data-view-preset');
+                try {
+                  localStorage.setItem('cadence_preset_id', presetId);
+                } catch (e) {}
+                view = 'routine';
+                render();
+              });
+            });
+            root.querySelectorAll('[data-start-preset]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                presetId = btn.getAttribute('data-start-preset');
+                try {
+                  localStorage.setItem('cadence_preset_id', presetId);
+                } catch (e) {}
+                startRoutine();
+              });
+            });
+            return;
+          }
+
+          if (view === 'results') {
+            const todayIdx = new Date().getDay();
+            const todayPlan = WEEKLY_PLAN.find((d) => d.dayIndex === todayIdx) || WEEKLY_PLAN[0];
+            const ctaLabel = todayPlan.presetId
+              ? 'Start Today (' + todayPlan.day + ' · ' + todayPlan.label.split(' · ')[0] + ')'
+              : 'Open Weekly Plan';
+
+            root.innerHTML =
+              '<div class="routine-wrap"><section class="card routine-stack">' +
+              '<div>' +
+              '<p class="impact-kicker font-mono">Combat Athlete Specs · 7 Days / Wk</p>' +
+              '<h1 class="impact-hero-title font-display">Built to <span class="impact-accent">Out-Explode</span> &amp; Outlast.</h1>' +
+              '</div>' +
+              '<div class="impact-metrics">' +
+              '<div><p class="impact-num font-mono color-work">63</p><p class="impact-num-sub">Hard bouts / week</p></div>' +
+              '<div><p class="impact-num font-mono color-prep">37m 15s</p><p class="impact-num-sub">Pure work / week</p></div>' +
+              '<div><p class="impact-num font-mono color-water">110m 53s</p><p class="impact-num-sub">Total timer / week</p></div>' +
+              '<div><p class="impact-num font-mono color-rest">12m</p><p class="impact-num-sub">Sun shadowbox · 6 rds</p></div>' +
+              '</div>' +
+              '<div class="sequence-list">' +
+              '<div class="pillar-row">' +
+              '<span class="pillar-idx font-mono color-work">01</span>' +
+              '<div>' +
+              '<h2 class="pillar-title">Pulling &amp; Clinch Grip</h2>' +
+              '<p class="pillar-tag font-mono color-work">Mon &amp; Thu · 12 pull/chin bouts · 4m 00s work</p>' +
+              '<div class="pillar-facts">' +
+              '<div><span class="pillar-fact-key">Builds:</span> Thick lats, biceps, rear delts &amp; forearms</div>' +
+              '<div><span class="pillar-fact-key">Fight Edge:</span> Collar-tie snap, underhooks &amp; wrist control</div>' +
+              '</div></div></div>' +
+              '<div class="pillar-row">' +
+              '<span class="pillar-idx font-mono color-prep">02</span>' +
+              '<div>' +
+              '<h2 class="pillar-title">Pressing &amp; Guard Stamina</h2>' +
+              '<p class="pillar-tag font-mono color-prep">Mon &amp; Thu · 6 push-up bouts · 2m 30s work</p>' +
+              '<div class="pillar-facts">' +
+              '<div><span class="pillar-fact-key">Builds:</span> Chest, triceps &amp; front-delt endurance</div>' +
+              '<div><span class="pillar-fact-key">Fight Edge:</span> Tight high guard &amp; snappy Round-3 punches</div>' +
+              '</div></div></div>' +
+              '<div class="pillar-row">' +
+              '<span class="pillar-idx font-mono color-water">03</span>' +
+              '<div>' +
+              '<h2 class="pillar-title">Iron Core &amp; Sprawl Armor</h2>' +
+              '<p class="pillar-tag font-mono color-water">Tue &amp; Fri · 18 Ab Roller bouts · 9m 00s work</p>' +
+              '<div class="pillar-facts">' +
+              '<div><span class="pillar-fact-key">Builds:</span> Deep abs, obliques &amp; rigid anti-extension lock</div>' +
+              '<div><span class="pillar-fact-key">Fight Edge:</span> Heavy sprawl hips, body-shot armor &amp; punch torque</div>' +
+              '</div></div></div>' +
+              '<div class="pillar-row">' +
+              '<span class="pillar-idx font-mono color-rest">04</span>' +
+              '<div>' +
+              '<h2 class="pillar-title">Two-Gear Explosive Legs</h2>' +
+              '<p class="pillar-tag font-mono color-rest">Wed Power 3m 00s · Sat Burn 6m 45s · 21 bouts</p>' +
+              '<div class="pillar-facts">' +
+              '<div><span class="pillar-fact-key">Wed Power:</span> Fast-twitch shoots, footwork pop &amp; jump height (1:25 rest)</div>' +
+              '<div><span class="pillar-fact-key">Sat Burn:</span> Lactic grit + 0:35 Light Split Jumps burnout</div>' +
+              '</div></div></div>' +
+              '<div class="pillar-row">' +
+              '<span class="pillar-idx font-mono color-water">05</span>' +
+              '<div>' +
+              '<h2 class="pillar-title">Sunday Skill &amp; Aerobic Engine</h2>' +
+              '<p class="pillar-tag font-mono color-water">Sun Lil Stamina Day · 6× 2:00 Shadowboxing · 12m work</p>' +
+              '<div class="pillar-facts">' +
+              '<div><span class="pillar-fact-key">Builds:</span> Aerobic rhythm, shoulder snap &amp; zero-impact footwork flow</div>' +
+              '<div><span class="pillar-fact-key">Fight Edge:</span> Cleaner combos, sharper head movement &amp; faster recovery</div>' +
+              '</div></div></div>' +
+              '</div>' +
+              '<div class="impact-verdict">' +
+              '<p class="font-mono" style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text);margin:0">8–12 Week Result</p>' +
+              '<div class="verdict-grid">' +
+              '<div><p style="font-size:0.875rem;font-weight:700;color:var(--work);margin:0">Physique</p><p style="font-size:0.75rem;color:var(--text-secondary);margin:0.2rem 0 0">Wider back · tight waist · springy legs</p></div>' +
+              '<div><p style="font-size:0.875rem;font-weight:700;color:var(--prep);margin:0">Power</p><p style="font-size:0.75rem;color:var(--text-secondary);margin:0.2rem 0 0">Faster shoots · heavier clinch · higher pop</p></div>' +
+              '<div><p style="font-size:0.875rem;font-weight:700;color:var(--rest);margin:0">Gas Tank</p><p style="font-size:0.75rem;color:var(--text-secondary);margin:0.2rem 0 0">Zero leg fade in late rounds</p></div>' +
+              '</div>' +
+              '</div>' +
+              '<button type="button" id="resultsActionBtn" class="btn-start-lg">' +
+              ICONS.play +
+              ctaLabel +
+              '</button>' +
+              '</section></div>';
+
+            document.getElementById('resultsActionBtn').addEventListener('click', () => {
+              if (todayPlan.presetId) {
+                presetId = todayPlan.presetId;
+                try {
+                  localStorage.setItem('cadence_preset_id', presetId);
+                } catch (e) {}
+                startRoutine();
+              } else {
+                view = 'week';
+                render();
+              }
+            });
+            return;
+          }
 
           if (view === 'week') {
             const todayIdx = new Date().getDay();
@@ -1339,7 +1992,8 @@
               const isRestDay = !item.presetId;
               const isAbDay = item.presetId === 'ab-day';
               const isLegDay = item.presetId === 'leg-day' || item.presetId === 'leg-burn';
-              const labelClass = isRestDay
+              const isStaminaDay = item.presetId === 'stamina-day';
+              const labelClass = isRestDay || isStaminaDay
                 ? 'color-rest'
                 : isAbDay
                 ? 'color-water'
@@ -1409,7 +2063,7 @@
               '<span>2× Ab Day</span><span>·</span>' +
               '<span>1× Leg Power</span><span>·</span>' +
               '<span>1× Leg Burn</span><span>·</span>' +
-              '<span>1 Rest Day</span>' +
+              '<span>1× Lil Stamina Day</span>' +
               '</div></div></div>' +
               '<div class="sequence-list">' +
               weekRowsHtml +
@@ -1482,11 +2136,11 @@
                     ? 'row-time font-mono color-rest'
                     : 'row-time font-mono';
                 let note = '';
-                if (step.type === 'water') note = '<span class="row-note">· Start only</span>';
+                if (step.note) note = '<span class="row-note">· ' + step.note + '</span>';
+                else if (step.type === 'water') note = '<span class="row-note">· Start only</span>';
                 else if (step.type === 'prep') note = '<span class="row-note">· Get in place</span>';
                 else if (step.isInterleaved)
                   note = '<span class="row-note accent">· Between Pull-ups &amp; Chin-ups</span>';
-                else if (step.note) note = '<span class="row-note">· ' + step.note + '</span>';
 
                 return (
                   '<div class="sequence-row' +
@@ -1525,8 +2179,8 @@
               '</h1>' +
               '<div class="meta-row font-mono">' +
               '<span>' +
-              preset.totalSets +
-              ' sets</span><span>·</span>' +
+              (preset.totalSets === 1 ? '1 set' : preset.totalSets + ' sets') +
+              '</span><span>·</span>' +
               '<span>' +
               fmtTime(preset.waterSec) +
               ' water</span><span>·</span>' +
@@ -1638,9 +2292,11 @@
               '</div>' +
               '<div>' +
               '<h1 class="phase-title">Workout Complete</h1>' +
-              '<p class="color-muted" style="font-size:0.875rem;margin:0.5rem 0 0">All ' +
-              preset.totalSets +
-              ' sets finished. Great work.</p>' +
+              '<p class="color-muted" style="font-size:0.875rem;margin:0.5rem 0 0">' +
+              (preset.totalSets === 1
+                ? '1 set finished. Great work.'
+                : 'All ' + preset.totalSets + ' sets finished. Great work.') +
+              '</p>' +
               '</div>' +
               '<div class="stats-grid">' +
               '<div><p class="color-muted" style="font-size:0.75rem;margin:0">Sets</p><p class="stat-val font-mono">' +
@@ -1652,6 +2308,11 @@
               '<div><p class="color-muted" style="font-size:0.75rem;margin:0">Elapsed</p><p class="stat-val font-mono color-rest">' +
               fmtDur(elapsedSec || fallbackDur) +
               '</p></div>' +
+              '</div>' +
+              '<div class="refuel-box">' +
+              '<p class="font-mono color-prep" style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0">Post-Workout Reminder · Eat Something</p>' +
+              '<p style="font-size:0.9375rem;font-weight:700;color:var(--text);margin:0.25rem 0 0">Refuel with Protein + Carbs + Water (30–60 min)</p>' +
+              '<p style="font-size:0.8125rem;color:var(--text-secondary);margin:0.25rem 0 0">Eggs &amp; toast · Chicken/beef &amp; rice · Greek yogurt, oats &amp; banana</p>' +
               '</div>' +
               '<div class="cta-pair">' +
               '<button type="button" id="doAgainBtn" class="btn-cta-main">' +
@@ -1849,11 +2510,26 @@
             preset.totalSets +
             '</span>' +
             '</div>' +
-            '<div class="queue-scroll">' +
+            '<div id="queueScroll" class="queue-scroll">' +
             queueHtml +
             '</div>' +
             '</aside>' +
             '</div>';
+
+          const queueEl = document.getElementById('queueScroll');
+          const activeQueueEl = queueEl ? queueEl.querySelector('.queue-item.current') : null;
+          if (queueEl && activeQueueEl) {
+            queueEl.scrollTop = prevQueueTop;
+            const targetTop = Math.max(
+              0,
+              activeQueueEl.offsetTop - Math.max(0, (queueEl.clientHeight - activeQueueEl.clientHeight) * 0.35),
+            );
+            if (typeof queueEl.scrollTo === 'function') {
+              queueEl.scrollTo({ top: targetTop, behavior: 'smooth' });
+            } else {
+              queueEl.scrollTop = targetTop;
+            }
+          }
 
           document.getElementById('exitTimerBtn').addEventListener('click', () => {
             stopIntervals();
@@ -1911,6 +2587,16 @@
         document.getElementById('navWeekBtn').addEventListener('click', () => {
           stopIntervals();
           view = 'week';
+          render();
+        });
+        document.getElementById('navGuideBtn').addEventListener('click', () => {
+          stopIntervals();
+          view = 'guide';
+          render();
+        });
+        document.getElementById('navResultsBtn').addEventListener('click', () => {
+          stopIntervals();
+          view = 'results';
           render();
         });
         document.getElementById('themeTopBtn').addEventListener('click', () => {
