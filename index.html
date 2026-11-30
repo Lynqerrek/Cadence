@@ -43,6 +43,11 @@
         --btn-water: #0284c7;
         --tab-active: #ffffff;
         --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
+        --scroll-track: #efefe9;
+        --scroll-thumb: #c8c8c0;
+        --scroll-thumb-hover: #8e8e88;
+        --scroll-thumb-active: #c83717;
+        color-scheme: light;
       }
 
       html.dark {
@@ -73,6 +78,11 @@
         --btn-water: #0284c7;
         --tab-active: #2a2e37;
         --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --scroll-track: #111317;
+        --scroll-thumb: #2e333d;
+        --scroll-thumb-hover: #4b5262;
+        --scroll-thumb-active: #f05a37;
+        color-scheme: dark;
       }
 
       * {
@@ -81,6 +91,42 @@
         -webkit-user-select: none;
         -moz-user-select: none;
         -webkit-touch-callout: none;
+        scrollbar-width: thin;
+        scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+      }
+
+      *::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      *::-webkit-scrollbar-track {
+        background: var(--scroll-track);
+      }
+
+      *::-webkit-scrollbar-thumb {
+        background-color: var(--scroll-thumb);
+        border-radius: 9999px;
+        border: 2px solid var(--scroll-track);
+        transition: background-color 150ms ease;
+      }
+
+      *::-webkit-scrollbar-thumb:hover {
+        background-color: var(--scroll-thumb-hover);
+      }
+
+      *::-webkit-scrollbar-thumb:active {
+        background-color: var(--scroll-thumb-active);
+      }
+
+      *::-webkit-scrollbar-corner {
+        background: var(--scroll-track);
+      }
+
+      .queue-scroll::-webkit-scrollbar,
+      .ai-copy-pre::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
       }
 
       html,
@@ -538,6 +584,7 @@
 
       .timer-utility {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 0.5rem;
@@ -1217,6 +1264,45 @@
         font-weight: 600;
         color: var(--btn-text);
       }
+
+      .sound-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+      }
+
+      .sound-seg {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.125rem;
+        padding: 0.1875rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border);
+        background-color: var(--recessed);
+      }
+
+      .sound-seg-btn {
+        min-height: 32px;
+        padding: 0.25rem 0.625rem;
+        border-radius: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        transition: all 150ms ease;
+      }
+
+      .sound-seg-btn:hover {
+        color: var(--text);
+      }
+
+      .sound-seg-btn.active {
+        background-color: var(--tab-active);
+        color: var(--text);
+        box-shadow: var(--shadow-xs);
+      }
     </style>
     <script>
       try {
@@ -1353,29 +1439,32 @@
             totalSets: 4,
             waterSec: 20,
             prepSec: 10,
-            exerciseLabel: '1× 2:00 connected jabs + 6× 1:00 elbow rounds',
-            restLabel: '0:20 switch · 0:25 rest · 5× 0:20 water',
+            exerciseLabel: '1× 2:00 jabs + 6× 1:00 elbows + 1:00 freestyle',
+            restLabel: '0:20 switch · 0:25 rest · 6× 0:20 water',
             timeline: [
               { id: 'm1-0', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Pre-round hydration' },
               { id: 'm1-1', type: 'prep', title: 'Get Ready', durationSec: 10, note: 'Hands up, chin tucked, light stance bounce' },
-              { id: 'm1-2', type: 'exercise', title: 'Connected Jabs · 1–2 Both Arms', durationSec: 120, exIdx: 1, totalEx: 7, note: 'Connect Left & Right jabs/crosses (1–2s) fluidly like hitting a real target' },
+              { id: 'm1-2', type: 'exercise', title: 'Connected Jabs · 1–2 Both Arms', durationSec: 120, exIdx: 1, totalEx: 8, note: 'Connect Left & Right jabs/crosses (1–2s) fluidly like hitting a real target' },
               { id: 'm1-3', type: 'rest', title: 'Rest', durationSec: 25 },
               { id: 'm1-4', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip & reset shoulders' },
-              { id: 'm1-5', type: 'exercise', title: '10-to-4 Arcing Elbow · Left Arm', durationSec: 60, exIdx: 2, totalEx: 7, note: 'Step in, hip turn & slash down 10→4' },
+              { id: 'm1-5', type: 'exercise', title: '10-to-4 Arcing Elbow · Left Arm', durationSec: 60, exIdx: 2, totalEx: 8, note: 'Step in, hip turn & slash down 10→4' },
               { id: 'm1-6', type: 'rest', title: 'Switch Arms', durationSec: 20, note: 'Reset guard · switch side' },
-              { id: 'm1-7', type: 'exercise', title: '10-to-4 Arcing Elbow · Right Arm', durationSec: 60, exIdx: 3, totalEx: 7, note: 'Step in, hip turn & slash down 10→4' },
+              { id: 'm1-7', type: 'exercise', title: '10-to-4 Arcing Elbow · Right Arm', durationSec: 60, exIdx: 3, totalEx: 8, note: 'Step in, hip turn & slash down 10→4' },
               { id: 'm1-8', type: 'rest', title: 'Rest', durationSec: 25 },
               { id: 'm1-9', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip & breathe steady' },
-              { id: 'm1-10', type: 'exercise', title: 'Upward Elbow · Left Arm', durationSec: 60, exIdx: 4, totalEx: 7, note: 'Drive off legs & spear tight up the center' },
+              { id: 'm1-10', type: 'exercise', title: 'Upward Elbow · Left Arm', durationSec: 60, exIdx: 4, totalEx: 8, note: 'Drive off legs & spear tight up the center' },
               { id: 'm1-11', type: 'rest', title: 'Switch Arms', durationSec: 20, note: 'Reset guard · switch side' },
-              { id: 'm1-12', type: 'exercise', title: 'Upward Elbow · Right Arm', durationSec: 60, exIdx: 5, totalEx: 7, note: 'Drive off legs & spear tight up the center' },
+              { id: 'm1-12', type: 'exercise', title: 'Upward Elbow · Right Arm', durationSec: 60, exIdx: 5, totalEx: 8, note: 'Drive off legs & spear tight up the center' },
               { id: 'm1-13', type: 'rest', title: 'Rest', durationSec: 25 },
               { id: 'm1-14', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip before spinning rounds' },
-              { id: 'm1-15', type: 'exercise', title: 'Spinning Elbow · Left Arm', durationSec: 60, exIdx: 6, totalEx: 7, note: 'Pivot, spot target first, whip clean' },
+              { id: 'm1-15', type: 'exercise', title: 'Spinning Elbow · Left Arm', durationSec: 60, exIdx: 6, totalEx: 8, note: 'Pivot, spot target first, whip clean' },
               { id: 'm1-16', type: 'rest', title: 'Switch Arms', durationSec: 20, note: 'Catch balance · switch side' },
-              { id: 'm1-17', type: 'exercise', title: 'Spinning Elbow · Right Arm', durationSec: 60, exIdx: 7, totalEx: 7, note: 'Pivot, spot target first, whip clean' },
-              { id: 'm1-18', type: 'rest', title: 'Rest', durationSec: 30 },
-              { id: 'm1-19', type: 'water', title: 'Drink Water', durationSec: 20, note: 'End-of-set hydration' },
+              { id: 'm1-17', type: 'exercise', title: 'Spinning Elbow · Right Arm', durationSec: 60, exIdx: 7, totalEx: 8, note: 'Pivot, spot target first, whip clean' },
+              { id: 'm1-18', type: 'rest', title: 'Rest', durationSec: 25 },
+              { id: 'm1-19', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip before freestyle round' },
+              { id: 'm1-20', type: 'exercise', title: 'Freestyle · Punching & Elbows', durationSec: 60, exIdx: 8, totalEx: 8, note: 'Mix 1–2s, arcing, upward & spinning elbows freely — full flow' },
+              { id: 'm1-21', type: 'rest', title: 'Rest', durationSec: 30 },
+              { id: 'm1-22', type: 'water', title: 'Drink Water', durationSec: 20, note: 'End-of-set hydration' },
             ],
           },
           {
@@ -1385,48 +1474,51 @@
             totalSets: 4,
             waterSec: 20,
             prepSec: 10,
-            exerciseLabel: '10× 2:00 slow technique rounds (Left & Right Leg)',
-            restLabel: '0:20 switch · 0:25 rest · 6× 0:20 water',
+            exerciseLabel: '10× 2:00 slow kicks/knees + 1:00 freestyle',
+            restLabel: '0:20 switch · 0:25 rest · 7× 0:20 water',
             timeline: [
               { id: 'm2-0', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Pre-round hydration' },
               { id: 'm2-1', type: 'prep', title: 'Get Ready', durationSec: 10, note: 'Slow & controlled balance for knees' },
-              { id: 'm2-2', type: 'exercise', title: 'Teep Kick · Left Leg', durationSec: 120, exIdx: 1, totalEx: 10, note: 'Slow chamber high, push hips & recoil cleanly' },
+              { id: 'm2-2', type: 'exercise', title: 'Teep Kick · Left Leg', durationSec: 120, exIdx: 1, totalEx: 11, note: 'Slow chamber high, push hips & recoil cleanly' },
               { id: 'm2-3', type: 'rest', title: 'Switch Legs', durationSec: 20, note: 'Reset base & switch side' },
-              { id: 'm2-4', type: 'exercise', title: 'Teep Kick · Right Leg', durationSec: 120, exIdx: 2, totalEx: 10, note: 'Slow chamber high, push hips & recoil cleanly' },
+              { id: 'm2-4', type: 'exercise', title: 'Teep Kick · Right Leg', durationSec: 120, exIdx: 2, totalEx: 11, note: 'Slow chamber high, push hips & recoil cleanly' },
               { id: 'm2-5', type: 'rest', title: 'Rest', durationSec: 25 },
               { id: 'm2-6', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip & shake out hips' },
-              { id: 'm2-7', type: 'exercise', title: 'Knee Strike · Left Leg', durationSec: 120, exIdx: 3, totalEx: 10, note: 'Slow clinch pull · spear knee & hips forward' },
+              { id: 'm2-7', type: 'exercise', title: 'Knee Strike · Left Leg', durationSec: 120, exIdx: 3, totalEx: 11, note: 'Slow clinch pull · spear knee & hips forward' },
               { id: 'm2-8', type: 'rest', title: 'Switch Legs', durationSec: 20, note: 'Reset base & switch side' },
-              { id: 'm2-9', type: 'exercise', title: 'Knee Strike · Right Leg', durationSec: 120, exIdx: 4, totalEx: 10, note: 'Slow clinch pull · spear knee & hips forward' },
+              { id: 'm2-9', type: 'exercise', title: 'Knee Strike · Right Leg', durationSec: 120, exIdx: 4, totalEx: 11, note: 'Slow clinch pull · spear knee & hips forward' },
               { id: 'm2-10', type: 'rest', title: 'Rest', durationSec: 25 },
               { id: 'm2-11', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip & breathe steady' },
-              { id: 'm2-12', type: 'exercise', title: 'Side Kick · Left Leg', durationSec: 120, exIdx: 5, totalEx: 10, note: 'Slow standing-foot pivot · push heel straight out' },
+              { id: 'm2-12', type: 'exercise', title: 'Side Kick · Left Leg', durationSec: 120, exIdx: 5, totalEx: 11, note: 'Slow standing-foot pivot · push heel straight out' },
               { id: 'm2-13', type: 'rest', title: 'Switch Legs', durationSec: 20, note: 'Reset base & switch side' },
-              { id: 'm2-14', type: 'exercise', title: 'Side Kick · Right Leg', durationSec: 120, exIdx: 6, totalEx: 10, note: 'Slow standing-foot pivot · push heel straight out' },
+              { id: 'm2-14', type: 'exercise', title: 'Side Kick · Right Leg', durationSec: 120, exIdx: 6, totalEx: 11, note: 'Slow standing-foot pivot · push heel straight out' },
               { id: 'm2-15', type: 'rest', title: 'Rest', durationSec: 25 },
               { id: 'm2-16', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip before oblique rounds' },
-              { id: 'm2-17', type: 'exercise', title: 'Oblique Kick · Left Leg', durationSec: 120, exIdx: 7, totalEx: 10, note: 'Slow low control push to thigh · never lock out' },
+              { id: 'm2-17', type: 'exercise', title: 'Oblique Kick · Left Leg', durationSec: 120, exIdx: 7, totalEx: 11, note: 'Slow low control push to thigh · never lock out' },
               { id: 'm2-18', type: 'rest', title: 'Switch Legs', durationSec: 20, note: 'Reset base & switch side' },
-              { id: 'm2-19', type: 'exercise', title: 'Oblique Kick · Right Leg', durationSec: 120, exIdx: 8, totalEx: 10, note: 'Slow low control push to thigh · never lock out' },
+              { id: 'm2-19', type: 'exercise', title: 'Oblique Kick · Right Leg', durationSec: 120, exIdx: 8, totalEx: 11, note: 'Slow low control push to thigh · never lock out' },
               { id: 'm2-20', type: 'rest', title: 'Rest', durationSec: 25 },
               { id: 'm2-21', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip & loosen hamstrings before axe kicks' },
-              { id: 'm2-22', type: 'exercise', title: 'Axe Kick · Left Leg', durationSec: 120, exIdx: 9, totalEx: 10, note: 'Slow crescent lift straight up & drop heel cleanly down' },
+              { id: 'm2-22', type: 'exercise', title: 'Axe Kick · Left Leg', durationSec: 120, exIdx: 9, totalEx: 11, note: 'Slow crescent lift straight up & drop heel cleanly down' },
               { id: 'm2-23', type: 'rest', title: 'Switch Legs', durationSec: 20, note: 'Reset base & switch side' },
-              { id: 'm2-24', type: 'exercise', title: 'Axe Kick · Right Leg', durationSec: 120, exIdx: 10, totalEx: 10, note: 'Slow crescent lift straight up & drop heel cleanly down' },
-              { id: 'm2-25', type: 'rest', title: 'Rest', durationSec: 30 },
-              { id: 'm2-26', type: 'water', title: 'Drink Water', durationSec: 20, note: 'End-of-set hydration' },
+              { id: 'm2-24', type: 'exercise', title: 'Axe Kick · Right Leg', durationSec: 120, exIdx: 10, totalEx: 11, note: 'Slow crescent lift straight up & drop heel cleanly down' },
+              { id: 'm2-25', type: 'rest', title: 'Rest', durationSec: 25 },
+              { id: 'm2-26', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip before freestyle kicking round' },
+              { id: 'm2-27', type: 'exercise', title: 'Freestyle · Kicking & Knees', durationSec: 60, exIdx: 11, totalEx: 11, note: 'Flow freely with teeps, knees, side, oblique & axe kicks — both legs' },
+              { id: 'm2-28', type: 'rest', title: 'Rest', durationSec: 30 },
+              { id: 'm2-29', type: 'water', title: 'Drink Water', durationSec: 20, note: 'End-of-set hydration' },
             ],
           },
         ];
 
         const MMA_WEEKLY_PLAN = [
-          { dayIndex: 1, day: 'Monday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Connected Jabs (1–2), 10-to-4 Arcing, Upward & Spinning Elbows · 2:00 jabs + 1:00/arm elbows (4 sets)' },
-          { dayIndex: 2, day: 'Tuesday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Teep, Knee, Side, Oblique & Axe Kick · 2:00/leg slow form + 6× water (4 sets)' },
-          { dayIndex: 3, day: 'Wednesday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Connected 1–2 entries & crisp elbow angles · 5× water (4 sets)' },
-          { dayIndex: 4, day: 'Thursday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Controlled balance, chambering & high axe-kick drops · 2:00/leg slow form (4 sets)' },
-          { dayIndex: 5, day: 'Friday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Fluid jab–cross combinations & spinning elbow precision (4 sets)' },
-          { dayIndex: 6, day: 'Saturday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Controlled teeps, side thrusts, obliques & axe kicks · 2:00/leg slow form (4 sets)' },
-          { dayIndex: 0, day: 'Sunday', presetId: 'mma-punching', label: 'Punching & Elbows · Flow', detail: 'No-rest Sunday · connected 1–2 shadowboxing & clean elbow form (4 sets)' },
+          { dayIndex: 1, day: 'Monday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Connected Jabs (1–2), Elbows & 1:00 Freestyle finisher · 6× water (4 sets)' },
+          { dayIndex: 2, day: 'Tuesday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Teep, Knee, Side, Oblique, Axe Kick (2:00/leg) + 1:00 Freestyle · 7× water (4 sets)' },
+          { dayIndex: 3, day: 'Wednesday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Connected 1–2 entries, crisp elbows & 1:00 freestyle · 6× water (4 sets)' },
+          { dayIndex: 4, day: 'Thursday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Controlled balance, high axe-kick drops & 1:00 freestyle (4 sets)' },
+          { dayIndex: 5, day: 'Friday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Fluid jab–cross combinations, spinning elbows & 1:00 freestyle (4 sets)' },
+          { dayIndex: 6, day: 'Saturday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Controlled teeps, side thrusts, obliques, axe kicks & 1:00 freestyle (4 sets)' },
+          { dayIndex: 0, day: 'Sunday', presetId: 'mma-punching', label: 'Punching & Elbows · Flow', detail: 'No-rest Sunday · connected 1–2 shadowboxing, elbows & 1:00 freestyle (4 sets)' },
         ];
 
         const WEEKLY_PLANS = {
@@ -1627,11 +1719,28 @@
           check: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
         };
 
+        const SOUND_PRESETS = {
+          normal: { id: 'normal', label: 'Normal', gain: 1.0 },
+          speakers: { id: 'speakers', label: 'Speakers (-2.5×)', gain: 0.4 },
+        };
+
         // Loud Compressor-Backed Web Audio Engine
         const sound = {
           ctx: null,
           out: null,
+          masterGain: null,
+          preset: 'normal',
           enabled: true,
+          getTargetGain() {
+            const p = SOUND_PRESETS[this.preset] || SOUND_PRESETS.normal;
+            return p.gain;
+          },
+          setPreset(p) {
+            this.preset = p === 'speakers' ? 'speakers' : 'normal';
+            if (this.masterGain && this.ctx) {
+              this.masterGain.gain.setValueAtTime(this.getTargetGain(), this.ctx.currentTime);
+            }
+          },
           ensure() {
             if (!this.ctx) {
               const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1644,11 +1753,15 @@
                 comp.attack.setValueAtTime(0.002, this.ctx.currentTime);
                 comp.release.setValueAtTime(0.15, this.ctx.currentTime);
                 const gain = this.ctx.createGain();
-                gain.gain.setValueAtTime(1.0, this.ctx.currentTime);
+                gain.gain.setValueAtTime(this.getTargetGain(), this.ctx.currentTime);
                 comp.connect(gain);
                 gain.connect(this.ctx.destination);
+                this.masterGain = gain;
                 this.out = comp;
               }
+            }
+            if (this.masterGain && this.ctx) {
+              this.masterGain.gain.setValueAtTime(this.getTargetGain(), this.ctx.currentTime);
             }
             if (this.ctx && this.ctx.state === 'suspended') {
               this.ctx.resume().catch(() => {});
@@ -1730,6 +1843,7 @@
         // App State
         let theme = 'dark';
         let soundOn = true;
+        let soundPreset = 'normal'; // 'normal' | 'speakers'
         let section = 'muscle'; // 'muscle' | 'mma'
         let presetId = 'upper-body';
         let mmaPresetId = 'mma-punching';
@@ -1750,6 +1864,8 @@
         try {
           if (localStorage.getItem('cadence_theme') === 'light') theme = 'light';
           if (localStorage.getItem('cadence_sound') === 'false') soundOn = false;
+          const savedSoundPreset = localStorage.getItem('cadence_sound_preset');
+          if (savedSoundPreset === 'speakers' || savedSoundPreset === 'normal') soundPreset = savedSoundPreset;
           const savedSection = localStorage.getItem('cadence_section');
           if (savedSection === 'muscle' || savedSection === 'mma') section = savedSection;
           const savedPreset = localStorage.getItem('cadence_preset_id');
@@ -1763,6 +1879,72 @@
         } catch (e) {}
 
         sound.enabled = soundOn;
+        sound.setPreset(soundPreset);
+
+        function renderSoundControlsHtml(toggleId, compactMuteLabel) {
+          const presetBtns = Object.values(SOUND_PRESETS)
+            .map(
+              (p) =>
+                '<button type="button" class="sound-seg-btn' +
+                (soundPreset === p.id ? ' active' : '') +
+                '" data-sound-preset="' +
+                p.id +
+                '">' +
+                p.label +
+                '</button>',
+            )
+            .join('');
+          const muteLabel = compactMuteLabel
+            ? soundOn
+              ? ICONS.volOn + '<span class="sm-inline">Sound On</span>'
+              : ICONS.volOff + '<span class="sm-inline">Muted</span>'
+            : soundOn
+            ? ICONS.volOn + 'Sound On'
+            : ICONS.volOff + 'Muted';
+          return (
+            '<div class="sound-controls">' +
+            '<div class="sound-seg" role="group" aria-label="Sound preset">' +
+            presetBtns +
+            '</div>' +
+            '<button type="button" id="' +
+            toggleId +
+            '" class="btn-ghost">' +
+            muteLabel +
+            '</button>' +
+            '</div>'
+          );
+        }
+
+        function bindSoundControls(toggleId) {
+          const container = document.getElementById('appRoot');
+          if (container) {
+            container.querySelectorAll('[data-sound-preset]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                soundPreset = btn.getAttribute('data-sound-preset') === 'speakers' ? 'speakers' : 'normal';
+                sound.setPreset(soundPreset);
+                try {
+                  localStorage.setItem('cadence_sound_preset', soundPreset);
+                } catch (e) {}
+                if (soundOn) {
+                  sound.unlock();
+                  sound.tone(783.99, 0.14, 'triangle', 0.65, 0);
+                }
+                render();
+              });
+            });
+          }
+          const toggleBtn = document.getElementById(toggleId);
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+              soundOn = !soundOn;
+              sound.enabled = soundOn;
+              try {
+                localStorage.setItem('cadence_sound', String(soundOn));
+              } catch (e) {}
+              render();
+            });
+          }
+        }
 
         function getActivePlan() {
           return WEEKLY_PLANS[planMode] || WEEKLY_PLANS['knee-safe'];
@@ -2380,9 +2562,7 @@
               fmtDur(setSec) +
               ' / set</span>' +
               '</div></div>' +
-              '<button type="button" id="soundMmaBtn" class="btn-ghost">' +
-              (soundOn ? ICONS.volOn + 'Sound On' : ICONS.volOff + 'Muted') +
-              '</button>' +
+              renderSoundControlsHtml('soundMmaBtn', false) +
               '</div>' +
               '<div class="sequence-list">' +
               rowsHtml +
@@ -2401,14 +2581,7 @@
                 render();
               });
             });
-            document.getElementById('soundMmaBtn').addEventListener('click', () => {
-              soundOn = !soundOn;
-              sound.enabled = soundOn;
-              try {
-                localStorage.setItem('cadence_sound', String(soundOn));
-              } catch (e) {}
-              render();
-            });
+            bindSoundControls('soundMmaBtn');
             document.getElementById('startMmaBtn').addEventListener('click', startRoutine);
             return;
           }
@@ -3091,9 +3264,7 @@
               fmtDur(setSec) +
               ' / set</span>' +
               '</div></div>' +
-              '<button type="button" id="soundRoutineBtn" class="btn-ghost">' +
-              (soundOn ? ICONS.volOn + 'Sound On' : ICONS.volOff + 'Muted') +
-              '</button>' +
+              renderSoundControlsHtml('soundRoutineBtn', false) +
               '</div>' +
               '<div class="sequence-list">' +
               rowsHtml +
@@ -3112,14 +3283,7 @@
                 render();
               });
             });
-            document.getElementById('soundRoutineBtn').addEventListener('click', () => {
-              soundOn = !soundOn;
-              sound.enabled = soundOn;
-              try {
-                localStorage.setItem('cadence_sound', String(soundOn));
-              } catch (e) {}
-              render();
-            });
+            bindSoundControls('soundRoutineBtn');
             document.getElementById('startMainBtn').addEventListener('click', startRoutine);
             return;
           }
@@ -3325,10 +3489,8 @@
             '/' +
             preset.timeline.length +
             '</div>' +
-            '<div style="display:flex;align-items:center;gap:0.375rem">' +
-            '<button type="button" id="soundTimerBtn" class="btn-ghost">' +
-            (soundOn ? ICONS.volOn + '<span class="sm-inline">Sound On</span>' : ICONS.volOff + '<span class="sm-inline">Muted</span>') +
-            '</button></div></div>' +
+            renderSoundControlsHtml('soundTimerBtn', true) +
+            '</div>' +
             '<div class="phase-header">' +
             '<p class="phase-kicker" style="color:' +
             strokeCol +
@@ -3431,14 +3593,7 @@
             view = section === 'mma' ? 'mma' : 'routine';
             render();
           });
-          document.getElementById('soundTimerBtn').addEventListener('click', () => {
-            soundOn = !soundOn;
-            sound.enabled = soundOn;
-            try {
-              localStorage.setItem('cadence_sound', String(soundOn));
-            } catch (e) {}
-            render();
-          });
+          bindSoundControls('soundTimerBtn');
           document.getElementById('prevStepBtn').addEventListener('click', () => {
             if (stepIndex > 0) goToStep(stepIndex - 1, isRunning);
           });
