@@ -1440,7 +1440,8 @@
           <button type="button" id="navResultsBtn" class="nav-link">Fighter Build</button>
           <button type="button" id="navEatBtn" class="nav-link">Eat Guide</button>
           <button type="button" id="navMmaBtn" class="nav-link hidden">MMA Training</button>
-          <button type="button" id="navMmaWeekBtn" class="nav-link hidden">5-Day Split</button>
+          <button type="button" id="navMmaWeekBtn" class="nav-link hidden">Weekly Plan</button>
+          <button type="button" id="navMmaTechBtn" class="nav-link hidden">Fighter Technique</button>
         </nav>
         <div class="topbar-actions">
           <button type="button" id="themeTopBtn" class="btn-ghost" aria-label="Toggle theme"></button>
@@ -1555,32 +1556,35 @@
             totalSets: 4,
             waterSec: 20,
             prepSec: 10,
-            exerciseLabel: '1× 2:00 jabs + 6× 1:00 elbows + 1:00 freestyle',
-            restLabel: '0:20 switch · 0:25 rest · 6× 0:20 water',
+            exerciseLabel: '1× 2:00 combos + 6× 1:00 elbows + 1:00 freestyle + 1:00 distance jabs',
+            restLabel: '0:20 switch · 0:25 rest · 7× 0:20 water',
             timeline: [
               { id: 'm1-0', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Pre-round hydration' },
               { id: 'm1-1', type: 'prep', title: 'Get Ready', durationSec: 10, note: 'Hands up, chin tucked, light stance bounce' },
-              { id: 'm1-2', type: 'exercise', title: 'Connected Jabs · 1–2 Both Arms', durationSec: 120, exIdx: 1, totalEx: 8, note: 'Connect Left & Right jabs/crosses (1–2s) fluidly like hitting a real target' },
+              { id: 'm1-2', type: 'exercise', title: 'Punch Combos · Both Arms', durationSec: 120, exIdx: 1, totalEx: 9, note: 'Throw flowing 1–2–3, 1–2–3–2 & body–head combos fluidly like hitting a real target' },
               { id: 'm1-3', type: 'rest', title: 'Rest', durationSec: 25 },
               { id: 'm1-4', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip & reset shoulders' },
-              { id: 'm1-5', type: 'exercise', title: '10-to-4 Arcing Elbow · Left Arm', durationSec: 60, exIdx: 2, totalEx: 8, note: 'Step in, hip turn & slash down 10→4' },
+              { id: 'm1-5', type: 'exercise', title: '10-to-4 Arcing Elbow · Left Arm', durationSec: 60, exIdx: 2, totalEx: 9, note: 'Step in, hip turn & slash down 10→4' },
               { id: 'm1-6', type: 'rest', title: 'Switch Arms', durationSec: 20, note: 'Reset guard · switch side' },
-              { id: 'm1-7', type: 'exercise', title: '10-to-4 Arcing Elbow · Right Arm', durationSec: 60, exIdx: 3, totalEx: 8, note: 'Step in, hip turn & slash down 10→4' },
+              { id: 'm1-7', type: 'exercise', title: '10-to-4 Arcing Elbow · Right Arm', durationSec: 60, exIdx: 3, totalEx: 9, note: 'Step in, hip turn & slash down 10→4' },
               { id: 'm1-8', type: 'rest', title: 'Rest', durationSec: 25 },
               { id: 'm1-9', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip & breathe steady' },
-              { id: 'm1-10', type: 'exercise', title: 'Upward Elbow · Left Arm', durationSec: 60, exIdx: 4, totalEx: 8, note: 'Drive off legs & spear tight up the center' },
+              { id: 'm1-10', type: 'exercise', title: 'Upward Elbow · Left Arm', durationSec: 60, exIdx: 4, totalEx: 9, note: 'Drive off legs & spear tight up the center' },
               { id: 'm1-11', type: 'rest', title: 'Switch Arms', durationSec: 20, note: 'Reset guard · switch side' },
-              { id: 'm1-12', type: 'exercise', title: 'Upward Elbow · Right Arm', durationSec: 60, exIdx: 5, totalEx: 8, note: 'Drive off legs & spear tight up the center' },
+              { id: 'm1-12', type: 'exercise', title: 'Upward Elbow · Right Arm', durationSec: 60, exIdx: 5, totalEx: 9, note: 'Drive off legs & spear tight up the center' },
               { id: 'm1-13', type: 'rest', title: 'Rest', durationSec: 25 },
               { id: 'm1-14', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip before spinning rounds' },
-              { id: 'm1-15', type: 'exercise', title: 'Spinning Elbow · Left Arm', durationSec: 60, exIdx: 6, totalEx: 8, note: 'Pivot, spot target first, whip clean' },
+              { id: 'm1-15', type: 'exercise', title: 'Spinning Elbow · Left Arm', durationSec: 60, exIdx: 6, totalEx: 9, note: 'Pivot, spot target first, whip clean' },
               { id: 'm1-16', type: 'rest', title: 'Switch Arms', durationSec: 20, note: 'Catch balance · switch side' },
-              { id: 'm1-17', type: 'exercise', title: 'Spinning Elbow · Right Arm', durationSec: 60, exIdx: 7, totalEx: 8, note: 'Pivot, spot target first, whip clean' },
+              { id: 'm1-17', type: 'exercise', title: 'Spinning Elbow · Right Arm', durationSec: 60, exIdx: 7, totalEx: 9, note: 'Pivot, spot target first, whip clean' },
               { id: 'm1-18', type: 'rest', title: 'Rest', durationSec: 25 },
               { id: 'm1-19', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip before freestyle round' },
-              { id: 'm1-20', type: 'exercise', title: 'Freestyle · Punching & Elbows', durationSec: 60, exIdx: 8, totalEx: 8, note: 'Mix 1–2s, arcing, upward & spinning elbows freely — full flow' },
-              { id: 'm1-21', type: 'rest', title: 'Rest', durationSec: 30 },
-              { id: 'm1-22', type: 'water', title: 'Drink Water', durationSec: 20, note: 'End-of-set hydration' },
+              { id: 'm1-20', type: 'exercise', title: 'Freestyle · Punching & Elbows', durationSec: 60, exIdx: 8, totalEx: 9, note: 'Mix punch combos, arcing, upward & spinning elbows freely — full flow' },
+              { id: 'm1-21', type: 'rest', title: 'Rest', durationSec: 25 },
+              { id: 'm1-22', type: 'water', title: 'Drink Water', durationSec: 20, note: 'Sip before control distance jabs' },
+              { id: 'm1-23', type: 'exercise', title: 'Control Distance Jabs · Both Arms', durationSec: 60, exIdx: 9, totalEx: 9, note: 'Pop crisp range jabs & keep your lead hand straight out to control distance & frame' },
+              { id: 'm1-24', type: 'rest', title: 'Rest', durationSec: 30 },
+              { id: 'm1-25', type: 'water', title: 'Drink Water', durationSec: 20, note: 'End-of-set hydration' },
             ],
           },
           {
@@ -1628,11 +1632,112 @@
         ];
 
         const MMA_WEEKLY_PLAN = [
-          { cycleIndex: 0, day: 'Day 1', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Teep, Knee, Side, Oblique, Axe Kick (2:00/leg) + 1:00 Freestyle · 7× water (4 sets)' },
-          { cycleIndex: 1, day: 'Day 2', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Connected Jabs (1–2), Elbows & 1:00 Freestyle finisher · 6× water (4 sets)' },
-          { cycleIndex: 2, day: 'Day 3', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Controlled balance, chambering & high axe-kick drops + 1:00 freestyle (4 sets)' },
-          { cycleIndex: 3, day: 'Day 4', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Fluid jab–cross combinations, spinning elbows & 1:00 freestyle (4 sets)' },
-          { cycleIndex: 4, day: 'Day 5', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Controlled teeps, side thrusts, obliques, axe kicks & 1:00 freestyle (4 sets)' },
+          { dayIndex: 1, day: 'Monday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Teep, Knee, Side, Oblique, Axe Kick (2:00/leg) + 1:00 Freestyle · 7× water (4 sets)' },
+          { dayIndex: 2, day: 'Tuesday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Punch Combos, Elbows, 1:00 Freestyle & Control Distance Jabs · 7× water (4 sets)' },
+          { dayIndex: 3, day: 'Wednesday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Controlled balance, chambering & high axe-kick drops + 1:00 freestyle (4 sets)' },
+          { dayIndex: 4, day: 'Thursday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Punch combos, spinning elbows, freestyle & Control Distance Jabs (4 sets)' },
+          { dayIndex: 5, day: 'Friday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Controlled teeps, side thrusts, obliques, axe kicks & 1:00 freestyle (4 sets)' },
+          { dayIndex: 6, day: 'Saturday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Crisp pocket combos, elbows, freestyle & Control Distance Jabs (4 sets)' },
+          { dayIndex: 0, day: 'Sunday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Slow technique kicks, knees & 1:00 freestyle flow (4 sets)' },
+        ];
+
+        const MMA_FIGHTER_TECHNIQUES = [
+          {
+            id: 'tech-distance-jab',
+            category: 'hands',
+            categoryLabel: 'Punches & Elbows',
+            technique: 'Control Distance Jab & Long Guard',
+            fighters: 'Jon Jones & Israel Adesanya',
+            presetId: 'mma-punching',
+            presetName: 'Preset 1 · Punching & Elbows',
+            accentClass: 'color-prep',
+            howTheyUseIt: 'Both extend the lead hand straight toward the opponent’s brow or guard to measure range, blind entries, and pop sharp single jabs before sliding out of counter range.',
+            drillCue: 'Keep your lead arm long and relaxed between pops—snap straight down the pipe and leave the hand out briefly to claim space.',
+          },
+          {
+            id: 'tech-punch-combos',
+            category: 'hands',
+            categoryLabel: 'Punches & Elbows',
+            technique: 'Flowing Punch Combos (1–2–3 & Angles)',
+            fighters: 'Max Holloway & Ilia Topuria',
+            presetId: 'mma-punching',
+            presetName: 'Preset 1 · Punching & Elbows',
+            accentClass: 'color-prep',
+            howTheyUseIt: 'Holloway overwhelms fighters with seamless 3–5 punch volume mixes, while Topuria steps inside behind crisp 1–2s to detonate body hooks and tight left hooks upstairs.',
+            drillCue: 'Never freeze after the jab—flow straight from jab into cross, hook, and body shot with your chin tucked behind the shoulders.',
+          },
+          {
+            id: 'tech-elbows',
+            category: 'hands',
+            categoryLabel: 'Punches & Elbows',
+            technique: '10-to-4, Upward & Spinning Elbows',
+            fighters: 'Jon Jones & Tony Ferguson',
+            presetId: 'mma-punching',
+            presetName: 'Preset 1 · Punching & Elbows',
+            accentClass: 'color-prep',
+            howTheyUseIt: 'Jones slices upward and spinning elbows straight off collar-ties and entries; Ferguson whips 10-to-4 downward elbows and spinning back elbows right inside pocket exchanges.',
+            drillCue: 'Turn your hips behind every slash, keep your free hand glued to your jawline, and always spot the target before throwing a spin.',
+          },
+          {
+            id: 'tech-teep',
+            category: 'legs',
+            categoryLabel: 'Kicks & Knees',
+            technique: 'Teep Kick (Push Kick)',
+            fighters: 'Sean Strickland & Khalil Rountree Jr.',
+            presetId: 'mma-kicking',
+            presetName: 'Preset 2 · Kicking & Knees',
+            accentClass: 'color-water',
+            howTheyUseIt: 'Strickland uses a piston-like lead teep to stall forward pressure and set up his jab, while Rountree spears heavy Muay Thai teeps to knock pressure fighters backward.',
+            drillCue: 'Chamber your knee high first so it looks like a knee or side kick, then drive your hips forward through the ball of your foot.',
+          },
+          {
+            id: 'tech-knee',
+            category: 'legs',
+            categoryLabel: 'Kicks & Knees',
+            technique: 'Clinch & Step-Up Knee Strike',
+            fighters: 'Charles Oliveira & Anderson Silva',
+            presetId: 'mma-kicking',
+            presetName: 'Preset 2 · Kicking & Knees',
+            accentClass: 'color-water',
+            howTheyUseIt: 'Oliveira and Silva use Thai collar-ties and double-hand frames to pull opponents straight down onto slicing upward knees to the ribs and chin.',
+            drillCue: 'Imagine pulling an opponent’s head down as your hips thrust forward—point your toes down so the hard top edge of your knee spears upward.',
+          },
+          {
+            id: 'tech-side-kick',
+            category: 'legs',
+            categoryLabel: 'Kicks & Knees',
+            technique: 'Side Kick (Body & Range Stopper)',
+            fighters: 'Stephen "Wonderboy" Thompson & Rose Namajunas',
+            presetId: 'mma-kicking',
+            presetName: 'Preset 2 · Kicking & Knees',
+            accentClass: 'color-water',
+            howTheyUseIt: 'Thompson fires fast lead-leg side kicks out of a bladed stance to intercept blitzes mid-step, keeping aggressive wrestlers stuck at long kicking range.',
+            drillCue: 'Pivot your standing heel toward the target before extending, then push straight through your heel with slow, rock-solid balance.',
+          },
+          {
+            id: 'tech-oblique',
+            category: 'legs',
+            categoryLabel: 'Kicks & Knees',
+            technique: 'Oblique Kick (Lead-Thigh Check)',
+            fighters: 'Jon Jones & Robert Whittaker',
+            presetId: 'mma-kicking',
+            presetName: 'Preset 2 · Kicking & Knees',
+            accentClass: 'color-water',
+            howTheyUseIt: 'Jones popularized snapping the oblique kick right above the opponent’s lead knee to stall weight transfers; Whittaker disguises it seamlessly behind feints and blitz entries.',
+            drillCue: 'Keep the motion low, crisp, and controlled just above mid-thigh height—recoil cleanly without locking out your own knee.',
+          },
+          {
+            id: 'tech-axe-kick',
+            category: 'legs',
+            categoryLabel: 'Kicks & Knees',
+            technique: 'Axe Kick (Vertical Heel Drop)',
+            fighters: 'Yair Rodriguez & Michel Pereira',
+            presetId: 'mma-kicking',
+            presetName: 'Preset 2 · Kicking & Knees',
+            accentClass: 'color-water',
+            howTheyUseIt: 'Rodriguez and Pereira disguise high crescent lifts like normal body or head kicks before dropping the heel vertically through a high guard onto the shoulder or crown.',
+            drillCue: 'Swing the leg cleanly up past shoulder height while staying tall on your standing foot, then drop the heel straight down with hamstring control.',
+          },
         ];
 
         const WEEKLY_PLANS = {
@@ -1961,7 +2066,7 @@
         let section = 'muscle'; // 'muscle' | 'mma'
         let presetId = 'upper-body';
         let mmaPresetId = 'mma-punching';
-        let mmaCycleIndex = 0;
+        let mmaTechFilter = 'all'; // 'all' | 'hands' | 'legs'
         let planMode = 'knee-safe'; // 'knee-safe' | 'full'
         let weightKg = 65;
         let view = 'menu'; // 'menu' | 'routine' | 'mma' | 'week' | 'guide' | 'results' | 'eat' | 'timer' | 'setComplete' | 'finished'
@@ -1987,8 +2092,6 @@
           if (savedPreset === 'ab-day' || savedPreset === 'leg-day' || savedPreset === 'leg-burn') presetId = savedPreset;
           const savedMmaPreset = localStorage.getItem('cadence_mma_preset_id');
           if (savedMmaPreset === 'mma-kicking' || savedMmaPreset === 'mma-punching') mmaPresetId = savedMmaPreset;
-          const savedMmaCycle = Number(localStorage.getItem('cadence_mma_cycle_idx'));
-          if (Number.isInteger(savedMmaCycle) && savedMmaCycle >= 0 && savedMmaCycle < MMA_WEEKLY_PLAN.length) mmaCycleIndex = savedMmaCycle;
           const savedPlan = localStorage.getItem('cadence_plan_mode');
           if (savedPlan === 'full' || savedPlan === 'knee-safe') planMode = savedPlan;
           const savedWeight = Number(localStorage.getItem('cadence_weight_kg'));
@@ -2366,6 +2469,7 @@
           const navEat = document.getElementById('navEatBtn');
           const navMma = document.getElementById('navMmaBtn');
           const navMmaWeek = document.getElementById('navMmaWeekBtn');
+          const navMmaTech = document.getElementById('navMmaTechBtn');
 
           const inMenu = view === 'menu';
           const inMma = section === 'mma' && !inMenu;
@@ -2380,6 +2484,7 @@
           navEat.classList.toggle('hidden', !inMuscle);
           navMma.classList.toggle('hidden', !inMma);
           navMmaWeek.classList.toggle('hidden', !inMma);
+          navMmaTech.classList.toggle('hidden', !inMma);
 
           navMenu.classList.toggle('active', inMenu);
           navRoutine.classList.toggle('active', view === 'routine');
@@ -2389,6 +2494,7 @@
           navEat.classList.toggle('active', view === 'eat');
           navMma.classList.toggle('active', view === 'mma');
           navMmaWeek.classList.toggle('active', view === 'mmaWeek');
+          navMmaTech.classList.toggle('active', view === 'mmaTech');
 
           themeBtn.innerHTML =
             (theme === 'dark' ? ICONS.sun : ICONS.moon) +
@@ -2456,7 +2562,7 @@
               '<div>' +
               '<p class="font-mono color-prep" style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin:0">02 · Combat Striking</p>' +
               '<h2 style="font-size:1.5rem;font-weight:700;color:var(--text);margin:0.4rem 0 0;letter-spacing:-0.02em">MMA Training</h2>' +
-              '<p style="font-size:0.875rem;line-height:1.55;color:var(--text-secondary);margin:0.55rem 0 0">Connected Jabs (1–2), Elbows, Kicks &amp; Knees with 1:00 Freestyle finishers and a continuous 5-Day Rotation (3× Kicks, 2× Punching · 0 Rest Days).</p>' +
+              '<p style="font-size:0.875rem;line-height:1.55;color:var(--text-secondary);margin:0.55rem 0 0">Punch Combos, Elbows, Kicks &amp; Knees, Control Distance Jabs, and UFC Fighter Technique breakdowns across a 7-day alternating split.</p>' +
               '</div>' +
               '<div class="menu-card-cta" style="background:var(--btn-prep-grad)">' +
               ICONS.play +
@@ -2485,33 +2591,26 @@
           }
 
           if (view === 'mmaWeek') {
-            const safeCycleIdx = ((mmaCycleIndex % MMA_WEEKLY_PLAN.length) + MMA_WEEKLY_PLAN.length) % MMA_WEEKLY_PLAN.length;
-            const nextPlan = MMA_WEEKLY_PLAN[safeCycleIdx];
+            const todayIdx = new Date().getDay();
+            const todayPlan = MMA_WEEKLY_PLAN.find((d) => d.dayIndex === todayIdx) || MMA_WEEKLY_PLAN[0];
             const weekRowsHtml = MMA_WEEKLY_PLAN.map((item) => {
-              const isNext = item.cycleIndex === safeCycleIdx;
+              const isToday = item.dayIndex === todayIdx;
               const isKick = item.presetId === 'mma-kicking';
               const labelClass = isKick ? 'color-water' : 'color-prep';
               const actionHtml =
                 '<div style="display:flex;align-items:center;gap:0.5rem">' +
-                (!isNext
-                  ? '<button type="button" class="btn-ghost" style="min-height:36px;padding:0.25rem 0.65rem" data-queue-mma="' +
-                    item.cycleIndex +
-                    '">Set Next</button>'
-                  : '') +
                 '<button type="button" class="btn-ghost" style="min-height:36px;padding:0.25rem 0.75rem" data-view-mma="' +
                 item.presetId +
                 '">View</button>' +
                 '<button type="button" class="btn-week-start" data-start-mma="' +
                 item.presetId +
-                '" data-cycle-idx="' +
-                item.cycleIndex +
                 '">' +
                 ICONS.play +
                 'Start</button>' +
                 '</div>';
               return (
                 '<div class="week-day-row' +
-                (isNext ? ' today-row' : '') +
+                (isToday ? ' today-row' : '') +
                 '">' +
                 '<div style="min-width:0">' +
                 '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">' +
@@ -2524,8 +2623,8 @@
                 '" style="font-size:0.8125rem;font-weight:600">' +
                 item.label +
                 '</span>' +
-                (isNext
-                  ? '<span class="font-mono" style="font-size:0.75rem;color:var(--prep);font-weight:600">· Up Next</span>'
+                (isToday
+                  ? '<span class="font-mono" style="font-size:0.75rem;color:var(--prep);font-weight:600">· Today</span>'
                   : '') +
                 '</div>' +
                 '<p class="color-muted font-mono" style="font-size:0.75rem;margin:0.25rem 0 0">' +
@@ -2537,42 +2636,33 @@
               );
             }).join('');
 
-            const nextMmaCta =
+            const todayMmaCta =
               '<button type="button" id="startMmaTodayBtn" class="btn-start-lg">' +
               ICONS.play +
-              'Start Up Next (' +
-              nextPlan.day +
+              'Start Today (' +
+              todayPlan.day +
               ' · ' +
-              nextPlan.label +
+              todayPlan.label +
               ')</button>';
 
             root.innerHTML =
               '<div class="routine-wrap"><section class="card routine-stack">' +
               '<div class="routine-header">' +
               '<div>' +
-              '<p class="impact-kicker font-mono">MMA Schedule · Continuous 5-Day Technique Rotation</p>' +
-              '<h1 class="routine-title">MMA 5-Day Split</h1>' +
+              '<p class="impact-kicker font-mono">MMA Schedule · Full 7-Day Technique Week</p>' +
+              '<h1 class="routine-title">MMA Weekly Plan</h1>' +
               '<div class="meta-row font-mono">' +
-              '<span>5-Session Loop</span><span>·</span>' +
-              '<span>3× Kicking &amp; Knees</span><span>·</span>' +
-              '<span>2× Punching &amp; Elbows</span><span>·</span>' +
-              '<span>0 Forced Rest Days</span>' +
+              '<span>7 Days / Week</span><span>·</span>' +
+              '<span>4× Kicking &amp; Knees</span><span>·</span>' +
+              '<span>3× Punching &amp; Elbows</span><span>·</span>' +
+              '<span>0 Rest Days</span>' +
               '</div></div></div>' +
               '<div class="sequence-list">' +
               weekRowsHtml +
               '</div>' +
-              nextMmaCta +
+              todayMmaCta +
               '</section></div>';
 
-            root.querySelectorAll('[data-queue-mma]').forEach((btn) => {
-              btn.addEventListener('click', () => {
-                mmaCycleIndex = Number(btn.getAttribute('data-queue-mma')) || 0;
-                try {
-                  localStorage.setItem('cadence_mma_cycle_idx', String(mmaCycleIndex));
-                } catch (e) {}
-                render();
-              });
-            });
             root.querySelectorAll('[data-view-mma]').forEach((btn) => {
               btn.addEventListener('click', () => {
                 section = 'mma';
@@ -2589,26 +2679,120 @@
               btn.addEventListener('click', () => {
                 section = 'mma';
                 mmaPresetId = btn.getAttribute('data-start-mma');
-                const clickedIdx = Number(btn.getAttribute('data-cycle-idx'));
-                mmaCycleIndex = Number.isInteger(clickedIdx) ? (clickedIdx + 1) % MMA_WEEKLY_PLAN.length : (safeCycleIdx + 1) % MMA_WEEKLY_PLAN.length;
                 try {
                   localStorage.setItem('cadence_section', section);
                   localStorage.setItem('cadence_mma_preset_id', mmaPresetId);
-                  localStorage.setItem('cadence_mma_cycle_idx', String(mmaCycleIndex));
                 } catch (e) {}
                 startRoutine();
               });
             });
             document.getElementById('startMmaTodayBtn').addEventListener('click', () => {
               section = 'mma';
-              mmaPresetId = nextPlan.presetId;
-              mmaCycleIndex = (safeCycleIdx + 1) % MMA_WEEKLY_PLAN.length;
+              mmaPresetId = todayPlan.presetId;
               try {
                 localStorage.setItem('cadence_section', section);
                 localStorage.setItem('cadence_mma_preset_id', mmaPresetId);
-                localStorage.setItem('cadence_mma_cycle_idx', String(mmaCycleIndex));
               } catch (e) {}
               startRoutine();
+            });
+            return;
+          }
+
+          if (view === 'mmaTech') {
+            const visibleTechs =
+              mmaTechFilter === 'all'
+                ? MMA_FIGHTER_TECHNIQUES
+                : MMA_FIGHTER_TECHNIQUES.filter((t) => t.category === mmaTechFilter);
+
+            const filterBarHtml =
+              '<div class="segmented">' +
+              '<button type="button" class="seg-btn' +
+              (mmaTechFilter === 'all' ? ' active' : '') +
+              '" data-tech-filter="all">All Techniques (8)</button>' +
+              '<button type="button" class="seg-btn' +
+              (mmaTechFilter === 'hands' ? ' active' : '') +
+              '" data-tech-filter="hands">Punches &amp; Elbows (3)</button>' +
+              '<button type="button" class="seg-btn' +
+              (mmaTechFilter === 'legs' ? ' active' : '') +
+              '" data-tech-filter="legs">Kicks &amp; Knees (5)</button>' +
+              '</div>';
+
+            const techCardsHtml = visibleTechs
+              .map(
+                (item, idx) =>
+                  '<div class="fighter-card" style="justify-content:space-between;gap:0.75rem">' +
+                  '<div style="display:flex;flex-direction:column;gap:0.45rem">' +
+                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem">' +
+                  '<p class="font-mono ' +
+                  item.accentClass +
+                  '" style="font-size:0.75rem;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:0.05em">' +
+                  item.categoryLabel +
+                  '</p>' +
+                  '<span class="font-mono color-muted" style="font-size:0.75rem">0' +
+                  (idx + 1) +
+                  '</span>' +
+                  '</div>' +
+                  '<h2 style="font-size:1.125rem;font-weight:700;color:var(--text);margin:0;letter-spacing:-0.015em">' +
+                  escHtml(item.technique) +
+                  '</h2>' +
+                  '<p class="font-mono ' +
+                  item.accentClass +
+                  '" style="font-size:0.8125rem;font-weight:700;margin:0">' +
+                  escHtml(item.fighters) +
+                  '</p>' +
+                  '<p style="font-size:0.8125rem;line-height:1.5;color:var(--text-secondary);margin:0.15rem 0 0"><span class="pillar-fact-key">How They Use It:</span> ' +
+                  escHtml(item.howTheyUseIt) +
+                  '</p>' +
+                  '<p style="font-size:0.8125rem;line-height:1.5;color:var(--text-secondary);margin:0"><span class="pillar-fact-key">Solo Key:</span> ' +
+                  escHtml(item.drillCue) +
+                  '</p>' +
+                  '</div>' +
+                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding-top:0.625rem;border-top:1px solid var(--border);flex-wrap:wrap">' +
+                  '<span class="font-mono color-muted" style="font-size:0.75rem">' +
+                  escHtml(item.presetName) +
+                  '</span>' +
+                  '<button type="button" class="btn-ghost" style="min-height:34px;padding:0.25rem 0.7rem" data-open-tech-preset="' +
+                  item.presetId +
+                  '">Open Preset →</button>' +
+                  '</div>' +
+                  '</div>',
+              )
+              .join('');
+
+            root.innerHTML =
+              '<div class="routine-wrap"><section class="card routine-stack">' +
+              filterBarHtml +
+              '<div class="routine-header">' +
+              '<div>' +
+              '<p class="impact-kicker font-mono">MMA Reference · UFC Signature Striking Breakdown</p>' +
+              '<h1 class="impact-hero-title font-display">Fighter <span class="impact-accent">Technique</span>.</h1>' +
+              '<div class="meta-row font-mono" style="margin-top:0.6rem">' +
+              '<span>8 Core Strikes</span><span>·</span>' +
+              '<span>Top UFC Specialists</span><span>·</span>' +
+              '<span>Mapped to Your Presets</span>' +
+              '</div></div></div>' +
+              '<div class="fighter-grid">' +
+              techCardsHtml +
+              '</div>' +
+              '</section></div>';
+
+            root.querySelectorAll('[data-tech-filter]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                mmaTechFilter = btn.getAttribute('data-tech-filter') || 'all';
+                render();
+              });
+            });
+            root.querySelectorAll('[data-open-tech-preset]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                section = 'mma';
+                mmaPresetId = btn.getAttribute('data-open-tech-preset');
+                try {
+                  localStorage.setItem('cadence_section', section);
+                  localStorage.setItem('cadence_mma_preset_id', mmaPresetId);
+                } catch (e) {}
+                view = 'mma';
+                render();
+              });
             });
             return;
           }
@@ -3822,6 +4006,12 @@
           stopIntervals();
           section = 'mma';
           view = 'mmaWeek';
+          render();
+        });
+        document.getElementById('navMmaTechBtn').addEventListener('click', () => {
+          stopIntervals();
+          section = 'mma';
+          view = 'mmaTech';
           render();
         });
         document.getElementById('themeTopBtn').addEventListener('click', () => {
