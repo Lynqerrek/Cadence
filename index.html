@@ -143,12 +143,12 @@
         gap: 0.625rem 1rem;
       }
 
-      @media (min-width: 768px) {
+      @media (min-width: 900px) {
         .topbar-inner {
           padding: 0 1.5rem;
           height: 4rem;
           flex-wrap: nowrap;
-          gap: 2rem;
+          gap: 1.5rem;
         }
       }
 
@@ -176,12 +176,12 @@
         padding-top: 0.375rem;
       }
 
-      @media (min-width: 768px) {
+      @media (min-width: 900px) {
         .topnav {
           order: 0;
           width: auto;
           flex-wrap: nowrap;
-          gap: 1.375rem;
+          gap: 1.25rem;
           border-top: none;
           padding-top: 0;
         }
@@ -1123,6 +1123,56 @@
         max-height: 300px;
         overflow-y: auto;
       }
+
+      /* Nutrition / Archetypes helpers */
+      .fighter-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.875rem;
+      }
+
+      @media (min-width: 640px) {
+        .fighter-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1rem;
+        }
+      }
+
+      .fighter-card {
+        padding: 1.125rem 1.25rem;
+        border-radius: 1rem;
+        border: 1px solid var(--border);
+        background-color: var(--surface-alt);
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .eat-stepper {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.875rem;
+        padding: 1rem 1.25rem;
+        border-radius: 1rem;
+        border: 1px solid var(--border);
+        background-color: var(--recessed);
+      }
+
+      .eat-step-btns {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .warn-box {
+        padding: 1.25rem 1.5rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(251, 113, 133, 0.35);
+        background-color: var(--work-bg);
+      }
     </style>
     <script>
       try {
@@ -1141,6 +1191,7 @@
           <button type="button" id="navWeekBtn" class="nav-link">Weekly Plan</button>
           <button type="button" id="navGuideBtn" class="nav-link">Plan Guide</button>
           <button type="button" id="navResultsBtn" class="nav-link">Fighter Build</button>
+          <button type="button" id="navEatBtn" class="nav-link">Eat Guide</button>
         </nav>
         <div class="topbar-actions">
           <button type="button" id="themeTopBtn" class="btn-ghost" aria-label="Toggle theme"></button>
@@ -1245,126 +1296,189 @@
               { id: 'p4-12', type: 'rest', title: 'Rest', durationSec: 50 },
             ],
           },
-          {
-            id: 'stamina-day',
-            tabLabel: 'Preset 5 · Lil Stamina Day',
-            title: 'Lil Stamina Day',
-            totalSets: 1,
-            waterSec: 25,
-            prepSec: 9,
-            exerciseLabel: '6× 2:00 shadowboxing',
-            restLabel: '2:00 rest · 0:25 water after',
-            timeline: [
-              { id: 'p5-0', type: 'prep', title: 'Get Ready', durationSec: 9 },
-              { id: 'p5-1', type: 'exercise', title: 'Shadowboxing · Round 1', durationSec: 120, exIdx: 1, totalEx: 6, note: 'Loose rhythm & footwork' },
-              { id: 'p5-2', type: 'rest', title: 'Rest', durationSec: 120 },
-              { id: 'p5-3', type: 'water', title: 'Drink Water', durationSec: 25, note: 'After rest' },
-              { id: 'p5-4', type: 'exercise', title: 'Shadowboxing · Round 2', durationSec: 120, exIdx: 2, totalEx: 6, note: 'Loose rhythm & footwork' },
-              { id: 'p5-5', type: 'rest', title: 'Rest', durationSec: 120 },
-              { id: 'p5-6', type: 'water', title: 'Drink Water', durationSec: 25, note: 'After rest' },
-              { id: 'p5-7', type: 'exercise', title: 'Shadowboxing · Round 3', durationSec: 120, exIdx: 3, totalEx: 6, note: 'Crisp combos & head movement' },
-              { id: 'p5-8', type: 'rest', title: 'Rest', durationSec: 120 },
-              { id: 'p5-9', type: 'water', title: 'Drink Water', durationSec: 25, note: 'After rest' },
-              { id: 'p5-10', type: 'exercise', title: 'Shadowboxing · Round 4', durationSec: 120, exIdx: 4, totalEx: 6, note: 'Crisp combos & head movement' },
-              { id: 'p5-11', type: 'rest', title: 'Rest', durationSec: 120 },
-              { id: 'p5-12', type: 'water', title: 'Drink Water', durationSec: 25, note: 'After rest' },
-              { id: 'p5-13', type: 'exercise', title: 'Shadowboxing · Round 5', durationSec: 120, exIdx: 5, totalEx: 6, note: 'Angles & defensive exits' },
-              { id: 'p5-14', type: 'rest', title: 'Rest', durationSec: 120 },
-              { id: 'p5-15', type: 'water', title: 'Drink Water', durationSec: 25, note: 'After rest' },
-              { id: 'p5-16', type: 'exercise', title: 'Shadowboxing · Round 6', durationSec: 120, exIdx: 6, totalEx: 6, note: 'Final round · sharp pace' },
-            ],
-          },
         ];
 
-        const WEEKLY_PLAN = [
-          { dayIndex: 1, day: 'Monday', presetId: 'upper-body', label: 'Pull & Push', detail: 'Clinch pull & punch endurance · 3 sets (0:20 pull/chin, 0:25 push)' },
-          { dayIndex: 2, day: 'Tuesday', presetId: 'ab-day', label: 'Ab Day', detail: 'Sprawl & body-shot core armor · 3 sets (3× 0:30 Ab Roller)' },
-          { dayIndex: 3, day: 'Wednesday', presetId: 'leg-day', label: 'Leg Power · Explosiveness', detail: 'Takedown speed & max jump height · 3 sets (0:16 lunges, 0:24 high jumps)' },
-          { dayIndex: 4, day: 'Thursday', presetId: 'upper-body', label: 'Pull & Push', detail: 'Upper strength & grip stamina · 3 sets (0:20 pull/chin, 0:25 push)' },
-          { dayIndex: 5, day: 'Friday', presetId: 'ab-day', label: 'Ab Day', detail: 'Core stability & active recovery · 3 sets (3× 0:30 Ab Roller)' },
-          { dayIndex: 6, day: 'Saturday', presetId: 'leg-burn', label: 'Leg Burn · Lactic Endurance', detail: 'Late-round grit & leg stamina · 3 sets (0:30 lunges, 0:45 high jumps, 0:35 split jumps)' },
-          { dayIndex: 0, day: 'Sunday', presetId: 'stamina-day', label: 'Lil Stamina Day', detail: 'Fight cardio · 1 set (6× 2:00 Shadowboxing, 2:00 rest, 0:25 water)' },
-        ];
+        const WEEKLY_PLANS = {
+          full: [
+            { dayIndex: 1, day: 'Monday', presetId: 'upper-body', label: 'Pull & Push', detail: 'Clinch pull & punch endurance · 3 sets (0:20 pull/chin, 0:25 push)' },
+            { dayIndex: 2, day: 'Tuesday', presetId: 'ab-day', label: 'Ab Day', detail: 'Sprawl & body-shot core armor · 3 sets (3× 0:30 Ab Roller)' },
+            { dayIndex: 3, day: 'Wednesday', presetId: 'leg-day', label: 'Leg Power · Explosiveness', detail: 'Takedown speed & max jump height · 3 sets (0:16 lunges, 0:24 high jumps)' },
+            { dayIndex: 4, day: 'Thursday', presetId: 'upper-body', label: 'Pull & Push', detail: 'Upper strength & grip stamina · 3 sets (0:20 pull/chin, 0:25 push)' },
+            { dayIndex: 5, day: 'Friday', presetId: 'ab-day', label: 'Ab Day', detail: 'Core stability & active recovery · 3 sets (3× 0:30 Ab Roller)' },
+            { dayIndex: 6, day: 'Saturday', presetId: 'leg-burn', label: 'Leg Burn · Lactic Endurance', detail: 'Late-round grit & leg stamina · 3 sets (0:30 lunges, 0:45 high jumps, 0:35 split jumps)' },
+            { dayIndex: 0, day: 'Sunday', presetId: null, label: 'Rest Day', detail: 'Full growth & tendon recovery · keep protein & calories high' },
+          ],
+          'knee-safe': [
+            { dayIndex: 1, day: 'Monday', presetId: 'upper-body', label: 'Pull & Push', detail: 'Clinch pull & punch endurance · 3 sets (0:20 pull/chin, 0:25 push)' },
+            { dayIndex: 2, day: 'Tuesday', presetId: 'ab-day', label: 'Ab Day', detail: 'Sprawl & body-shot core armor · 3 sets (3× 0:30 Ab Roller)' },
+            { dayIndex: 3, day: 'Wednesday', presetId: 'upper-body', label: 'Pull & Push', detail: 'Back width, grip & pressing · 3 sets (48h gap after Monday)' },
+            { dayIndex: 4, day: 'Thursday', presetId: 'ab-day', label: 'Ab Day', detail: 'Deep core lock · 3 sets · zero knee impact' },
+            { dayIndex: 5, day: 'Friday', presetId: 'upper-body', label: 'Pull & Push', detail: '3rd weekly upper wave · heavy frame & shoulder stamina' },
+            { dayIndex: 6, day: 'Saturday', presetId: 'ab-day', label: 'Ab Day', detail: 'Core finisher & posture control · zero knee impact' },
+            { dayIndex: 0, day: 'Sunday', presetId: null, label: 'Rest Day', detail: 'Full growth-spurt & joint recovery · protein + calories stay high' },
+          ],
+        };
 
-        const PLAN_GUIDE = [
-          {
-            dayIndex: 1,
-            day: 'Monday',
-            presetId: 'upper-body',
-            label: 'Pull & Push · Upper Strength',
-            color: 'color-work',
-            meta: 'Preset 1 · 3 sets · 4m 35s / set',
-            session: '0:15 water → 3×(0:10 prep + 0:20 Pull-ups / 0:25 Push-ups / 0:20 Chin-ups + 0:55 rest).',
-            whyHere: 'Starts the week with your upper body fresh so pull-ups and push-ups hit peak intensity before soreness accumulates.',
-            carryover: 'Builds clinch pulling power, collar-tie snap, grip endurance, and shoulder stamina for keeping your guard tight.',
-          },
-          {
-            dayIndex: 2,
-            day: 'Tuesday',
-            presetId: 'ab-day',
-            label: 'Ab Day · Core Bracing',
-            color: 'color-water',
-            meta: 'Preset 2 · 3 sets · 4m 15s / set',
-            session: '0:15 water → 3×(0:10 prep + 0:30 Ab Roller + 0:40 rest).',
-            whyHere: 'Bridges Monday upper work and Wednesday explosive legs—trains deep anti-extension without taxing shoulders or knees.',
-            carryover: 'Hardens your midsection against body shots, makes your hips heavier on sprawls, and transfers leg drive into punches.',
-          },
-          {
-            dayIndex: 3,
-            day: 'Wednesday',
-            presetId: 'leg-day',
-            label: 'Leg Power · Pure Explosiveness',
-            color: 'color-prep',
-            meta: 'Preset 3 · 3 sets · 4m 37s / set',
-            session: '0:15 water → 0:09 prep → 0:20 Light Split Jumps (0:40 rest) → 0:16 Jumping Lunges (1:25 rest) → 0:24 Max High Jumps (0:50 end rest).',
-            whyHere: 'Short crisp bouts with long 1:25 recovery keep your nervous system fresh mid-week so every jump is maximum speed and height.',
-            carryover: 'Trains fast-twitch first-step speed for takedown shoots, level changes, and light boxing footwork.',
-          },
-          {
-            dayIndex: 4,
-            day: 'Thursday',
-            presetId: 'upper-body',
-            label: 'Pull & Push · Upper Strength',
-            color: 'color-work',
-            meta: 'Preset 1 · 3 sets · 4m 35s / set',
-            session: 'Same Pull-ups (0:20), Push-ups (0:25), Chin-ups (0:20) structure with 0:55 rest after a full 72-hour upper-body gap.',
-            whyHere: 'Lats, arms, and chest have recovered since Monday while Wednesday leg work gets recovery time—zero overlapping fatigue.',
-            carryover: 'Doubles weekly pulling/pressing stimulus for wrestling underhooks and crisp Round-3 punching output.',
-          },
-          {
-            dayIndex: 5,
-            day: 'Friday',
-            presetId: 'ab-day',
-            label: 'Ab Day · Core Bracing',
-            color: 'color-water',
-            meta: 'Preset 2 · 3 sets · 4m 15s / set',
-            session: '0:15 water → 3×(0:10 prep + 0:30 Ab Roller + 0:40 rest).',
-            whyHere: 'Low-impact core conditioning between Thursday upper work and Saturday hardcore legs keeps you sharp going into the weekend.',
-            carryover: 'Reinforces spinal stiffness for scrambles, clinches, and absorbing torso pressure late in the training week.',
-          },
-          {
-            dayIndex: 6,
-            day: 'Saturday',
-            presetId: 'leg-burn',
-            label: 'Leg Burn · Lactic Endurance',
-            color: 'color-prep',
-            meta: 'Preset 4 · 3 sets · 6m 36s / set',
-            session: '0:15 water → 0:09 prep → 0:25 Light Split Jumps (0:35 rest) → 0:30 Jumping Lunges (1:00 rest) → 0:45 Max High Jumps (1:05 rest) → 0:35 Light Split Jumps burnout (0:50 end rest).',
-            whyHere: 'High-fatigue leg day sits on Saturday so legs get Sunday (no heavy plyo) + Monday (upper body) to recover before Wednesday speed work.',
-            carryover: 'Builds lactic tolerance and mental grit to keep exploding and shooting takedowns when your legs feel heavy.',
-          },
-          {
-            dayIndex: 0,
-            day: 'Sunday',
-            presetId: 'stamina-day',
-            label: 'Lil Stamina Day · Shadowboxing',
-            color: 'color-rest',
-            meta: 'Preset 5 · 1 set · 24m 14s',
-            session: '0:09 prep → 6× 2:00 Shadowboxing rounds with 2:00 rest between rounds and 0:25 Drink Water after every rest.',
-            whyHere: 'Zero-impact skill cardio lets your calves and joints recover after Saturday Leg Burn while keeping your fight timing sharp before Monday.',
-            carryover: 'Builds clean boxing rhythm, head movement, footwork flow, and steady heart-rate recovery between rounds.',
-          },
-        ];
+        const PLAN_GUIDES = {
+          full: [
+            {
+              dayIndex: 1,
+              day: 'Monday',
+              presetId: 'upper-body',
+              label: 'Pull & Push · Upper Strength',
+              color: 'color-work',
+              meta: 'Preset 1 · 3 sets · 4m 35s / set',
+              session: '0:15 water → 3×(0:10 prep + 0:20 Pull-ups / 0:25 Push-ups / 0:20 Chin-ups + 0:55 rest).',
+              whyHere: 'Starts the week fresh so pull-ups and push-ups hit peak output before fatigue adds up.',
+              carryover: 'Builds clinch pulling power, collar-tie snap, grip endurance, and tight guard stamina.',
+            },
+            {
+              dayIndex: 2,
+              day: 'Tuesday',
+              presetId: 'ab-day',
+              label: 'Ab Day · Core Bracing',
+              color: 'color-water',
+              meta: 'Preset 2 · 3 sets · 4m 15s / set',
+              session: '0:15 water → 3×(0:10 prep + 0:30 Ab Roller + 0:40 rest).',
+              whyHere: 'Bridges Monday upper work and Wednesday explosive legs without taxing shoulders or knees.',
+              carryover: 'Hardens midsection against body shots, makes hips heavier on sprawls, and links leg drive to punches.',
+            },
+            {
+              dayIndex: 3,
+              day: 'Wednesday',
+              presetId: 'leg-day',
+              label: 'Leg Power · Pure Explosiveness',
+              color: 'color-prep',
+              meta: 'Preset 3 · 3 sets · 4m 37s / set',
+              session: '0:15 water → 0:09 prep → 0:20 Light Split Jumps (0:40 rest) → 0:16 Jumping Lunges (1:25 rest) → 0:24 Max High Jumps (0:50 end rest).',
+              whyHere: 'Short crisp bouts with 1:25 rest keep your nervous system fresh mid-week for max jump height and snap.',
+              carryover: 'Trains fast-twitch first-step speed for takedown shoots and light footwork.',
+            },
+            {
+              dayIndex: 4,
+              day: 'Thursday',
+              presetId: 'upper-body',
+              label: 'Pull & Push · Upper Strength',
+              color: 'color-work',
+              meta: 'Preset 1 · 3 sets · 4m 35s / set',
+              session: 'Same Pull-ups (0:20), Push-ups (0:25), Chin-ups (0:20) structure with 0:55 rest after a 72-hour upper gap.',
+              whyHere: 'Lats, arms, and chest recover fully while Wednesday legs cool down—zero overlapping fatigue.',
+              carryover: 'Doubles weekly pulling/pressing stimulus for wrestling underhooks and late-round punches.',
+            },
+            {
+              dayIndex: 5,
+              day: 'Friday',
+              presetId: 'ab-day',
+              label: 'Ab Day · Core Bracing',
+              color: 'color-water',
+              meta: 'Preset 2 · 3 sets · 4m 15s / set',
+              session: '0:15 water → 3×(0:10 prep + 0:30 Ab Roller + 0:40 rest).',
+              whyHere: 'Low-impact core conditioning between Thursday upper work and Saturday Leg Burn.',
+              carryover: 'Reinforces spinal stiffness for scrambles, clinches, and torso pressure.',
+            },
+            {
+              dayIndex: 6,
+              day: 'Saturday',
+              presetId: 'leg-burn',
+              label: 'Leg Burn · Lactic Endurance',
+              color: 'color-prep',
+              meta: 'Preset 4 · 3 sets · 6m 36s / set',
+              session: '0:15 water → 0:09 prep → 0:25 Light Split Jumps (0:35 rest) → 0:30 Jumping Lunges (1:00 rest) → 0:45 Max High Jumps (1:05 rest) → 0:35 Light Split Jumps burnout (0:50 end rest).',
+              whyHere: 'High-fatigue leg session sits right before Sunday Rest Day so tendons and legs recover fully.',
+              carryover: 'Builds lactic grit to keep shooting takedowns when legs feel heavy.',
+            },
+            {
+              dayIndex: 0,
+              day: 'Sunday',
+              presetId: null,
+              label: 'Rest Day · Full Growth & Tendon Recovery',
+              color: 'color-rest',
+              meta: 'No Timer · 100% Recovery',
+              session: 'Zero hard training. Light walk only if knees feel loose, plus full daily calories and protein.',
+              whyHere: 'Muscle fibers, tendons, and growing bones rebuild during rest—not while training.',
+              carryover: 'Prevents burnout and lets you walk into Monday upper body stronger and explosive.',
+            },
+          ],
+          'knee-safe': [
+            {
+              dayIndex: 1,
+              day: 'Monday',
+              presetId: 'upper-body',
+              label: 'Pull & Push · Upper Wave 1',
+              color: 'color-work',
+              meta: 'Preset 1 · 3 sets · 4m 35s / set · 0 knee stress',
+              session: '0:15 water → 3×(0:10 prep + 0:20 Pull-ups / 0:25 Push-ups / 0:20 Chin-ups + 0:55 rest).',
+              whyHere: 'Fresh upper body after Sunday Rest Day—zero jumping or knee compression.',
+              carryover: 'Builds wide lats, thick upper back, clinch pull power, and crisp push-up speed.',
+            },
+            {
+              dayIndex: 2,
+              day: 'Tuesday',
+              presetId: 'ab-day',
+              label: 'Ab Day · Core Wave 1',
+              color: 'color-water',
+              meta: 'Preset 2 · 3 sets · 4m 15s / set · Knee-pad friendly',
+              session: '0:15 water → 3×(0:10 prep + 0:30 Ab Roller + 0:40 rest). Place a folded towel or mat under knees.',
+              whyHere: 'Gives lats/chest/arms a full 48h gap while building deep core armor.',
+              carryover: 'Sprawl power, body-shot resistance, and rigid posture without stressing patellar tendons.',
+            },
+            {
+              dayIndex: 3,
+              day: 'Wednesday',
+              presetId: 'upper-body',
+              label: 'Pull & Push · Upper Wave 2',
+              color: 'color-work',
+              meta: 'Preset 1 · 3 sets · 4m 35s / set · 0 knee stress',
+              session: 'Pull-ups (0:20), Push-ups (0:25), Chin-ups (0:20) × 3 sets after 48h upper recovery.',
+              whyHere: 'Turns a fast-growth phase where legs need rest into extra upper-frame hypertrophy & pull strength.',
+              carryover: 'Heavyweight Khamzat upper-body density + Jon Jones long clinch grip & collar-tie snap.',
+            },
+            {
+              dayIndex: 4,
+              day: 'Thursday',
+              presetId: 'ab-day',
+              label: 'Ab Day · Core Wave 2',
+              color: 'color-water',
+              meta: 'Preset 2 · 3 sets · 4m 15s / set · Knee-pad friendly',
+              session: '0:15 water → 3×(0:10 prep + 0:30 Ab Roller + 0:40 rest). Use thick mat under knees.',
+              whyHere: 'Separates Wednesday and Friday Pull & Push sessions so shoulders and elbows stay fresh.',
+              carryover: 'Keeps core strength climbing cleanly while growing knees calm down.',
+            },
+            {
+              dayIndex: 5,
+              day: 'Friday',
+              presetId: 'upper-body',
+              label: 'Pull & Push · Upper Wave 3',
+              color: 'color-work',
+              meta: 'Preset 1 · 3 sets · 4m 35s / set · 0 knee stress',
+              session: 'Final Pull & Push wave of the week (3 sets × 4m 35s).',
+              whyHere: '3rd weekly upper stimulus maximizes back, arm, and shoulder growth without touching sore knees.',
+              carryover: 'Locks in relentless upper-body work capacity for late rounds.',
+            },
+            {
+              dayIndex: 6,
+              day: 'Saturday',
+              presetId: 'ab-day',
+              label: 'Ab Day · Core Wave 3',
+              color: 'color-water',
+              meta: 'Preset 2 · 3 sets · 4m 15s / set · Knee-pad friendly',
+              session: '0:15 water → 3×(0:10 prep + 0:30 Ab Roller + 0:40 rest).',
+              whyHere: 'Low-impact core finisher heading into Sunday Rest Day.',
+              carryover: 'Iron midsection & lower-back support so when your knees finish growing you return explosive.',
+            },
+            {
+              dayIndex: 0,
+              day: 'Sunday',
+              presetId: null,
+              label: 'Rest Day · Growth & Tendon Recovery',
+              color: 'color-rest',
+              meta: 'No Timer · 100% Recovery',
+              session: 'Complete rest day. Eat your full daily protein and calories so growing bones and tendons catch up.',
+              whyHere: 'Growth spurts tighten tendons around the knee; real rest plus fuel heals that irritation fast.',
+              carryover: 'Lets your whole frame grow stronger and protects knees long-term.',
+            },
+          ],
+        };
 
         const ICONS = {
           play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
@@ -1486,7 +1600,9 @@
         let theme = 'dark';
         let soundOn = true;
         let presetId = 'upper-body';
-        let view = 'routine'; // 'routine' | 'timer' | 'setComplete' | 'finished'
+        let planMode = 'knee-safe'; // 'knee-safe' | 'full'
+        let weightKg = 65;
+        let view = 'routine'; // 'routine' | 'week' | 'guide' | 'results' | 'eat' | 'timer' | 'setComplete' | 'finished'
         let currentSet = 1;
         let stepIndex = 0;
         let isRunning = false;
@@ -1502,10 +1618,35 @@
           if (localStorage.getItem('cadence_theme') === 'light') theme = 'light';
           if (localStorage.getItem('cadence_sound') === 'false') soundOn = false;
           const savedPreset = localStorage.getItem('cadence_preset_id');
-          if (savedPreset === 'ab-day' || savedPreset === 'leg-day' || savedPreset === 'leg-burn' || savedPreset === 'stamina-day') presetId = savedPreset;
+          if (savedPreset === 'ab-day' || savedPreset === 'leg-day' || savedPreset === 'leg-burn') presetId = savedPreset;
+          const savedPlan = localStorage.getItem('cadence_plan_mode');
+          if (savedPlan === 'full' || savedPlan === 'knee-safe') planMode = savedPlan;
+          const savedWeight = Number(localStorage.getItem('cadence_weight_kg'));
+          if (Number.isFinite(savedWeight) && savedWeight >= 45 && savedWeight <= 150) weightKg = Math.round(savedWeight);
         } catch (e) {}
 
         sound.enabled = soundOn;
+
+        function getActivePlan() {
+          return WEEKLY_PLANS[planMode] || WEEKLY_PLANS['knee-safe'];
+        }
+
+        function getActiveGuide() {
+          return PLAN_GUIDES[planMode] || PLAN_GUIDES['knee-safe'];
+        }
+
+        function getMacroTargets(kg) {
+          const calories = Math.round(kg * 42);
+          const calLow = Math.round(kg * 39);
+          const calHigh = Math.round(kg * 45);
+          const protein = Math.round(kg * 2.0);
+          const protMin = Math.round(kg * 1.8);
+          const protMax = Math.round(kg * 2.2);
+          const fatFloor = Math.round(kg * 0.55);
+          const fatMax = Math.round(kg * 0.7);
+          const carbs = Math.max(0, Math.round((calories - protein * 4 - fatFloor * 9) / 4));
+          return { calories, calLow, calHigh, protein, protMin, protMax, fatFloor, fatMax, carbs };
+        }
 
         function fmtTime(sec) {
           const s = Math.max(0, Math.round(sec));
@@ -1529,30 +1670,63 @@
         }
 
         function buildAiPlanText() {
+          const guide = getActiveGuide();
+          const isKneeSafe = planMode === 'knee-safe';
+          const m = getMacroTargets(weightKg);
+          const activePresets = isKneeSafe ? PRESETS.slice(0, 2) : PRESETS;
           const lines = [];
-          lines.push('MY 7-DAY WORKOUT PLAN (MMA / WRESTLING / BOXING)');
-          lines.push('Equipment: Pull-up bar, Ab roller, bodyweight + space for jumps & shadowboxing.');
-          lines.push('Format: Presets 1–4 are 3 sets each (timer pauses between sets until I click Start New Set). Preset 5 is 1 set.');
+          lines.push(
+            isKneeSafe
+              ? 'MY 7-DAY WORKOUT PLAN — KNEE-SAFE MODE (DEFAULT · NO LEG DAY)'
+              : 'MY 7-DAY WORKOUT PLAN — FULL SPLIT (WITH LEG DAYS)',
+          );
+          lines.push(
+            isKneeSafe
+              ? 'Note: My knees hurt right now because I am growing fast, so I use Plan A (no jump/leg days — 3× Pull & Push, 3× Ab Day, Sunday Rest Day).'
+              : 'Equipment: Pull-up bar, Ab roller, bodyweight + space for jumps.',
+          );
+          lines.push('Format: All workouts are 3 sets (timer pauses between sets until I click Start New Set). Sunday is Rest Day.');
           lines.push('');
           lines.push('WEEKLY SCHEDULE & PURPOSE:');
-          PLAN_GUIDE.forEach((g) => {
+          guide.forEach((g) => {
             lines.push('- ' + g.day + ' — ' + g.label + ' (' + g.meta + ')');
             lines.push('  Session: ' + g.session);
             lines.push('  Why here: ' + g.whyHere);
             lines.push('  Carryover: ' + g.carryover);
           });
           lines.push('');
-          lines.push('EXACT PRESETS:');
-          PRESETS.forEach((p) => {
+          lines.push('ACTIVE PRESETS:');
+          activePresets.forEach((p) => {
             const setSec = p.timeline.reduce((a, b) => a + b.durationSec, 0);
             const workSec = p.timeline.filter((s) => s.type === 'exercise').reduce((a, b) => a + b.durationSec, 0);
             const stepStr = p.timeline.map((s) => s.title + ' ' + fmtTime(s.durationSec)).join(' -> ');
-            lines.push('- ' + p.tabLabel + ' (' + (p.totalSets === 1 ? '1 set' : p.totalSets + ' sets') + ', ' + fmtDur(setSec) + '/set, ' + fmtDur(workSec) + ' work/set):');
+            lines.push('- ' + p.tabLabel + ' (' + p.totalSets + ' sets, ' + fmtDur(setSec) + '/set, ' + fmtDur(workSec) + ' work/set):');
             lines.push('  ' + stepStr);
           });
           lines.push('');
-          lines.push('WEEKLY TOTALS: 63 work bouts | 37m 15s pure work | 110m 53s total timer time.');
-          lines.push('Please review this 7-day plan for an MMA/wrestling/boxing athlete: evaluate recovery, explosive power vs endurance balance, and anything I should tweak.');
+          lines.push(
+            isKneeSafe
+              ? 'WEEKLY TOTALS: 54 work bouts | 23m 15s pure work | 79m 30s total timer time | 0 jumping knee load.'
+              : 'WEEKLY TOTALS: 57 work bouts | 25m 15s pure work | 86m 39s total timer time.',
+          );
+          lines.push(
+            'NUTRITION GOAL (' +
+              weightKg +
+              'kg): ~' +
+              m.calories +
+              ' kcal/day | ' +
+              m.protein +
+              'g protein/day (' +
+              m.protMin +
+              '–' +
+              m.protMax +
+              'g) | ~' +
+              m.fatFloor +
+              'g minimal safe fat | ' +
+              m.carbs +
+              'g clean carbs.',
+          );
+          lines.push('Please review my training + high-calorie/high-protein/low-fat eating plan for a fast-growing combat athlete.');
           return lines.join('\n');
         }
 
@@ -1748,10 +1922,12 @@
           const navWeek = document.getElementById('navWeekBtn');
           const navGuide = document.getElementById('navGuideBtn');
           const navResults = document.getElementById('navResultsBtn');
+          const navEat = document.getElementById('navEatBtn');
           navRoutine.classList.toggle('active', view === 'routine');
           navWeek.classList.toggle('active', view === 'week');
           navGuide.classList.toggle('active', view === 'guide');
           navResults.classList.toggle('active', view === 'results');
+          navEat.classList.toggle('active', view === 'eat');
           themeBtn.innerHTML =
             (theme === 'dark' ? ICONS.sun : ICONS.moon) +
             '<span class="sm-inline">' +
@@ -1761,6 +1937,34 @@
           startBtn.classList.toggle('hidden', view !== 'routine');
         }
 
+        function renderPlanSwitcherHtml() {
+          return (
+            '<div class="segmented">' +
+            '<button type="button" class="seg-btn' +
+            (planMode === 'knee-safe' ? ' active' : '') +
+            '" data-plan-mode="knee-safe">Plan A · Knee-Safe (No Leg Day)</button>' +
+            '<button type="button" class="seg-btn' +
+            (planMode === 'full' ? ' active' : '') +
+            '" data-plan-mode="full">Plan B · Full Split (With Legs)</button>' +
+            '</div>'
+          );
+        }
+
+        function bindPlanSwitcher(root) {
+          root.querySelectorAll('[data-plan-mode]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const next = btn.getAttribute('data-plan-mode');
+              if (next === 'full' || next === 'knee-safe') {
+                planMode = next;
+                try {
+                  localStorage.setItem('cadence_plan_mode', planMode);
+                } catch (e) {}
+                render();
+              }
+            });
+          });
+        }
+
         function render() {
           renderTopBar();
           const root = document.getElementById('appRoot');
@@ -1768,10 +1972,163 @@
           const prevQueueTop = prevQueueEl ? prevQueueEl.scrollTop : 0;
           const preset = getPreset();
 
+          if (view === 'eat') {
+            const m = getMacroTargets(weightKg);
+            root.innerHTML =
+              '<div class="routine-wrap"><section class="card routine-stack">' +
+              '<div class="routine-header">' +
+              '<div>' +
+              '<p class="impact-kicker font-mono">Outside-Workout Nutrition · Built for Your Goal</p>' +
+              '<h1 class="impact-hero-title font-display">High Calories. Max Protein. <span class="impact-accent">Minimal Fat</span>.</h1>' +
+              '<p class="color-muted font-mono" style="font-size:0.75rem;margin:0.5rem 0 0">Made for growing fast + building dense muscle without dirty fat gain.</p>' +
+              '</div>' +
+              '</div>' +
+              '<div class="eat-stepper">' +
+              '<div>' +
+              '<p class="font-mono" style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin:0">Your Current Bodyweight</p>' +
+              '<p class="font-mono" style="font-size:1.5rem;font-weight:700;color:var(--text);margin:0.2rem 0 0">' +
+              weightKg +
+              ' kg <span style="font-size:0.875rem;color:var(--text-muted)">(' +
+              Math.round(weightKg * 2.205) +
+              ' lb)</span></p>' +
+              '</div>' +
+              '<div class="eat-step-btns">' +
+              '<button type="button" class="btn-ghost" data-weight-delta="-5">-5 kg</button>' +
+              '<button type="button" class="btn-ghost" data-weight-delta="-1">-1 kg</button>' +
+              '<button type="button" class="btn-ghost" data-weight-delta="1">+1 kg</button>' +
+              '<button type="button" class="btn-ghost" data-weight-delta="5">+5 kg</button>' +
+              '</div>' +
+              '</div>' +
+              '<div class="impact-metrics">' +
+              '<div><p class="impact-num font-mono color-prep">' +
+              m.calories +
+              '</p><p class="impact-num-sub">Daily kcal target (' +
+              m.calLow +
+              '–' +
+              m.calHigh +
+              ')</p></div>' +
+              '<div><p class="impact-num font-mono color-work">' +
+              m.protein +
+              'g</p><p class="impact-num-sub">Daily protein (' +
+              m.protMin +
+              '–' +
+              m.protMax +
+              'g)</p></div>' +
+              '<div><p class="impact-num font-mono color-water">' +
+              m.carbs +
+              'g</p><p class="impact-num-sub">Clean low-fat carbs</p></div>' +
+              '<div><p class="impact-num font-mono color-rest">' +
+              m.fatFloor +
+              'g</p><p class="impact-num-sub">Lowest safe fat (' +
+              m.fatFloor +
+              '–' +
+              m.fatMax +
+              'g)</p></div>' +
+              '</div>' +
+              '<div class="sequence-list">' +
+              '<div class="pillar-row">' +
+              '<span class="pillar-idx font-mono color-work">01</span>' +
+              '<div>' +
+              '<h2 class="pillar-title">Step 1 · Lock Your Ultra-Lean Protein First</h2>' +
+              '<p class="pillar-tag font-mono color-work">Hit ' +
+              m.protMin +
+              '–' +
+              m.protMax +
+              'g/day with near-zero fat</p>' +
+              '<div class="pillar-facts">' +
+              '<div><span class="pillar-fact-key">Best Choices:</span> Skinless chicken breast, egg whites (1 whole + 5 whites), 0% Greek yogurt / Skyr, 96%+ extra-lean beef/turkey, tuna in water, white fish, skim milk + whey isolate.</div>' +
+              '<div><span class="pillar-fact-key">Why First:</span> Protein builds your back, arms, and tendons after workouts and keeps you full without wasting fat grams.</div>' +
+              '</div></div></div>' +
+              '<div class="pillar-row">' +
+              '<span class="pillar-idx font-mono color-water">02</span>' +
+              '<div>' +
+              '<h2 class="pillar-title">Step 2 · Pack Huge Calories From Zero-Fat Carbs</h2>' +
+              '<p class="pillar-tag font-mono color-water">~' +
+              m.carbs +
+              'g clean carbs pushes you to ' +
+              m.calories +
+              ' kcal</p>' +
+              '<div class="pillar-facts">' +
+              '<div><span class="pillar-fact-key">Calorie Boosters:</span> Big bowls of steamed white rice, pasta with plain tomato sauce, boiled/baked potatoes, oats + banana + honey, sourdough/bagels with jam, fruit &amp; rice cakes.</div>' +
+              '<div><span class="pillar-fact-key">Trick:</span> Liquid &amp; soft carbs digest fast—skim milk + oats + banana + honey + scoop of whey gives huge calories &amp; protein with ~2g fat.</div>' +
+              '</div></div></div>' +
+              '<div class="pillar-row">' +
+              '<span class="pillar-idx font-mono color-rest">03</span>' +
+              '<div>' +
+              '<h2 class="pillar-title">Step 3 · Cut Hidden Fats &amp; Keep Only the Safe Floor</h2>' +
+              '<p class="pillar-tag font-mono color-rest">Target ~' +
+              m.fatFloor +
+              '–' +
+              m.fatMax +
+              'g fat/day — ultra-low, never zero forever</p>' +
+              '<div class="pillar-facts">' +
+              '<div><span class="pillar-fact-key">Cut These Traps:</span> Cooking oil &amp; butter (1 tbsp = 14g fat), fried chicken/fries, creamy sauces/mayo, full-fat cheese, fatty pork, chips &amp; pastries.</div>' +
+              '<div><span class="pillar-fact-key">Smart Rule:</span> Air-fry, grill, or boil instead of frying. Leave ~' +
+              m.fatFloor +
+              'g fat from 1–2 eggs or fish so joints and growth hormones still run strong.</div>' +
+              '</div></div></div>' +
+              '<div class="pillar-row">' +
+              '<span class="pillar-idx font-mono color-prep">04</span>' +
+              '<div>' +
+              '<h2 class="pillar-title">Daily 4-Meal Blueprint (High Cal · High Protein · Low Fat)</h2>' +
+              '<p class="pillar-tag font-mono color-prep">Split protein into 4 feedings (~' +
+              Math.round(m.protein / 4) +
+              'g protein per meal)</p>' +
+              '<div class="pillar-facts">' +
+              '<div><span class="pillar-fact-key">Meal 1 (Morning):</span> Big bowl of oats cooked in skim milk + sliced banana + honey + 1 whole egg + 4–5 egg whites (or 0% Greek yogurt).</div>' +
+              '<div><span class="pillar-fact-key">Meal 2 (Midday):</span> Large plate of steamed white rice or pasta + grilled chicken breast + fat-free salsa/tomato sauce + fruit.</div>' +
+              '<div><span class="pillar-fact-key">Meal 3 (Post-Workout):</span> Skim milk shake or 0% Skyr + banana + honey + cereal or bagels with jam (fast carbs + protein right after timer finishes).</div>' +
+              '<div><span class="pillar-fact-key">Meal 4 (Dinner):</span> Boiled/baked potatoes or rice + extra-lean turkey/beef/chicken breast + veggies.</div>' +
+              '</div></div></div>' +
+              '</div>' +
+              '<div class="warn-box">' +
+              '<p class="font-mono" style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--work);margin:0">What Happens If You Don\'t Meet Requirements</p>' +
+              '<div class="pillar-facts" style="margin-top:0.625rem">' +
+              '<div><span class="pillar-fact-key">Not Enough Protein (&lt;' +
+              m.protMin +
+              'g/day):</span> Workouts break muscle down, then your body lacks bricks to rebuild—pull-ups stall, arms/back stay flat, and sore muscles drag on for days.</div>' +
+              '<div><span class="pillar-fact-key">Not Enough Calories (&lt;' +
+              m.calLow +
+              ' kcal/day):</span> Your body is growing fast AND training 6 days/week. Under-eating stalls weight &amp; strength gain, drops workout energy, and slows tendon recovery on aching knees.</div>' +
+              '<div><span class="pillar-fact-key">Literally 0g Fat Long-Term:</span> Going low-fat (~' +
+              m.fatFloor +
+              'g/day) works great, but hitting near 0g fat for weeks dries out joints/knees, tanks vitamin absorption (A/D/E/K), and crashes natural growth &amp; recovery hormones.</div>' +
+              '</div>' +
+              '</div>' +
+              '</section></div>';
+
+            root.querySelectorAll('[data-weight-delta]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const delta = Number(btn.getAttribute('data-weight-delta'));
+                weightKg = Math.max(45, Math.min(150, weightKg + delta));
+                try {
+                  localStorage.setItem('cadence_weight_kg', String(weightKg));
+                } catch (e) {}
+                render();
+              });
+            });
+            return;
+          }
+
           if (view === 'guide') {
             const todayIdx = new Date().getDay();
-            const guideRowsHtml = PLAN_GUIDE.map((item) => {
+            const guide = getActiveGuide();
+            const isKneeSafe = planMode === 'knee-safe';
+            const guideRowsHtml = guide.map((item) => {
               const isToday = item.dayIndex === todayIdx;
+              const isRest = !item.presetId;
+              const actionHtml = isRest
+                ? '<span class="color-muted font-mono" style="font-size:0.75rem">Recovery</span>'
+                : '<div style="display:flex;align-items:center;gap:0.5rem">' +
+                  '<button type="button" class="btn-ghost" style="min-height:36px;padding:0.25rem 0.75rem" data-view-preset="' +
+                  item.presetId +
+                  '">View</button>' +
+                  '<button type="button" class="btn-week-start" data-start-preset="' +
+                  item.presetId +
+                  '">' +
+                  ICONS.play +
+                  'Start</button>' +
+                  '</div>';
               return (
                 '<div class="guide-day-row' +
                 (isToday ? ' today-row' : '') +
@@ -1796,16 +2153,7 @@
                 item.meta +
                 '</p>' +
                 '</div>' +
-                '<div style="display:flex;align-items:center;gap:0.5rem">' +
-                '<button type="button" class="btn-ghost" style="min-height:36px;padding:0.25rem 0.75rem" data-view-preset="' +
-                item.presetId +
-                '">View</button>' +
-                '<button type="button" class="btn-week-start" data-start-preset="' +
-                item.presetId +
-                '">' +
-                ICONS.play +
-                'Start</button>' +
-                '</div>' +
+                actionHtml +
                 '</div>' +
                 '<div class="guide-facts">' +
                 '<div><span class="pillar-fact-key">Session:</span> ' +
@@ -1823,18 +2171,30 @@
             }).join('');
 
             const aiText = buildAiPlanText();
+            const metaLine = isKneeSafe
+              ? '<span>Mon/Wed/Fri Upper</span><span>·</span><span>Tue/Thu/Sat Core</span><span>·</span><span>0 Knee Jump Load</span><span>·</span><span>Sun Rest Day</span>'
+              : '<span>Mon/Thu Upper</span><span>·</span><span>Tue/Fri Core</span><span>·</span><span>Wed Speed Legs</span><span>·</span><span>Sat Lactic Legs</span><span>·</span><span>Sun Rest Day</span>';
+            const metricsHtml = isKneeSafe
+              ? '<div><p class="impact-num font-mono color-work">48h Gap</p><p class="impact-num-sub">Between Pull &amp; Push waves</p></div>' +
+                '<div><p class="impact-num font-mono color-water">3× Core</p><p class="impact-num-sub">Protects spine &amp; hips</p></div>' +
+                '<div><p class="impact-num font-mono color-prep">0 Jumps</p><p class="impact-num-sub">Growing knees stay safe</p></div>' +
+                '<div><p class="impact-num font-mono color-rest">Sun Rest</p><p class="impact-num-sub">Tendons &amp; growth catch up</p></div>'
+              : '<div><p class="impact-num font-mono color-work">72h Gap</p><p class="impact-num-sub">Between upper &amp; leg focus</p></div>' +
+                '<div><p class="impact-num font-mono color-water">Tue/Fri</p><p class="impact-num-sub">Core bridge protects joints</p></div>' +
+                '<div><p class="impact-num font-mono color-prep">2 Gears</p><p class="impact-num-sub">Fresh speed Wed · grit Sat</p></div>' +
+                '<div><p class="impact-num font-mono color-rest">Sun Rest</p><p class="impact-num-sub">Full CNS &amp; muscle rebuild</p></div>';
+
             root.innerHTML =
               '<div class="routine-wrap"><section class="card routine-stack">' +
+              renderPlanSwitcherHtml() +
               '<div class="routine-header">' +
               '<div>' +
-              '<p class="impact-kicker font-mono">Complete 7-Day Breakdown</p>' +
+              '<p class="impact-kicker font-mono">' +
+              (isKneeSafe ? 'Knee-Safe Plan A (Default) · 7-Day Breakdown' : 'Full Split Plan B · 7-Day Breakdown') +
+              '</p>' +
               '<h1 class="impact-hero-title font-display">Every Day <span class="impact-accent">Explained</span>.</h1>' +
               '<div class="meta-row font-mono" style="margin-top:0.75rem">' +
-              '<span>Mon/Thu Upper</span><span>·</span>' +
-              '<span>Tue/Fri Core</span><span>·</span>' +
-              '<span>Wed Speed Legs</span><span>·</span>' +
-              '<span>Sat Lactic Legs</span><span>·</span>' +
-              '<span>Sun Shadowbox</span>' +
+              metaLine +
               '</div></div>' +
               '<button type="button" id="copyGuideTopBtn" class="btn-cta-main" style="min-height:44px;padding:0.625rem 1.25rem;flex-shrink:0">' +
               ICONS.copy +
@@ -1842,7 +2202,9 @@
               '</div>' +
               '<div class="ai-copy-wrap">' +
               '<div class="ai-copy-bar">' +
-              '<span class="font-mono" style="font-size:0.75rem;font-weight:700;color:var(--text)">AI-Ready Plan Message</span>' +
+              '<span class="font-mono" style="font-size:0.75rem;font-weight:700;color:var(--text)">AI-Ready Plan Message (' +
+              (isKneeSafe ? 'Plan A · Knee-Safe' : 'Plan B · Full Split') +
+              ')</span>' +
               '<button type="button" id="copyGuideBoxBtn" class="btn-ghost" style="min-height:34px;padding:0.25rem 0.75rem">' +
               ICONS.copy +
               'Copy Message</button>' +
@@ -1852,16 +2214,14 @@
               '</pre>' +
               '</div>' +
               '<div class="impact-metrics">' +
-              '<div><p class="impact-num font-mono color-work">72h Gap</p><p class="impact-num-sub">Between repeated upper &amp; leg work</p></div>' +
-              '<div><p class="impact-num font-mono color-water">Tue/Fri</p><p class="impact-num-sub">Core bridge protects joints</p></div>' +
-              '<div><p class="impact-num font-mono color-prep">2 Gears</p><p class="impact-num-sub">Fresh speed Wed · grit Sat</p></div>' +
-              '<div><p class="impact-num font-mono color-rest">Sun 1×6</p><p class="impact-num-sub">6× 2m shadowbox + 2m rest</p></div>' +
+              metricsHtml +
               '</div>' +
               '<div class="sequence-list">' +
               guideRowsHtml +
               '</div>' +
               '</section></div>';
 
+            bindPlanSwitcher(root);
             const copyTopBtn = document.getElementById('copyGuideTopBtn');
             const copyBoxBtn = document.getElementById('copyGuideBoxBtn');
             if (copyTopBtn) copyTopBtn.addEventListener('click', () => copyTextToClipboard(aiText, copyTopBtn));
@@ -1891,76 +2251,156 @@
 
           if (view === 'results') {
             const todayIdx = new Date().getDay();
-            const todayPlan = WEEKLY_PLAN.find((d) => d.dayIndex === todayIdx) || WEEKLY_PLAN[0];
+            const activePlan = getActivePlan();
+            const todayPlan = activePlan.find((d) => d.dayIndex === todayIdx) || activePlan[0];
+            const isKneeSafe = planMode === 'knee-safe';
+            const m = getMacroTargets(weightKg);
             const ctaLabel = todayPlan.presetId
               ? 'Start Today (' + todayPlan.day + ' · ' + todayPlan.label.split(' · ')[0] + ')'
               : 'Open Weekly Plan';
 
+            const metricsHtml = isKneeSafe
+              ? '<div><p class="impact-num font-mono color-work">54</p><p class="impact-num-sub">Hard bouts / week</p></div>' +
+                '<div><p class="impact-num font-mono color-prep">23m 15s</p><p class="impact-num-sub">Pure work / week</p></div>' +
+                '<div><p class="impact-num font-mono color-water">79m 30s</p><p class="impact-num-sub">Total timer / week</p></div>' +
+                '<div><p class="impact-num font-mono color-rest">0 Jumps</p><p class="impact-num-sub">Knee-safe growth split</p></div>'
+              : '<div><p class="impact-num font-mono color-work">57</p><p class="impact-num-sub">Hard bouts / week</p></div>' +
+                '<div><p class="impact-num font-mono color-prep">25m 15s</p><p class="impact-num-sub">Pure work / week</p></div>' +
+                '<div><p class="impact-num font-mono color-water">86m 39s</p><p class="impact-num-sub">Total timer / week</p></div>' +
+                '<div><p class="impact-num font-mono color-rest">Sun Rest</p><p class="impact-num-sub">Full 24h recovery</p></div>';
+
+            const pillarsHtml = isKneeSafe
+              ? '<div class="pillar-row">' +
+                '<span class="pillar-idx font-mono color-work">01</span>' +
+                '<div><h2 class="pillar-title">3× Upper Pulling &amp; Clinch Frame</h2>' +
+                '<p class="pillar-tag font-mono color-work">Mon / Wed / Fri · 18 pull/chin bouts · 6m 00s work</p>' +
+                '<div class="pillar-facts">' +
+                '<div><span class="pillar-fact-key">Builds:</span> Thick wide lats, heavy upper back, biceps &amp; iron forearms</div>' +
+                '<div><span class="pillar-fact-key">Fight Edge:</span> Brutal collar-tie snap, underhooks &amp; heavyweight top squeeze</div>' +
+                '</div></div></div>' +
+                '<div class="pillar-row">' +
+                '<span class="pillar-idx font-mono color-prep">02</span>' +
+                '<div><h2 class="pillar-title">3× Pressing &amp; High-Guard Stamina</h2>' +
+                '<p class="pillar-tag font-mono color-prep">Mon / Wed / Fri · 9 push-up bouts · 3m 45s work</p>' +
+                '<div class="pillar-facts">' +
+                '<div><span class="pillar-fact-key">Builds:</span> Chest density, triceps lockout &amp; front-delt endurance</div>' +
+                '<div><span class="pillar-fact-key">Fight Edge:</span> Heavy frames in the clinch &amp; fast hands every round</div>' +
+                '</div></div></div>' +
+                '<div class="pillar-row">' +
+                '<span class="pillar-idx font-mono color-water">03</span>' +
+                '<div><h2 class="pillar-title">3× Iron Core &amp; Sprawl Armor</h2>' +
+                '<p class="pillar-tag font-mono color-water">Tue / Thu / Sat · 27 Ab Roller bouts · 13m 30s work</p>' +
+                '<div class="pillar-facts">' +
+                '<div><span class="pillar-fact-key">Builds:</span> Rock-hard abs, obliques &amp; zero-sag spinal lock</div>' +
+                '<div><span class="pillar-fact-key">Fight Edge:</span> Heavy sprawl hips, body-shot immunity &amp; massive core torque</div>' +
+                '</div></div></div>' +
+                '<div class="pillar-row">' +
+                '<span class="pillar-idx font-mono color-rest">04</span>' +
+                '<div><h2 class="pillar-title">Growing-Knee Protection + Sunday Rest</h2>' +
+                '<p class="pillar-tag font-mono color-rest">Zero jumping load · Sun 100% Rest Day</p>' +
+                '<div class="pillar-facts">' +
+                '<div><span class="pillar-fact-key">Why Knee-Safe:</span> Lets fast-growing bones and patellar tendons catch up pain-free</div>' +
+                '<div><span class="pillar-fact-key">Switch Anytime:</span> Toggle Plan B in Weekly Plan once your knees stop aching</div>' +
+                '</div></div></div>'
+              : '<div class="pillar-row">' +
+                '<span class="pillar-idx font-mono color-work">01</span>' +
+                '<div><h2 class="pillar-title">Pulling &amp; Clinch Grip</h2>' +
+                '<p class="pillar-tag font-mono color-work">Mon &amp; Thu · 12 pull/chin bouts · 4m 00s work</p>' +
+                '<div class="pillar-facts">' +
+                '<div><span class="pillar-fact-key">Builds:</span> Thick lats, biceps, rear delts &amp; forearms</div>' +
+                '<div><span class="pillar-fact-key">Fight Edge:</span> Collar-tie snap, underhooks &amp; wrist control</div>' +
+                '</div></div></div>' +
+                '<div class="pillar-row">' +
+                '<span class="pillar-idx font-mono color-prep">02</span>' +
+                '<div><h2 class="pillar-title">Pressing &amp; Guard Stamina</h2>' +
+                '<p class="pillar-tag font-mono color-prep">Mon &amp; Thu · 6 push-up bouts · 2m 30s work</p>' +
+                '<div class="pillar-facts">' +
+                '<div><span class="pillar-fact-key">Builds:</span> Chest, triceps &amp; front-delt endurance</div>' +
+                '<div><span class="pillar-fact-key">Fight Edge:</span> Tight high guard &amp; snappy Round-3 punches</div>' +
+                '</div></div></div>' +
+                '<div class="pillar-row">' +
+                '<span class="pillar-idx font-mono color-water">03</span>' +
+                '<div><h2 class="pillar-title">Iron Core &amp; Sprawl Armor</h2>' +
+                '<p class="pillar-tag font-mono color-water">Tue &amp; Fri · 18 Ab Roller bouts · 9m 00s work</p>' +
+                '<div class="pillar-facts">' +
+                '<div><span class="pillar-fact-key">Builds:</span> Deep abs, obliques &amp; rigid anti-extension lock</div>' +
+                '<div><span class="pillar-fact-key">Fight Edge:</span> Heavy sprawl hips, body-shot armor &amp; punch torque</div>' +
+                '</div></div></div>' +
+                '<div class="pillar-row">' +
+                '<span class="pillar-idx font-mono color-rest">04</span>' +
+                '<div><h2 class="pillar-title">Two-Gear Explosive Legs + Sunday Rest</h2>' +
+                '<p class="pillar-tag font-mono color-rest">Wed Power 3m 00s · Sat Burn 6m 45s · Sun Rest Day</p>' +
+                '<div class="pillar-facts">' +
+                '<div><span class="pillar-fact-key">Wed &amp; Sat:</span> Takedown shoots, jump height &amp; late-round lactic grit</div>' +
+                '<div><span class="pillar-fact-key">Sun Rest:</span> Full recovery day so joints, tendons, and muscles rebuild bigger</div>' +
+                '</div></div></div>';
+
             root.innerHTML =
               '<div class="routine-wrap"><section class="card routine-stack">' +
+              renderPlanSwitcherHtml() +
               '<div>' +
-              '<p class="impact-kicker font-mono">Combat Athlete Specs · 7 Days / Wk</p>' +
-              '<h1 class="impact-hero-title font-display">Built to <span class="impact-accent">Out-Explode</span> &amp; Outlast.</h1>' +
+              '<p class="impact-kicker font-mono">' +
+              (isKneeSafe ? 'Knee-Safe Combat Build · 6 Training Days + Sun Rest' : 'Full Combat Athlete Build · 6 Training Days + Sun Rest') +
+              '</p>' +
+              '<h1 class="impact-hero-title font-display">Built to <span class="impact-accent">Dominate</span> Every Exchange.</h1>' +
               '</div>' +
               '<div class="impact-metrics">' +
-              '<div><p class="impact-num font-mono color-work">63</p><p class="impact-num-sub">Hard bouts / week</p></div>' +
-              '<div><p class="impact-num font-mono color-prep">37m 15s</p><p class="impact-num-sub">Pure work / week</p></div>' +
-              '<div><p class="impact-num font-mono color-water">110m 53s</p><p class="impact-num-sub">Total timer / week</p></div>' +
-              '<div><p class="impact-num font-mono color-rest">12m</p><p class="impact-num-sub">Sun shadowbox · 6 rds</p></div>' +
+              metricsHtml +
               '</div>' +
               '<div class="sequence-list">' +
-              '<div class="pillar-row">' +
-              '<span class="pillar-idx font-mono color-work">01</span>' +
+              pillarsHtml +
+              '</div>' +
               '<div>' +
-              '<h2 class="pillar-title">Pulling &amp; Clinch Grip</h2>' +
-              '<p class="pillar-tag font-mono color-work">Mon &amp; Thu · 12 pull/chin bouts · 4m 00s work</p>' +
-              '<div class="pillar-facts">' +
-              '<div><span class="pillar-fact-key">Builds:</span> Thick lats, biceps, rear delts &amp; forearms</div>' +
-              '<div><span class="pillar-fact-key">Fight Edge:</span> Collar-tie snap, underhooks &amp; wrist control</div>' +
-              '</div></div></div>' +
-              '<div class="pillar-row">' +
-              '<span class="pillar-idx font-mono color-prep">02</span>' +
+              '<p class="impact-kicker font-mono" style="margin-bottom:0.625rem">UFC Fighter Build You\'re Building Toward</p>' +
+              '<div class="fighter-grid">' +
+              '<div class="fighter-card">' +
+              '<p class="font-mono color-prep" style="font-size:0.75rem;font-weight:700;margin:0">UFC Archetype 01</p>' +
+              '<h2 style="font-size:1.125rem;font-weight:700;color:var(--text);margin:0">Jon Jones</h2>' +
+              '<p style="font-size:0.8125rem;line-height:1.45;color:var(--text-secondary);margin:0"><span class="pillar-fact-key">Look &amp; Fight Style:</span> Tall, long-levered frame with whip-like clinch snap, sharp elbows, heavy collar ties, and springy athleticism without stiff bulk.</p>' +
+              '<p class="font-mono" style="font-size:0.75rem;color:var(--prep);margin:0.25rem 0 0">Matched by: Pull-ups + Ab Roller + Explosive Jumps</p>' +
+              '</div>' +
+              '<div class="fighter-card">' +
+              '<p class="font-mono color-work" style="font-size:0.75rem;font-weight:700;margin:0">UFC Archetype 02</p>' +
+              '<h2 style="font-size:1.125rem;font-weight:700;color:var(--text);margin:0">Buff Khamzat Chimaev (Heavyweight)</h2>' +
+              '<p style="font-size:0.8125rem;line-height:1.45;color:var(--text-secondary);margin:0"><span class="pillar-fact-key">Look &amp; Fight Style:</span> Thick, intimidating upper-body back &amp; shoulders, crushing squeeze, violent pressure, and zero slowdown when carrying serious size.</p>' +
+              '<p class="font-mono" style="font-size:0.75rem;color:var(--work);margin:0.25rem 0 0">Matched by: 3× Pull/Push + High-Cal/Protein Surplus</p>' +
+              '</div>' +
+              '</div>' +
+              '</div>' +
+              '<div class="warn-box">' +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem">' +
               '<div>' +
-              '<h2 class="pillar-title">Pressing &amp; Guard Stamina</h2>' +
-              '<p class="pillar-tag font-mono color-prep">Mon &amp; Thu · 6 push-up bouts · 2m 30s work</p>' +
-              '<div class="pillar-facts">' +
-              '<div><span class="pillar-fact-key">Builds:</span> Chest, triceps &amp; front-delt endurance</div>' +
-              '<div><span class="pillar-fact-key">Fight Edge:</span> Tight high guard &amp; snappy Round-3 punches</div>' +
-              '</div></div></div>' +
-              '<div class="pillar-row">' +
-              '<span class="pillar-idx font-mono color-water">03</span>' +
-              '<div>' +
-              '<h2 class="pillar-title">Iron Core &amp; Sprawl Armor</h2>' +
-              '<p class="pillar-tag font-mono color-water">Tue &amp; Fri · 18 Ab Roller bouts · 9m 00s work</p>' +
-              '<div class="pillar-facts">' +
-              '<div><span class="pillar-fact-key">Builds:</span> Deep abs, obliques &amp; rigid anti-extension lock</div>' +
-              '<div><span class="pillar-fact-key">Fight Edge:</span> Heavy sprawl hips, body-shot armor &amp; punch torque</div>' +
-              '</div></div></div>' +
-              '<div class="pillar-row">' +
-              '<span class="pillar-idx font-mono color-rest">04</span>' +
-              '<div>' +
-              '<h2 class="pillar-title">Two-Gear Explosive Legs</h2>' +
-              '<p class="pillar-tag font-mono color-rest">Wed Power 3m 00s · Sat Burn 6m 45s · 21 bouts</p>' +
-              '<div class="pillar-facts">' +
-              '<div><span class="pillar-fact-key">Wed Power:</span> Fast-twitch shoots, footwork pop &amp; jump height (1:25 rest)</div>' +
-              '<div><span class="pillar-fact-key">Sat Burn:</span> Lactic grit + 0:35 Light Split Jumps burnout</div>' +
-              '</div></div></div>' +
-              '<div class="pillar-row">' +
-              '<span class="pillar-idx font-mono color-water">05</span>' +
-              '<div>' +
-              '<h2 class="pillar-title">Sunday Skill &amp; Aerobic Engine</h2>' +
-              '<p class="pillar-tag font-mono color-water">Sun Lil Stamina Day · 6× 2:00 Shadowboxing · 12m work</p>' +
-              '<div class="pillar-facts">' +
-              '<div><span class="pillar-fact-key">Builds:</span> Aerobic rhythm, shoulder snap &amp; zero-impact footwork flow</div>' +
-              '<div><span class="pillar-fact-key">Fight Edge:</span> Cleaner combos, sharper head movement &amp; faster recovery</div>' +
-              '</div></div></div>' +
+              '<p class="font-mono" style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--prep);margin:0">Daily Fuel Required (' +
+              weightKg +
+              'kg Profile)</p>' +
+              '<p class="font-mono" style="font-size:1rem;font-weight:700;color:var(--text);margin:0.25rem 0 0">' +
+              m.calories +
+              ' kcal · ' +
+              m.protein +
+              'g Protein · ~' +
+              m.fatFloor +
+              'g Safe Fat</p>' +
+              '</div>' +
+              '<button type="button" id="openEatGuideBtn" class="btn-ghost" style="min-height:36px;padding:0.25rem 0.875rem">Open Eat Guide</button>' +
+              '</div>' +
+              '<div class="pillar-facts" style="margin-top:0.625rem">' +
+              '<div><span class="pillar-fact-key">If you miss Protein (&lt;' +
+              m.protMin +
+              'g):</span> Pull-ups &amp; push-ups plateau, muscles stay flat, and soreness lingers.</div>' +
+              '<div><span class="pillar-fact-key">If you miss Calories (&lt;' +
+              m.calLow +
+              ' kcal):</span> You never fill out that Heavyweight Khamzat frame, energy tanks, and growing knees heal slower.</div>' +
+              '<div><span class="pillar-fact-key">If Fat hits 0g for weeks:</span> Joints/knees feel drier and natural recovery hormones drop—keep ~' +
+              m.fatFloor +
+              'g clean fat minimum.</div>' +
+              '</div>' +
               '</div>' +
               '<div class="impact-verdict">' +
-              '<p class="font-mono" style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text);margin:0">8–12 Week Result</p>' +
+              '<p class="font-mono" style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text);margin:0">8–12 Week Result (With Full Calories &amp; Protein)</p>' +
               '<div class="verdict-grid">' +
-              '<div><p style="font-size:0.875rem;font-weight:700;color:var(--work);margin:0">Physique</p><p style="font-size:0.75rem;color:var(--text-secondary);margin:0.2rem 0 0">Wider back · tight waist · springy legs</p></div>' +
-              '<div><p style="font-size:0.875rem;font-weight:700;color:var(--prep);margin:0">Power</p><p style="font-size:0.75rem;color:var(--text-secondary);margin:0.2rem 0 0">Faster shoots · heavier clinch · higher pop</p></div>' +
-              '<div><p style="font-size:0.875rem;font-weight:700;color:var(--rest);margin:0">Gas Tank</p><p style="font-size:0.75rem;color:var(--text-secondary);margin:0.2rem 0 0">Zero leg fade in late rounds</p></div>' +
+              '<div><p style="font-size:0.875rem;font-weight:700;color:var(--work);margin:0">Physique</p><p style="font-size:0.75rem;color:var(--text-secondary);margin:0.2rem 0 0">Wide Jon Jones V-taper + Heavyweight Khamzat thickness</p></div>' +
+              '<div><p style="font-size:0.875rem;font-weight:700;color:var(--prep);margin:0">Power</p><p style="font-size:0.75rem;color:var(--text-secondary);margin:0.2rem 0 0">Crushing clinch pull, heavier hands &amp; rigid sprawl</p></div>' +
+              '<div><p style="font-size:0.875rem;font-weight:700;color:var(--rest);margin:0">Longevity</p><p style="font-size:0.75rem;color:var(--text-secondary);margin:0.2rem 0 0">Sunday Rest + Knee-Safe option keeps you growing injury-free</p></div>' +
               '</div>' +
               '</div>' +
               '<button type="button" id="resultsActionBtn" class="btn-start-lg">' +
@@ -1969,6 +2409,11 @@
               '</button>' +
               '</section></div>';
 
+            bindPlanSwitcher(root);
+            document.getElementById('openEatGuideBtn').addEventListener('click', () => {
+              view = 'eat';
+              render();
+            });
             document.getElementById('resultsActionBtn').addEventListener('click', () => {
               if (todayPlan.presetId) {
                 presetId = todayPlan.presetId;
@@ -1986,14 +2431,15 @@
 
           if (view === 'week') {
             const todayIdx = new Date().getDay();
-            const todayPlan = WEEKLY_PLAN.find((d) => d.dayIndex === todayIdx) || WEEKLY_PLAN[0];
-            const weekRowsHtml = WEEKLY_PLAN.map((item) => {
+            const activePlan = getActivePlan();
+            const isKneeSafe = planMode === 'knee-safe';
+            const todayPlan = activePlan.find((d) => d.dayIndex === todayIdx) || activePlan[0];
+            const weekRowsHtml = activePlan.map((item) => {
               const isToday = item.dayIndex === todayIdx;
               const isRestDay = !item.presetId;
               const isAbDay = item.presetId === 'ab-day';
               const isLegDay = item.presetId === 'leg-day' || item.presetId === 'leg-burn';
-              const isStaminaDay = item.presetId === 'stamina-day';
-              const labelClass = isRestDay || isStaminaDay
+              const labelClass = isRestDay
                 ? 'color-rest'
                 : isAbDay
                 ? 'color-water'
@@ -2050,27 +2496,34 @@
                 ' · ' +
                 todayPlan.label +
                 ')</button>'
-              : '<div style="padding:0.875rem 1rem;border-radius:1rem;background-color:var(--rest-bg);color:var(--rest);font-size:0.875rem;font-weight:500;text-align:center">Today is your Rest Day. Recover well and come back tomorrow.</div>';
+              : '<div style="padding:0.875rem 1rem;border-radius:1rem;background-color:var(--rest-bg);color:var(--rest);font-size:0.875rem;font-weight:500;text-align:center">Today is your Rest Day. Eat plenty of protein &amp; calories so your body recovers stronger.</div>';
+
+            const metaChips = isKneeSafe
+              ? '<span>Knee-Safe Split</span><span>·</span><span>3× Pull &amp; Push</span><span>·</span><span>3× Ab Day</span><span>·</span><span>0 Leg Jumps</span><span>·</span><span>Sun Rest Day</span>'
+              : '<span>Combat Sports Split</span><span>·</span><span>2× Pull &amp; Push</span><span>·</span><span>2× Ab Day</span><span>·</span><span>1× Leg Power</span><span>·</span><span>1× Leg Burn</span><span>·</span><span>Sun Rest Day</span>';
 
             root.innerHTML =
               '<div class="routine-wrap"><section class="card routine-stack">' +
+              renderPlanSwitcherHtml() +
               '<div class="routine-header">' +
               '<div>' +
               '<h1 class="routine-title">Weekly Workout Plan</h1>' +
               '<div class="meta-row font-mono">' +
-              '<span>Combat Sports Split</span><span>·</span>' +
-              '<span>2× Pull &amp; Push</span><span>·</span>' +
-              '<span>2× Ab Day</span><span>·</span>' +
-              '<span>1× Leg Power</span><span>·</span>' +
-              '<span>1× Leg Burn</span><span>·</span>' +
-              '<span>1× Lil Stamina Day</span>' +
+              metaChips +
               '</div></div></div>' +
+              (isKneeSafe
+                ? '<div class="refuel-box" style="background-color:var(--water-bg);border-color:rgba(56,189,248,0.32)">' +
+                  '<p class="font-mono" style="font-size:0.75rem;font-weight:700;color:var(--water);margin:0">KNEE-SAFE MODE ACTIVE · NO LEG DAY</p>' +
+                  '<p style="font-size:0.8125rem;color:var(--text-secondary);margin:0.25rem 0 0">Use a thick folded towel/mat under your knees during Ab Roller. Switch to Plan B whenever your growth-spurt knee ache settles.</p>' +
+                  '</div>'
+                : '') +
               '<div class="sequence-list">' +
               weekRowsHtml +
               '</div>' +
               todayCta +
               '</section></div>';
 
+            bindPlanSwitcher(root);
             root.querySelectorAll('[data-view-preset]').forEach((btn) => {
               btn.addEventListener('click', () => {
                 presetId = btn.getAttribute('data-view-preset');
@@ -2597,6 +3050,11 @@
         document.getElementById('navResultsBtn').addEventListener('click', () => {
           stopIntervals();
           view = 'results';
+          render();
+        });
+        document.getElementById('navEatBtn').addEventListener('click', () => {
+          stopIntervals();
+          view = 'eat';
           render();
         });
         document.getElementById('themeTopBtn').addEventListener('click', () => {
