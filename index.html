@@ -143,7 +143,7 @@
         gap: 0.625rem 1rem;
       }
 
-      @media (min-width: 900px) {
+      @media (min-width: 960px) {
         .topbar-inner {
           padding: 0 1.5rem;
           height: 4rem;
@@ -176,12 +176,12 @@
         padding-top: 0.375rem;
       }
 
-      @media (min-width: 900px) {
+      @media (min-width: 960px) {
         .topnav {
           order: 0;
           width: auto;
           flex-wrap: nowrap;
-          gap: 1.25rem;
+          gap: 1.125rem;
           border-top: none;
           padding-top: 0;
         }
@@ -1173,6 +1173,50 @@
         border: 1px solid rgba(251, 113, 133, 0.35);
         background-color: var(--work-bg);
       }
+
+      /* Main Menu Cards */
+      .menu-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .menu-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.25rem;
+        }
+      }
+
+      .menu-card {
+        text-align: left;
+        padding: 1.5rem;
+        border-radius: 1.25rem;
+        border: 1px solid var(--border);
+        background-color: var(--surface-alt);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.25rem;
+        transition: border-color 150ms ease, transform 150ms ease, background-color 150ms ease;
+      }
+
+      .menu-card:hover {
+        border-color: var(--text-muted);
+        transform: translateY(-2px);
+      }
+
+      .menu-card-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.875rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--btn-text);
+      }
     </style>
     <script>
       try {
@@ -1186,12 +1230,15 @@
     <header class="topbar">
       <div class="topbar-inner">
         <button type="button" id="brandBtn" class="brand">Cadence</button>
-        <nav class="topnav" aria-label="Primary">
+        <nav class="topnav" id="topNav" aria-label="Primary">
+          <button type="button" id="navMenuBtn" class="nav-link">Main Menu</button>
           <button type="button" id="navRoutineBtn" class="nav-link active">Routine</button>
           <button type="button" id="navWeekBtn" class="nav-link">Weekly Plan</button>
           <button type="button" id="navGuideBtn" class="nav-link">Plan Guide</button>
           <button type="button" id="navResultsBtn" class="nav-link">Fighter Build</button>
           <button type="button" id="navEatBtn" class="nav-link">Eat Guide</button>
+          <button type="button" id="navMmaBtn" class="nav-link hidden">MMA Training</button>
+          <button type="button" id="navMmaWeekBtn" class="nav-link hidden">Weekly Plan</button>
         </nav>
         <div class="topbar-actions">
           <button type="button" id="themeTopBtn" class="btn-ghost" aria-label="Toggle theme"></button>
@@ -1296,6 +1343,79 @@
               { id: 'p4-12', type: 'rest', title: 'Rest', durationSec: 50 },
             ],
           },
+        ];
+
+        const MMA_PRESETS = [
+          {
+            id: 'mma-punching',
+            tabLabel: 'Preset 1 · Punching & Elbows',
+            title: 'Punching & Elbow Striking (Both Arms)',
+            totalSets: 3,
+            waterSec: 15,
+            prepSec: 8,
+            exerciseLabel: '8× 0:25 sharp strikes (Left & Right Arm)',
+            restLabel: '0:15 arm switch · 0:20 rest · 0:30 end',
+            timeline: [
+              { id: 'm1-0', type: 'water', title: 'Drink Water', durationSec: 15 },
+              { id: 'm1-1', type: 'prep', title: 'Get Ready', durationSec: 8, note: 'Hands up · tight chin & stance' },
+              { id: 'm1-2', type: 'exercise', title: 'Jab · Left Arm', durationSec: 25, exIdx: 1, totalEx: 8, note: 'Snap & step in · Orthodox lead' },
+              { id: 'm1-3', type: 'rest', title: 'Switch Arms', durationSec: 15, note: 'Shake out & switch to Southpaw' },
+              { id: 'm1-4', type: 'exercise', title: 'Jab · Right Arm', durationSec: 25, exIdx: 2, totalEx: 8, note: 'Snap & step in · Right lead' },
+              { id: 'm1-5', type: 'rest', title: 'Rest', durationSec: 20 },
+              { id: 'm1-6', type: 'exercise', title: '10-to-4 Arcing Elbow · Left Arm', durationSec: 25, exIdx: 3, totalEx: 8, note: 'Step forward & slash down 10→4' },
+              { id: 'm1-7', type: 'rest', title: 'Switch Arms', durationSec: 15, note: 'Reset guard · switch side' },
+              { id: 'm1-8', type: 'exercise', title: '10-to-4 Arcing Elbow · Right Arm', durationSec: 25, exIdx: 4, totalEx: 8, note: 'Step forward & slash down 10→4' },
+              { id: 'm1-9', type: 'rest', title: 'Rest', durationSec: 20 },
+              { id: 'm1-10', type: 'exercise', title: 'Upward Elbow · Left Arm', durationSec: 25, exIdx: 5, totalEx: 8, note: 'Spear up tight through the middle' },
+              { id: 'm1-11', type: 'rest', title: 'Switch Arms', durationSec: 15, note: 'Reset guard · switch side' },
+              { id: 'm1-12', type: 'exercise', title: 'Upward Elbow · Right Arm', durationSec: 25, exIdx: 6, totalEx: 8, note: 'Spear up tight through the middle' },
+              { id: 'm1-13', type: 'rest', title: 'Rest', durationSec: 20 },
+              { id: 'm1-14', type: 'exercise', title: 'Spinning Elbow · Left Arm', durationSec: 25, exIdx: 7, totalEx: 8, note: 'Pivot, spot target, whip left elbow' },
+              { id: 'm1-15', type: 'rest', title: 'Switch Arms', durationSec: 15, note: 'Catch balance · switch side' },
+              { id: 'm1-16', type: 'exercise', title: 'Spinning Elbow · Right Arm', durationSec: 25, exIdx: 8, totalEx: 8, note: 'Pivot, spot target, whip right elbow' },
+              { id: 'm1-17', type: 'rest', title: 'Rest', durationSec: 30 },
+            ],
+          },
+          {
+            id: 'mma-kicking',
+            tabLabel: 'Preset 2 · Kicking & Knees',
+            title: 'Kicking & Knee Striking (Both Legs)',
+            totalSets: 3,
+            waterSec: 15,
+            prepSec: 8,
+            exerciseLabel: '8× 0:25 clean kicks & knees (Left & Right Leg)',
+            restLabel: '0:15 leg switch · 0:20 rest · 0:30 end',
+            timeline: [
+              { id: 'm2-0', type: 'water', title: 'Drink Water', durationSec: 15 },
+              { id: 'm2-1', type: 'prep', title: 'Get Ready', durationSec: 8, note: 'Light stance · controlled snap for knees' },
+              { id: 'm2-2', type: 'exercise', title: 'Teep Kick · Left Leg', durationSec: 25, exIdx: 1, totalEx: 8, note: 'Chamber high & push hips straight' },
+              { id: 'm2-3', type: 'rest', title: 'Switch Legs', durationSec: 15, note: 'Reset base & switch side' },
+              { id: 'm2-4', type: 'exercise', title: 'Teep Kick · Right Leg', durationSec: 25, exIdx: 2, totalEx: 8, note: 'Chamber high & push hips straight' },
+              { id: 'm2-5', type: 'rest', title: 'Rest', durationSec: 20 },
+              { id: 'm2-6', type: 'exercise', title: 'Knee Strike · Left Leg', durationSec: 25, exIdx: 3, totalEx: 8, note: 'Clinch pull · spear knee & hips forward' },
+              { id: 'm2-7', type: 'rest', title: 'Switch Legs', durationSec: 15, note: 'Reset base & switch side' },
+              { id: 'm2-8', type: 'exercise', title: 'Knee Strike · Right Leg', durationSec: 25, exIdx: 4, totalEx: 8, note: 'Clinch pull · spear knee & hips forward' },
+              { id: 'm2-9', type: 'rest', title: 'Rest', durationSec: 20 },
+              { id: 'm2-10', type: 'exercise', title: 'Side Kick · Left Leg', durationSec: 25, exIdx: 5, totalEx: 8, note: 'Chamber sideways · drive heel straight out' },
+              { id: 'm2-11', type: 'rest', title: 'Switch Legs', durationSec: 15, note: 'Reset base & switch side' },
+              { id: 'm2-12', type: 'exercise', title: 'Side Kick · Right Leg', durationSec: 25, exIdx: 6, totalEx: 8, note: 'Chamber sideways · drive heel straight out' },
+              { id: 'm2-13', type: 'rest', title: 'Rest', durationSec: 20 },
+              { id: 'm2-14', type: 'exercise', title: 'Oblique Kick · Left Leg', durationSec: 25, exIdx: 7, totalEx: 8, note: 'Low control push to thigh · never lock out' },
+              { id: 'm2-15', type: 'rest', title: 'Switch Legs', durationSec: 15, note: 'Reset base & switch side' },
+              { id: 'm2-16', type: 'exercise', title: 'Oblique Kick · Right Leg', durationSec: 25, exIdx: 8, totalEx: 8, note: 'Low control push to thigh · never lock out' },
+              { id: 'm2-17', type: 'rest', title: 'Rest', durationSec: 30 },
+            ],
+          },
+        ];
+
+        const MMA_WEEKLY_PLAN = [
+          { dayIndex: 1, day: 'Monday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Jab, 10-to-4 Arcing, Upward & Spinning Elbows · Left & Right Arm (3 sets)' },
+          { dayIndex: 2, day: 'Tuesday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Teep Kick, Knee Strike, Side Kick & Oblique Kick · Left & Right Leg (3 sets)' },
+          { dayIndex: 3, day: 'Wednesday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Sharp jab entries & crisp elbow angles · Both Arms (3 sets)' },
+          { dayIndex: 4, day: 'Thursday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Range control, clinch knees & hip chamber snap · Both Legs (3 sets)' },
+          { dayIndex: 5, day: 'Friday', presetId: 'mma-punching', label: 'Punching & Elbows', detail: 'Speed switches & spinning elbow timing · Both Arms (3 sets)' },
+          { dayIndex: 6, day: 'Saturday', presetId: 'mma-kicking', label: 'Kicking & Knees', detail: 'Precision teeps, side thrusts & oblique control · Both Legs (3 sets)' },
+          { dayIndex: 0, day: 'Sunday', presetId: 'mma-punching', label: 'Punching & Elbows · Flow', detail: 'No-rest Sunday · fast technical rounds & clean shadowboxing (3 sets)' },
         ];
 
         const WEEKLY_PLANS = {
@@ -1599,10 +1719,12 @@
         // App State
         let theme = 'dark';
         let soundOn = true;
+        let section = 'muscle'; // 'muscle' | 'mma'
         let presetId = 'upper-body';
+        let mmaPresetId = 'mma-punching';
         let planMode = 'knee-safe'; // 'knee-safe' | 'full'
         let weightKg = 65;
-        let view = 'routine'; // 'routine' | 'week' | 'guide' | 'results' | 'eat' | 'timer' | 'setComplete' | 'finished'
+        let view = 'menu'; // 'menu' | 'routine' | 'mma' | 'week' | 'guide' | 'results' | 'eat' | 'timer' | 'setComplete' | 'finished'
         let currentSet = 1;
         let stepIndex = 0;
         let isRunning = false;
@@ -1617,8 +1739,12 @@
         try {
           if (localStorage.getItem('cadence_theme') === 'light') theme = 'light';
           if (localStorage.getItem('cadence_sound') === 'false') soundOn = false;
+          const savedSection = localStorage.getItem('cadence_section');
+          if (savedSection === 'muscle' || savedSection === 'mma') section = savedSection;
           const savedPreset = localStorage.getItem('cadence_preset_id');
           if (savedPreset === 'ab-day' || savedPreset === 'leg-day' || savedPreset === 'leg-burn') presetId = savedPreset;
+          const savedMmaPreset = localStorage.getItem('cadence_mma_preset_id');
+          if (savedMmaPreset === 'mma-kicking' || savedMmaPreset === 'mma-punching') mmaPresetId = savedMmaPreset;
           const savedPlan = localStorage.getItem('cadence_plan_mode');
           if (savedPlan === 'full' || savedPlan === 'knee-safe') planMode = savedPlan;
           const savedWeight = Number(localStorage.getItem('cadence_weight_kg'));
@@ -1763,6 +1889,9 @@
         }
 
         function getPreset() {
+          if (section === 'mma') {
+            return MMA_PRESETS.find((p) => p.id === mmaPresetId) || MMA_PRESETS[0];
+          }
           return PRESETS.find((p) => p.id === presetId) || PRESETS[0];
         }
 
@@ -1918,23 +2047,46 @@
         function renderTopBar() {
           const themeBtn = document.getElementById('themeTopBtn');
           const startBtn = document.getElementById('startTopBtn');
+          const topNav = document.getElementById('topNav');
+          const navMenu = document.getElementById('navMenuBtn');
           const navRoutine = document.getElementById('navRoutineBtn');
           const navWeek = document.getElementById('navWeekBtn');
           const navGuide = document.getElementById('navGuideBtn');
           const navResults = document.getElementById('navResultsBtn');
           const navEat = document.getElementById('navEatBtn');
+          const navMma = document.getElementById('navMmaBtn');
+          const navMmaWeek = document.getElementById('navMmaWeekBtn');
+
+          const inMenu = view === 'menu';
+          const inMma = section === 'mma' && !inMenu;
+          const inMuscle = section === 'muscle' && !inMenu;
+
+          topNav.classList.toggle('hidden', inMenu);
+          navMenu.classList.toggle('hidden', inMenu);
+          navRoutine.classList.toggle('hidden', !inMuscle);
+          navWeek.classList.toggle('hidden', !inMuscle);
+          navGuide.classList.toggle('hidden', !inMuscle);
+          navResults.classList.toggle('hidden', !inMuscle);
+          navEat.classList.toggle('hidden', !inMuscle);
+          navMma.classList.toggle('hidden', !inMma);
+          navMmaWeek.classList.toggle('hidden', !inMma);
+
+          navMenu.classList.toggle('active', inMenu);
           navRoutine.classList.toggle('active', view === 'routine');
           navWeek.classList.toggle('active', view === 'week');
           navGuide.classList.toggle('active', view === 'guide');
           navResults.classList.toggle('active', view === 'results');
           navEat.classList.toggle('active', view === 'eat');
+          navMma.classList.toggle('active', view === 'mma');
+          navMmaWeek.classList.toggle('active', view === 'mmaWeek');
+
           themeBtn.innerHTML =
             (theme === 'dark' ? ICONS.sun : ICONS.moon) +
             '<span class="sm-inline">' +
             (theme === 'dark' ? 'Light' : 'Dark') +
             '</span>';
-          startBtn.innerHTML = ICONS.play + 'Start Exercising';
-          startBtn.classList.toggle('hidden', view !== 'routine');
+          startBtn.innerHTML = ICONS.play + (section === 'mma' ? 'Start MMA' : 'Start Exercising');
+          startBtn.classList.toggle('hidden', view !== 'routine' && view !== 'mma');
         }
 
         function renderPlanSwitcherHtml() {
@@ -1971,6 +2123,284 @@
           const prevQueueEl = document.getElementById('queueScroll');
           const prevQueueTop = prevQueueEl ? prevQueueEl.scrollTop : 0;
           const preset = getPreset();
+
+          if (view === 'menu') {
+            root.innerHTML =
+              '<div class="routine-wrap"><section class="card routine-stack">' +
+              '<div>' +
+              '<p class="impact-kicker font-mono">Main Menu · Choose Your Training Section</p>' +
+              '<h1 class="impact-hero-title font-display">Pick <span class="impact-accent">Workout Muscle</span> or <span style="color:var(--prep)">MMA Training</span>.</h1>' +
+              '</div>' +
+              '<div class="menu-grid">' +
+              '<button type="button" id="enterMuscleBtn" class="menu-card">' +
+              '<div>' +
+              '<p class="font-mono color-work" style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin:0">Section 01 · Strength &amp; Nutrition</p>' +
+              '<h2 style="font-size:1.375rem;font-weight:700;color:var(--text);margin:0.35rem 0 0">Workout Muscle</h2>' +
+              '<p style="font-size:0.875rem;line-height:1.5;color:var(--text-secondary);margin:0.5rem 0 0">Pull &amp; Push, Ab Day, Knee-Safe Plan A, Full Split Plan B, Plan Guide, UFC Fighter Build, and 65kg Eat Guide.</p>' +
+              '</div>' +
+              '<div class="menu-card-cta" style="background-color:var(--btn-work)">' +
+              ICONS.play +
+              'Open Workout Muscle</div>' +
+              '</button>' +
+              '<button type="button" id="enterMmaBtn" class="menu-card">' +
+              '<div>' +
+              '<p class="font-mono color-prep" style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin:0">Section 02 · Combat Striking</p>' +
+              '<h2 style="font-size:1.375rem;font-weight:700;color:var(--text);margin:0.35rem 0 0">MMA Training</h2>' +
+              '<p style="font-size:0.875rem;line-height:1.5;color:var(--text-secondary);margin:0.5rem 0 0">Left &amp; Right Punching &amp; Elbows, Kicking &amp; Knees, plus a 7-Day No-Rest Weekly Plan.</p>' +
+              '</div>' +
+              '<div class="menu-card-cta" style="background-color:var(--btn-prep)">' +
+              ICONS.play +
+              'Open MMA Training</div>' +
+              '</button>' +
+              '</div>' +
+              '</section></div>';
+
+            document.getElementById('enterMuscleBtn').addEventListener('click', () => {
+              section = 'muscle';
+              view = 'routine';
+              try {
+                localStorage.setItem('cadence_section', section);
+              } catch (e) {}
+              render();
+            });
+            document.getElementById('enterMmaBtn').addEventListener('click', () => {
+              section = 'mma';
+              view = 'mma';
+              try {
+                localStorage.setItem('cadence_section', section);
+              } catch (e) {}
+              render();
+            });
+            return;
+          }
+
+          if (view === 'mmaWeek') {
+            const todayIdx = new Date().getDay();
+            const todayPlan = MMA_WEEKLY_PLAN.find((d) => d.dayIndex === todayIdx) || MMA_WEEKLY_PLAN[0];
+            const weekRowsHtml = MMA_WEEKLY_PLAN.map((item) => {
+              const isToday = item.dayIndex === todayIdx;
+              const isKick = item.presetId === 'mma-kicking';
+              const labelClass = isKick ? 'color-water' : 'color-prep';
+              return (
+                '<div class="week-day-row' +
+                (isToday ? ' today-row' : '') +
+                '">' +
+                '<div style="min-width:0">' +
+                '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">' +
+                '<span style="font-size:0.9375rem;font-weight:600;color:var(--text)">' +
+                item.day +
+                '</span>' +
+                '<span class="color-muted" style="font-size:0.75rem">·</span>' +
+                '<span class="' +
+                labelClass +
+                '" style="font-size:0.8125rem;font-weight:600">' +
+                item.label +
+                '</span>' +
+                (isToday
+                  ? '<span class="font-mono" style="font-size:0.75rem;color:var(--prep);font-weight:600">· Today</span>'
+                  : '') +
+                '</div>' +
+                '<p class="color-muted font-mono" style="font-size:0.75rem;margin:0.25rem 0 0">' +
+                item.detail +
+                '</p>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:0.5rem">' +
+                '<button type="button" class="btn-ghost" style="min-height:36px;padding:0.25rem 0.75rem" data-view-mma="' +
+                item.presetId +
+                '">View</button>' +
+                '<button type="button" class="btn-week-start" data-start-mma="' +
+                item.presetId +
+                '">' +
+                ICONS.play +
+                'Start</button>' +
+                '</div>' +
+                '</div>'
+              );
+            }).join('');
+
+            root.innerHTML =
+              '<div class="routine-wrap"><section class="card routine-stack">' +
+              '<div class="routine-header">' +
+              '<div>' +
+              '<p class="impact-kicker font-mono">MMA Schedule · 7 Days Active · Zero Rest Days</p>' +
+              '<h1 class="routine-title">MMA Weekly Plan (No Rest)</h1>' +
+              '<div class="meta-row font-mono">' +
+              '<span>7 Days / Week</span><span>·</span>' +
+              '<span>4× Punching &amp; Elbows</span><span>·</span>' +
+              '<span>3× Kicking &amp; Knees</span><span>·</span>' +
+              '<span>0 Rest Days</span>' +
+              '</div></div></div>' +
+              '<div class="sequence-list">' +
+              weekRowsHtml +
+              '</div>' +
+              '<button type="button" id="startMmaTodayBtn" class="btn-start-lg">' +
+              ICONS.play +
+              'Start Today (' +
+              todayPlan.day +
+              ' · ' +
+              todayPlan.label +
+              ')</button>' +
+              '</section></div>';
+
+            root.querySelectorAll('[data-view-mma]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                section = 'mma';
+                mmaPresetId = btn.getAttribute('data-view-mma');
+                try {
+                  localStorage.setItem('cadence_section', section);
+                  localStorage.setItem('cadence_mma_preset_id', mmaPresetId);
+                } catch (e) {}
+                view = 'mma';
+                render();
+              });
+            });
+            root.querySelectorAll('[data-start-mma]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                section = 'mma';
+                mmaPresetId = btn.getAttribute('data-start-mma');
+                try {
+                  localStorage.setItem('cadence_section', section);
+                  localStorage.setItem('cadence_mma_preset_id', mmaPresetId);
+                } catch (e) {}
+                startRoutine();
+              });
+            });
+            document.getElementById('startMmaTodayBtn').addEventListener('click', () => {
+              section = 'mma';
+              mmaPresetId = todayPlan.presetId;
+              try {
+                localStorage.setItem('cadence_section', section);
+                localStorage.setItem('cadence_mma_preset_id', mmaPresetId);
+              } catch (e) {}
+              startRoutine();
+            });
+            return;
+          }
+
+          if (view === 'mma') {
+            const setSec = preset.timeline.reduce((a, b) => a + b.durationSec, 0);
+            const tabsHtml = MMA_PRESETS.map(
+              (p) =>
+                '<button type="button" class="seg-btn' +
+                (p.id === preset.id ? ' active' : '') +
+                '" data-mma-preset="' +
+                p.id +
+                '">' +
+                p.tabLabel +
+                '</button>',
+            ).join('');
+
+            const rowsHtml = preset.timeline
+              .map((step, i) => {
+                const muted = step.type !== 'exercise';
+                const cls =
+                  step.type === 'water'
+                    ? 'row-title small color-water'
+                    : step.type === 'prep'
+                    ? 'row-title small color-prep'
+                    : step.type === 'rest'
+                    ? 'row-title small color-rest'
+                    : 'row-title';
+                const timeCls =
+                  step.type === 'water'
+                    ? 'row-time font-mono color-water'
+                    : step.type === 'prep'
+                    ? 'row-time font-mono color-prep'
+                    : step.type === 'rest'
+                    ? 'row-time font-mono color-rest'
+                    : 'row-time font-mono';
+                let note = '';
+                if (step.note) note = '<span class="row-note">· ' + step.note + '</span>';
+                else if (step.type === 'water') note = '<span class="row-note">· Start only</span>';
+
+                return (
+                  '<div class="sequence-row' +
+                  (muted ? ' muted-row' : '') +
+                  '">' +
+                  '<div class="row-left">' +
+                  '<span class="row-num font-mono">' +
+                  String(i + 1).padStart(2, '0') +
+                  '</span>' +
+                  '<span class="' +
+                  cls +
+                  '">' +
+                  step.title +
+                  '</span>' +
+                  note +
+                  '</div>' +
+                  '<span class="' +
+                  timeCls +
+                  '">' +
+                  fmtTime(step.durationSec) +
+                  '</span>' +
+                  '</div>'
+                );
+              })
+              .join('');
+
+            root.innerHTML =
+              '<div class="routine-wrap"><section class="card routine-stack">' +
+              '<div class="segmented">' +
+              tabsHtml +
+              '</div>' +
+              '<div class="routine-header">' +
+              '<div>' +
+              '<p class="impact-kicker font-mono" style="margin-bottom:0.25rem">MMA Striking Timer · Equal Left &amp; Right Work</p>' +
+              '<h1 class="routine-title">' +
+              preset.title +
+              '</h1>' +
+              '<div class="meta-row font-mono">' +
+              '<span>' +
+              preset.totalSets +
+              ' sets</span><span>·</span>' +
+              '<span>' +
+              fmtTime(preset.waterSec) +
+              ' water</span><span>·</span>' +
+              '<span>' +
+              fmtTime(preset.prepSec) +
+              ' get ready</span><span>·</span>' +
+              '<span>' +
+              preset.exerciseLabel +
+              '</span><span>·</span>' +
+              '<span>' +
+              preset.restLabel +
+              '</span><span>·</span>' +
+              '<span>' +
+              fmtDur(setSec) +
+              ' / set</span>' +
+              '</div></div>' +
+              '<button type="button" id="soundMmaBtn" class="btn-ghost">' +
+              (soundOn ? ICONS.volOn + 'Sound On' : ICONS.volOff + 'Muted') +
+              '</button>' +
+              '</div>' +
+              '<div class="sequence-list">' +
+              rowsHtml +
+              '</div>' +
+              '<button type="button" id="startMmaBtn" class="btn-start-lg">' +
+              ICONS.play +
+              'Start MMA Training</button>' +
+              '</section></div>';
+
+            root.querySelectorAll('[data-mma-preset]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                mmaPresetId = btn.getAttribute('data-mma-preset');
+                try {
+                  localStorage.setItem('cadence_mma_preset_id', mmaPresetId);
+                } catch (e) {}
+                render();
+              });
+            });
+            document.getElementById('soundMmaBtn').addEventListener('click', () => {
+              soundOn = !soundOn;
+              sound.enabled = soundOn;
+              try {
+                localStorage.setItem('cadence_sound', String(soundOn));
+              } catch (e) {}
+              render();
+            });
+            document.getElementById('startMmaBtn').addEventListener('click', startRoutine);
+            return;
+          }
 
           if (view === 'eat') {
             const m = getMacroTargets(weightKg);
@@ -2727,7 +3157,7 @@
             document.getElementById('startNextSetBtn').addEventListener('click', startNextSet);
             document.getElementById('backRoutineBtn').addEventListener('click', () => {
               stopIntervals();
-              view = 'routine';
+              view = section === 'mma' ? 'mma' : 'routine';
               render();
             });
             return;
@@ -2780,7 +3210,7 @@
             document.getElementById('doAgainBtn').addEventListener('click', startRoutine);
             document.getElementById('backRoutineBtn').addEventListener('click', () => {
               stopIntervals();
-              view = 'routine';
+              view = section === 'mma' ? 'mma' : 'routine';
               render();
             });
             return;
@@ -2873,7 +3303,8 @@
             '<div class="timer-utility">' +
             '<button type="button" id="exitTimerBtn" class="btn-ghost">' +
             ICONS.arrowLeft +
-            'Routine</button>' +
+            (section === 'mma' ? 'MMA Routine' : 'Routine') +
+            '</button>' +
             '<div class="timer-step-info font-mono">Set ' +
             currentSet +
             '/' +
@@ -2986,7 +3417,7 @@
 
           document.getElementById('exitTimerBtn').addEventListener('click', () => {
             stopIntervals();
-            view = 'routine';
+            view = section === 'mma' ? 'mma' : 'routine';
             render();
           });
           document.getElementById('soundTimerBtn').addEventListener('click', () => {
@@ -3029,32 +3460,54 @@
 
         document.getElementById('brandBtn').addEventListener('click', () => {
           stopIntervals();
-          view = 'routine';
+          view = 'menu';
+          render();
+        });
+        document.getElementById('navMenuBtn').addEventListener('click', () => {
+          stopIntervals();
+          view = 'menu';
           render();
         });
         document.getElementById('navRoutineBtn').addEventListener('click', () => {
           stopIntervals();
+          section = 'muscle';
           view = 'routine';
           render();
         });
         document.getElementById('navWeekBtn').addEventListener('click', () => {
           stopIntervals();
+          section = 'muscle';
           view = 'week';
           render();
         });
         document.getElementById('navGuideBtn').addEventListener('click', () => {
           stopIntervals();
+          section = 'muscle';
           view = 'guide';
           render();
         });
         document.getElementById('navResultsBtn').addEventListener('click', () => {
           stopIntervals();
+          section = 'muscle';
           view = 'results';
           render();
         });
         document.getElementById('navEatBtn').addEventListener('click', () => {
           stopIntervals();
+          section = 'muscle';
           view = 'eat';
+          render();
+        });
+        document.getElementById('navMmaBtn').addEventListener('click', () => {
+          stopIntervals();
+          section = 'mma';
+          view = 'mma';
+          render();
+        });
+        document.getElementById('navMmaWeekBtn').addEventListener('click', () => {
+          stopIntervals();
+          section = 'mma';
+          view = 'mmaWeek';
           render();
         });
         document.getElementById('themeTopBtn').addEventListener('click', () => {
